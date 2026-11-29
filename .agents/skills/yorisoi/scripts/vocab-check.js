@@ -34,7 +34,12 @@ const KUROMOJIN_VERSION = '3.0.1';
 
 // ---- 引数 ----
 const args = process.argv.slice(2);
-let typesafeOptIn = process.env.MEISEKI_JEV_YORISOI === '1';
+// 環境変数 MEISEKI_JEV_YORISOI=1 か、.meiseki.json の yorisoi.jevLevel: true で有効になる
+// (設定の読み込みはプラグインの scripts/core/meiseki-config.js。スキル単体で入れた場合は環境変数だけ)
+let typesafeOptIn = (() => {
+  try { return require(path.join(__dirname, '..', '..', '..', '..', 'scripts', 'core', 'meiseki-config.js')).get('yorisoi.jevLevel').value === true; }
+  catch (_) { return process.env.MEISEKI_JEV_YORISOI === '1'; }
+})();
 let level = 'N4';
 let format = 'text';
 let jevPath = null;
@@ -271,7 +276,7 @@ function judge(base, readingHira) {
   // 注意: この "Jev" は TypeSafe のモデル名。JEV 語彙表 CSV(変数 jev)とは別物。
   async function typesafeLevel(fullText) {
     const { spawnSync } = require('child_process');
-    const judgePath = path.join(__dirname, '..', '..', '..', '..', 'scripts', 'jev-judge.js');
+    const judgePath = path.join(__dirname, '..', '..', '..', '..', 'scripts', 'core', 'jev-judge.js');
     if (!fs.existsSync(judgePath)) return null;
     const req = JSON.stringify({
       state: fullText.slice(0, 48000),

@@ -1,0 +1,27 @@
+{
+  "jev": {
+    "meiseki": "allow",
+    "yorisoi": "ask",
+    "meaning": "allow",
+    "rikai": "ask"
+  },
+  "jevOptions": {
+    "parallel": 8,
+    "timeoutMs": null,
+    "endpoint": "https://api.typesafe.ai/v1/systemone",
+    "model": "jev-latest",
+    "keyTtl": 3600
+  },
+  "hook": {
+    "enabled": true,
+    "totalMax": 3,
+    "primaryMax": 0,
+    "primaryRule": "no-double-negative-ja",
+    "mask": true,
+    "lintConfig": null,
+    "lintPackages": null
+  },
+  "yorisoi": {
+    "jevLevel": false
+  }
+}

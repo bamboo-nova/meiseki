@@ -45,7 +45,7 @@ description: >
 
 ```bash
 # textlint を JSON フォーマットで実行（Skill 同梱の設定を使う）
-npx --min-release-age=7 --yes --package textlint@15.8.0 --package textlint-rule-preset-ja-technical-writing@12.0.2 --package textlint-rule-preset-ai-writing@1.1.0 --package textlint-rule-prh@6.1.1 textlint -c "<SKILL_DIR>/references/textlint.config.json" -f json "<INPUT_MD>"
+npx --min-release-age=7 --prefer-offline --yes --package textlint@15.8.0 --package textlint-rule-preset-ja-technical-writing@12.0.2 --package textlint-rule-preset-ai-writing@1.1.0 --package textlint-rule-prh@6.1.1 textlint -c "<SKILL_DIR>/references/textlint.config.json" -f json "<INPUT_MD>"
 ```
 
 - `<SKILL_DIR>` はこの `SKILL.md` があるディレクトリの実パスに置き換える。
@@ -64,7 +64,7 @@ I はリライト対象ではなく、Step 8 で報告してユーザーに対�
 
 ```bash
 # markdownlint を実行（Skill 同梱の設定を使う。Markdown 構文のリグレッションガード）
-npx --min-release-age=7 --yes --package markdownlint-cli@0.50.0 markdownlint --config "<SKILL_DIR>/references/markdownlint.config.jsonc" "<INPUT_MD>"
+npx --min-release-age=7 --prefer-offline --yes --package markdownlint-cli@0.50.0 markdownlint --config "<SKILL_DIR>/references/markdownlint.config.jsonc" "<INPUT_MD>"
 ```
 
 - textlint 用のマスキング（コードブロック除去等）は適用しない。markdownlint は生の Markdown 構造そのものを検査する。
@@ -84,7 +84,7 @@ npx --min-release-age=7 --yes --package markdownlint-cli@0.50.0 markdownlint --c
   （`no-ai-hype-expressions`））はその指摘を起点に直す。
 - **G の prh 指摘は削除確定ではない。** 語が文脈で実質を持つ場合（本当に多角的な比較をした直後の
   「多角的」など）は残す。文脈判断は LLM が担う。
-- **Jev による高速判定(任意)**: `node scripts/jev-judge.js --check` が exit 0 のとき(TypeSafe API キーが設定済みのとき)、
+- **Jev による高速判定(任意)**: `node scripts/core/jev-judge.js --check` が exit 0 のとき(TypeSafe API キーが設定済みのとき)、
   次の文脈判断を noul 質問としてまとめて `jev-judge.js` に渡してよい:
   G(prh 指摘語がこの文脈で実質を持つか)・H(隣接 2 段落が情報量の増えない反復か)・
   A(この二重否定は意図的な litotes か)。全問を 1 回の呼び出しにまとめる(バッチは単問と同じ約 250ms)。
@@ -92,7 +92,7 @@ npx --min-release-age=7 --yes --package markdownlint-cli@0.50.0 markdownlint --c
   0.2 < p < 0.8 の判定だけ自分で読んで判断する(2026-10-11 の実測で、この帯なら採用判定の誤りが 0 だったため)。exit 3(キーなし)は本項をスキップ、
   exit 2(失敗)は全件を自分で判断する(従来動作)。
   ユーザーがキーの設定を求めたときは、この SKILL.md の 3 階層上(プラグインルート)にある
-  `scripts/jev-judge.js` の絶対パスを解決し、`! node "<絶対パス>" --setup` の実行を案内する
+  `scripts/core/jev-judge.js` の絶対パスを解決し、`! node "<絶対パス>" --setup` の実行を案内する
   (`!` のターミナル実行ならキーが会話ログに残らない。1Password 利用者には秘密参照
   `op://Vault/Item/credential` を貼れば平文が残らないことも伝える)。
   キーの保存先は `~/.config/meiseki/` でありプラグインの設置場所と無関係のため、
@@ -121,22 +121,73 @@ node "<SKILL_DIR>/scripts/meiseki-invariants.js" --before "<BEFORE_MD>" --after 
 確度・義務・全称・部分の印である。印の数の増減を報告するだけで、意味が保たれたかの合否は決めない。
 所要時間は数十〜数百ミリ秒で、textlint 1 回より大幅に短い。
 
-- **exit 0（恐れなし）**：下の確認に進む。何も出なかったことは「意味が保たれた」ことを意味しない。
-- **exit 1（恐れあり）**：`恐れあり` の指摘がある段落だけを、指摘された印を手がかりに**1 回だけ**直す。
-  文書全体は書き直さない。直したら同じコマンドで再検査する。
-- **再検査でも exit 1**：その段落を原文に戻す。戻す処理もスクリプトが決定的に行う。
+指摘は 3 段階に分かれる。
+
+| 段階 | 対象 | 扱い |
+|---|---|---|
+| `恐れあり` | 数値・識別子・保護領域の変化（事実の変化） | 1 回だけ直し、直らなければ原文に戻す |
+| `要確認` | 否定・条件・確度の印の増減、数値の修飾（最大・約・以上など）の変化、項目の数の消失 | 原文と照らして確かめる。自動では戻さない |
+| `情報` | 段落の削除・追加、偶数個の否定の減少（二重否定の畳み込み）など | 下の確認で 1 件ずつ読む |
+
+`要確認` は、正しい言い換え（「場合には」→「〜と」、「保証するものではありません」→「保証しません」）でも出る。
+数が増減しただけでは誤りと決めない。
+
+- **exit 0（指摘なし）**：下の確認に進む。何も出なかったことは「意味が保たれた」ことを意味しない。
+- **exit 1（恐れありか要確認がある）**：
+  - `要確認` は、指摘された段落の原文と書き換え後を読み比べ、印が表していた意味（条件・例外・確度・範囲・否定）が
+    書き換え後にも残っているかを確かめる。残っていなければ、その段落を直す。言い換えで残っていれば、そのままにする。
+    Jev が使える場合は、下の「Jev による意味の判定」に任せてよい（確度の指摘を除く）
+  - `恐れあり` は、指摘がある段落だけを、指摘された印を手がかりに**1 回だけ**直す
+  - 文書全体は書き直さない。直したら同じコマンドで再検査する
+- **再検査でも `恐れあり` が残る**：その段落を原文に戻す。戻す処理もスクリプトが決定的に行う。
+  `--revert-risky` が戻すのは `恐れあり` の段落だけで、`要確認` は戻さない。
   `--out` に書かれた本文を最終稿とし、Step 6 以降はこの最終稿に対して行う。
 
   ```bash
   node "<SKILL_DIR>/scripts/meiseki-invariants.js" --before "<BEFORE_MD>" --after "<AFTER_MD>" --revert-risky --out "<FINAL_MD>"
   ```
 
-  正当な変化（重複したぼかしを 1 つにまとめた、冗長な「場合」を削ったなど）を戻す対象から外せるのは、
+  正当な変化（数値の表記をそろえた、など）を戻す対象から外せるのは、
   ユーザーが「どこを直したか教えて」と求めた場合だけである。このときは `--keep F2,F5` のように指摘の id を渡し、
   外した理由を変更点の報告に書く。標準の出力（本文のみ）では理由を示す場がないので、例外を認めずに原文へ戻す。
-- **`情報` の指摘**（段落の削除・追加、否定が偶数だけ減った）は自動では戻さない。下の確認で 1 件ずつ読む。
 - **exit 2（判定不能）・exit 3（対象外）**、または `node` が使えない環境では、この機械検算を飛ばして下の確認だけを行う
   （フェイルオープン。textlint と同じ扱い）。
+
+#### Jev による意味の判定（任意。v0.12.0 から）
+
+Jev が使えるときは、書き換えで変わった段落の原文と書き換え後を Jev に渡し、意味が保たれたかを判定させる。
+観点は確度・対象範囲・条件・否定の向き・情報の欠け・全体の 6 つで、どれか 1 つでも変わったと判定されたら指摘になる。
+架空の説明文 100 組（閾値の調整に使っていない検証用）で、意味を変えた書き換えの 96% を検出し、
+正しい書き換えを誤って指摘したのは 2% だった。スクリプトは、この SKILL.md の 3 階層上（プラグインルート）の
+`scripts/core/jev-meaning.js` である。
+
+```bash
+node "<PLUGIN_ROOT>/scripts/core/jev-meaning.js" --before "<BEFORE_MD>" --after "<AFTER_MD>"
+```
+
+- **長さで止めない**：文書の長さにかかわらず実行する。スクリプトが、組の数（8 組）と文字数（20,000 字）の上限でリクエストを分け、
+  同時に送る。9.6 万字の文書でも 5 秒前後で終わる。長さを理由にユーザーへ確認しない
+- **送信のポリシー**：書き換えで変わった段落をすべて送る。文書の大半を送ることもある。スコープは `meaning` で、
+  既定は `allow`（確認せずに送る）である。TypeSafe は申請すれば ZDR（送った文章を保持しない）を適用できるためである。
+  `.meiseki.json` で `meaning` が `ask` なら、セッションで初めて使う前に送る内容を示してユーザーの同意を得て、
+  以後は `--consented` を付ける。`deny`・`.meiseki-no-jev`・`MEISEKI_JEV_DISABLE=1` のときは使わない（exit 3）
+- **待ち時間を重ねない**：Jev の応答は 1 回 5 秒前後かかる。Step 6 の textlint の再実行と同時に始め、両方の結果を待つ。
+  たとえば `node … jev-meaning.js … > "<JEV_OUT>" &` で始めてから textlint を実行し、`wait` で待つ
+- **exit 0**：意味が変わった段落なし。決定論の `要確認` のうち、確度（`M`）以外は確認済みとみなしてよい。
+  **確度（`M`）の指摘だけは、Jev の判定にかかわらず自分で読み比べる**（Jev は「ことがある」と言い切りの差を見逃しやすい）
+- **exit 1**：指摘された段落を、理由（確度・範囲・条件・否定・欠け）を手がかりに **1 回だけ** 直し、もう一度判定する。
+  それでも指摘が残れば、その段落を原文に戻す。戻す処理もスクリプトが行う
+
+  ```bash
+  node "<PLUGIN_ROOT>/scripts/core/jev-meaning.js" --before "<BEFORE_MD>" --after "<AFTER_MD>" --revert --out "<FINAL_MD>"
+  ```
+
+- **未判定の組**：リクエストの一部が失敗（タイムアウトなど）しても、スクリプトは止めずに残りを判定する。
+  判定できなかった組は出力の「未判定」に並ぶので、その段落の `要確認` だけ自分で読み比べる
+- **exit 2（すべて失敗）・exit 3（使えない）**：Jev の判定を飛ばし、上の `要確認` をすべて自分で読み比べる（v0.11.1 と同じ動作）
+- 数値・識別子・コードは Jev に任せない。上の決定論の検算（`恐れあり`）で判定する
+
+Jev を使ったセッションでは、判定した段落の数・指摘の数・原文に戻した段落の数・所要時間を変更点の報告に含める。
 
 続けて、スクリプトでは分からない意味の変化を自分で確かめる。
 
@@ -151,6 +202,8 @@ node "<SKILL_DIR>/scripts/meiseki-invariants.js" --before "<BEFORE_MD>" --after 
 
 ### Step 6. textlint を再実行し、before→after を検算する
 リライト後の本文を再び Step 2 の手順で textlint にかけ、§7 のスコア(after) を出す。
+textlint・markdownlint・Jev による意味の判定は互いに独立している。同時に始めて、すべての結果を待つ。
+どれも数秒かかるので、順に実行すると待ち時間が積み重なる。
 - **after < before** になっていなければ直し残しがある。指摘の残った箇所に戻る。
 - **A（二重否定）は原則 0 件**にする。意図的な litotes だけ例外として残す（§5 参照）。
 - 対象が Markdown 文書の場合は markdownlint も再実行する。判定基準は

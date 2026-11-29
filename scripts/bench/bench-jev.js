@@ -14,11 +14,11 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 
 const CASES_PATH = process.env.JEV_BENCH_CASES ||
-  path.join(__dirname, '..', 'experiments', 'jev-benchmark', 'cases.json');
+  path.join(__dirname, '..', '..', 'experiments', 'jev-benchmark', 'cases.json');
 const spec = JSON.parse(fs.readFileSync(CASES_PATH, 'utf8'));
 const CASES = spec.cases;
 const BAND = spec.adoption_band || { yes_min: 0.8, no_max: 0.2 };
-const judge = path.join(__dirname, 'jev-judge.js');
+const judge = path.join(__dirname, '..', 'core', 'jev-judge.js');
 
 function runJudge(req) {
   const r = spawnSync('node', [judge], { input: JSON.stringify(req), encoding: 'utf8', timeout: 30000 });
@@ -59,7 +59,7 @@ function summarize(records) {
       questions[c.id.replace(/-/g, '_')] = { type: 'noul', instructions: `[${c.id}] のテキストについて: ${c.instructions}` };
     }
     const r = runJudge({ state, questions });
-    if (r.status === 3) { console.log('キー未設定のため測定できません。node scripts/jev-judge.js --setup でキーを保存してください。'); process.exit(3); }
+    if (r.status === 3) { console.log('キー未設定のため測定できません。node scripts/core/jev-judge.js --setup でキーを保存してください。'); process.exit(3); }
     if (r.status !== 0) { console.log(`失敗(exit ${r.status})`); process.exit(2); }
     const body = JSON.parse(r.stdout);
     const records = CASES.map((c) => {
@@ -83,7 +83,7 @@ function summarize(records) {
   const records = [];
   for (const c of CASES) {
     const r = runJudge({ state: c.state, questions: { q: { type: 'noul', instructions: c.instructions } } });
-    if (r.status === 3) { console.log('キー未設定のため測定できません。node scripts/jev-judge.js --setup でキーを保存してください。'); process.exit(3); }
+    if (r.status === 3) { console.log('キー未設定のため測定できません。node scripts/core/jev-judge.js --setup でキーを保存してください。'); process.exit(3); }
     if (r.status !== 0) { console.log(`  ${c.id}: 失敗(exit ${r.status}) — スキップ`); records.push({ id: c.id, expect: c.expect, p: null }); continue; }
     const body = JSON.parse(r.stdout);
     const ans = body.answers.q;

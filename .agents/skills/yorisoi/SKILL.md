@@ -32,7 +32,7 @@ yorisoi は目標語彙レベル（既定 N4 相当）の読者が理解でき�
   vocab-check が出力する「文書全体レベル」も併記する。どの方式で出した値かを必ず明記する。
   既定は jReadability 近似の帯ラベルで、**キーが設定済みでも Jev は勝手に呼ばない**。
   Jev の採点は文書の先頭 48,000 文字を TypeSafe のサーバーへ送信する。
-  実行前に `node scripts/jev-judge.js --policy --scope yorisoi` でポリシーを確認する。
+  実行前に `node scripts/core/jev-judge.js --policy --scope yorisoi` でポリシーを確認する。
   - `deny`: Jev を提案しない。近似のみで報告する
   - `ask`(既定): キーが設定済みなら、AskUserQuestion で「全文相当を外部送信して Jev で採点するか」を確認し、同意されたときだけ vocab-check に `--typesafe-level` を付けて実行する
   - `allow`: ユーザーが求めたとき(「Jev でレベル判定して」等)は確認なしで実行してよい
@@ -60,7 +60,7 @@ yorisoi は目標語彙レベル（既定 N4 相当）の読者が理解でき�
 原稿を一時ファイル（拡張子 `.md`）に書き出し、`npx` 経由で textlint を実行して JSON を読む。
 
 ```bash
-npx --min-release-age=7 --yes --package textlint@15.8.0 --package textlint-rule-preset-ja-technical-writing@12.0.2 --package textlint-rule-prh@6.1.1 textlint -c "<SKILL_DIR>/references/textlint-yorisoi.config.json" -f json "<INPUT_MD>"
+npx --min-release-age=7 --prefer-offline --yes --package textlint@15.8.0 --package textlint-rule-preset-ja-technical-writing@12.0.2 --package textlint-rule-prh@6.1.1 textlint -c "<SKILL_DIR>/references/textlint-yorisoi.config.json" -f json "<INPUT_MD>"
 ```
 
 - `<SKILL_DIR>` はこの `SKILL.md` があるディレクトリの実パスに置き換える。

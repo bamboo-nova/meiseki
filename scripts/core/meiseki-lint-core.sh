@@ -68,7 +68,7 @@ has_japanese() { perl -CSD -ne '$f = 1, last if /[\p{Hiragana}\p{Katakana}\p{Han
 has_japanese "$FILE" || exit 3
 
 CORE_DIR=$(cd "$(dirname "$0")" && pwd)
-CONFIG="${MEISEKI_LINT_CONFIG:-$CORE_DIR/../.agents/skills/meiseki/references/textlint.config.json}"
+CONFIG="${MEISEKI_LINT_CONFIG:-$CORE_DIR/../../.agents/skills/meiseki/references/textlint.config.json}"
 [ -f "$CONFIG" ] || exit 2
 
 # ルールセット差し替え用の環境変数(既定は meiseki 本体の構成)
@@ -153,7 +153,7 @@ has_japanese "$MASKED_MD" || exit 3
 NPX_PKG_ARGS=""
 for p in $PACKAGES; do NPX_PKG_ARGS="$NPX_PKG_ARGS --package $p"; done
 # shellcheck disable=SC2086
-RESULT=$(npx --min-release-age=7 --yes $NPX_PKG_ARGS \
+RESULT=$(npx --min-release-age=7 --prefer-offline --yes $NPX_PKG_ARGS \
   textlint -c "$CONFIG" -f json "$MASKED_MD" 2>/dev/null)
 
 # JSON が取れなければ(オフライン・npx 失敗など)判定不能

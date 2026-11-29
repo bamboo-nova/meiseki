@@ -2,12 +2,14 @@
 # meiseki のテスト
 #   Part 1: prh 補完辞書 — no-double-negative-ja が拾えない二重否定
 #           (分離型・丁寧形)を prh が検出するか。誤検知・二重計上がないか。
-#   Part 2: hook (scripts/meiseki-check.sh) — block 判定・除外・マスキング・
+#   Part 2: hook (scripts/core/meiseki-check.sh) — block 判定・除外・マスキング・
 #           opt-out・ループ防止(内容ハッシュ・セッション横断)。
-# 実行: npm run test:hook  (または bash scripts/test-meiseki-check.sh)
+# 実行: npm run test:hook  (または bash scripts/tests/test-meiseki-check.sh)
 set -u
-cd "$(dirname "$0")/.." || exit 1
+cd "$(dirname "$0")/../.." || exit 1
 ROOT=$(pwd)
+# リポジトリの外側(親フォルダやユーザー全体)の .meiseki.json に左右されないようにする
+export MEISEKI_CONFIG_ROOT="$(pwd)"
 
 PASS=0; FAIL=0
 ok() { PASS=$((PASS + 1)); echo "  ok  - $1"; }
@@ -23,7 +25,7 @@ cleanup() { rm -rf "$TESTDIR"; rm -f "$STATE"; }
 trap cleanup EXIT
 
 lint() {
-  npx --min-release-age=7 --yes \
+  npx --min-release-age=7 --prefer-offline --yes \
     --package textlint@15.8.0 \
     --package textlint-rule-preset-ja-technical-writing@12.0.2 \
     --package textlint-rule-preset-ai-writing@1.1.0 \
@@ -33,7 +35,7 @@ lint() {
 
 hook() { # file [session]
   printf '{"session_id":"%s","tool_name":"Write","tool_input":{"file_path":"%s"}}' "${2:-$SESSION}" "$1" \
-    | MEISEKI_HOOK_STATE="$STATE" ./scripts/meiseki-check.sh
+    | MEISEKI_HOOK_STATE="$STATE" ./scripts/core/meiseki-check.sh
 }
 
 echo "Part 1: prh 補完辞書(分離型・丁寧形の二重否定)"
@@ -191,16 +193,16 @@ assert_eq "別セッションの同一内容は additionalContext で警告す�
 
 # block 上限(2 回)に達した後も、警告の中身はその時点の検査結果にする。
 # (上限後に検査を飛ばして最後の block の指摘を出し続けると、直したファイルにも古い指摘が「残っています」と出る)
-OLD_TOTAL=$(bash scripts/meiseki-lint-core.sh "$TESTDIR/sep-dn.md" | sed -n 's/^total=//p')
+OLD_TOTAL=$(bash scripts/core/meiseki-lint-core.sh "$TESTDIR/sep-dn.md" | sed -n 's/^total=//p')
 printf 'この関数は入力を検証します。検証に失敗した場合は、エラーを返します。\n' > "$TESTDIR/sep-dn.md"
 assert_eq "上限後に直したファイルは何も出さない(古い指摘を出し続けない)" "" "$(hook "$TESTDIR/sep-dn.md")"
 printf 'この手法は非常に優れています。この仕組みは不可欠です。この評価は極めて包括的です。\n' > "$TESTDIR/sep-dn.md"
-NEW_TOTAL=$(bash scripts/meiseki-lint-core.sh "$TESTDIR/sep-dn.md" | sed -n 's/^total=//p')
+NEW_TOTAL=$(bash scripts/core/meiseki-lint-core.sh "$TESTDIR/sep-dn.md" | sed -n 's/^total=//p')
 assert_eq "(前提) 上限後に書いた内容の指摘件数は、最後の block と異なる" "true" "$([ "$NEW_TOTAL" != "$OLD_TOTAL" ] && echo true || echo false)"
 OUTC2=$(hook "$TESTDIR/sep-dn.md")
 assert_eq "上限後に新しい指摘が出ても block しない" "none" "$(printf '%s' "$OUTC2" | jq -r '.decision // "none"')"
 assert_eq "上限後の警告は、その時点の指摘件数を伝える" "true" "$(printf '%s' "$OUTC2" | jq -r --arg n "$NEW_TOTAL" '.hookSpecificOutput.additionalContext // "" | contains("指摘が \($n) 件")')"
-NEW_SUMMARY=$(bash scripts/meiseki-lint-core.sh "$TESTDIR/sep-dn.md" | sed -n 's/^summary=//p')
+NEW_SUMMARY=$(bash scripts/core/meiseki-lint-core.sh "$TESTDIR/sep-dn.md" | sed -n 's/^summary=//p')
 assert_eq "上限後の警告は、その時点の指摘の一覧を伝える" "true" "$(printf '%s' "$OUTC2" | jq -r --arg s "$NEW_SUMMARY" '.hookSpecificOutput.additionalContext // "" | contains($s)')"
 OUTC3=$(hook "$TESTDIR/sep-dn.md")
 assert_eq "上限後の同一内容は、同じ警告をリプレイする" "$(printf '%s' "$OUTC2" | jq -r '.hookSpecificOutput.additionalContext')" "$(printf '%s' "$OUTC3" | jq -r '.hookSpecificOutput.additionalContext')"
@@ -217,7 +219,7 @@ assert_eq "I 指摘は additionalContext で警告する" "true" "$(printf '%s' 
 assert_eq "警告に件数(5 件)が入る" "true" "$(printf '%s' "$OUTM" | jq -r '.hookSpecificOutput.additionalContext | contains("5 件")')"
 
 # コア単体: I 指摘は integrity= に分離され、total= に混ざらない
-OUTC=$(bash scripts/meiseki-lint-core.sh "$TESTDIR/moji.md")
+OUTC=$(bash scripts/core/meiseki-lint-core.sh "$TESTDIR/moji.md")
 assert_eq "コアの integrity=5" "5" "$(printf '%s\n' "$OUTC" | sed -n 's/^integrity=//p')"
 assert_eq "コアの total=0(I を数えない)" "0" "$(printf '%s\n' "$OUTC" | sed -n 's/^total=//p')"
 
@@ -230,12 +232,12 @@ assert_eq "I 指摘は block の件数に数えない(計 1 件)" "true" "$(prin
 
 # UTF-8 として不正(Shift_JIS): コアは exit 4、hook は警告のみ
 printf '# タイトル\n\nこれは日本語の本文です。\n' | iconv -f UTF-8 -t SHIFT_JIS > "$TESTDIR/sjis.md"
-bash scripts/meiseki-lint-core.sh "$TESTDIR/sjis.md" >/dev/null 2>&1
+bash scripts/core/meiseki-lint-core.sh "$TESTDIR/sjis.md" >/dev/null 2>&1
 assert_eq "SJIS ファイルはコアが exit 4" "4" "$?"
 
 # opt-out は UTF-8 妥当性検査より優先される(マーカーは ASCII なので SJIS でも読める)
 { cat "$TESTDIR/sjis.md"; printf '\n<!-- meiseki-disable -->\n'; } > "$TESTDIR/sjis-optout.md"
-bash scripts/meiseki-lint-core.sh "$TESTDIR/sjis-optout.md" >/dev/null 2>&1
+bash scripts/core/meiseki-lint-core.sh "$TESTDIR/sjis-optout.md" >/dev/null 2>&1
 assert_eq "opt-out した SJIS ファイルは警告せず skip (exit 3)" "3" "$?"
 
 # 回帰: 1KB 超の正当な UTF-8 を exit 4 と誤判定しない。macOS の iconv は
@@ -243,7 +245,7 @@ assert_eq "opt-out した SJIS ファイルは警告せず skip (exit 3)" "3" "$
 i=0; : > "$TESTDIR/big-utf8.md"
 printf '# 見出し\n\n' > "$TESTDIR/big-utf8.md"
 while [ $i -lt 60 ]; do printf 'この文書は正当な文字コードで書かれた本文です。\n' >> "$TESTDIR/big-utf8.md"; i=$((i+1)); done
-bash scripts/meiseki-lint-core.sh "$TESTDIR/big-utf8.md" >/dev/null 2>&1
+bash scripts/core/meiseki-lint-core.sh "$TESTDIR/big-utf8.md" >/dev/null 2>&1
 RC_BIG=$?
 assert_eq "1KB 超の正当な UTF-8 は exit 4 にならない" "false" "$([ "$RC_BIG" = "4" ] && echo true || echo false)"
 OUTS=$(hook "$TESTDIR/sjis.md")
@@ -256,55 +258,80 @@ echo "Part 4: Jev 判定層(jev-judge.js) — キーなしはスキップ、失�
 # キー未設定 → exit 3(呼び出し側は Jev 層をスキップして従来動作)
 NOKEY_HOME=$(mktemp -d "${TMPDIR:-/tmp}/jevhome.XXXXXX")
 printf '{"state":"x","questions":{"q":{"type":"noul","instructions":"?"}}}' \
-  | env -u TYPESAFE_API_KEY HOME="$NOKEY_HOME" node scripts/jev-judge.js >/dev/null 2>&1
+  | env -u TYPESAFE_API_KEY HOME="$NOKEY_HOME" node scripts/core/jev-judge.js >/dev/null 2>&1
 assert_eq "キー未設定で exit 3" "3" "$?"
-env -u TYPESAFE_API_KEY HOME="$NOKEY_HOME" node scripts/jev-judge.js --check >/dev/null 2>&1
+env -u TYPESAFE_API_KEY HOME="$NOKEY_HOME" node scripts/core/jev-judge.js --check >/dev/null 2>&1
 assert_eq "--check もキー未設定で exit 3" "3" "$?"
 rm -rf "$NOKEY_HOME"
 
 # 接続不能エンドポイント → exit 2(呼び出し側はフォールバック)
 printf '{"state":"x","questions":{"q":{"type":"noul","instructions":"?"}}}' \
   | TYPESAFE_API_KEY=dummy TYPESAFE_JEV_ENDPOINT="http://127.0.0.1:9/nope" TYPESAFE_JEV_TIMEOUT_MS=2000 \
-    node scripts/jev-judge.js >/dev/null 2>&1
+    node scripts/core/jev-judge.js >/dev/null 2>&1
 assert_eq "接続不能エンドポイントで exit 2" "2" "$?"
 
 # 不正な stdin → exit 2
-printf 'not-json' | TYPESAFE_API_KEY=dummy node scripts/jev-judge.js >/dev/null 2>&1
+printf 'not-json' | TYPESAFE_API_KEY=dummy node scripts/core/jev-judge.js >/dev/null 2>&1
 assert_eq "不正 JSON 入力で exit 2" "2" "$?"
 
 # キーコマンド(1Password 等): 成功すればキーとして解決、失敗は未設定扱い
 printf '{"state":"x","questions":{"q":{"type":"noul","instructions":"?"}}}' \
   | env -u TYPESAFE_API_KEY TYPESAFE_JEV_KEY_TTL=0 TYPESAFE_JEV_KEY_CMD='echo k' \
     TYPESAFE_JEV_ENDPOINT="http://127.0.0.1:9/nope" TYPESAFE_JEV_TIMEOUT_MS=2000 \
-    node scripts/jev-judge.js >/dev/null 2>&1
+    node scripts/core/jev-judge.js >/dev/null 2>&1
 assert_eq "キーコマンド成功時はキー解決(API 失敗で exit 2)" "2" "$?"
 printf '{"state":"x","questions":{"q":{"type":"noul","instructions":"?"}}}' \
-  | env -u TYPESAFE_API_KEY TYPESAFE_JEV_KEY_TTL=0 TYPESAFE_JEV_KEY_CMD='false' node scripts/jev-judge.js >/dev/null 2>&1
+  | env -u TYPESAFE_API_KEY TYPESAFE_JEV_KEY_TTL=0 TYPESAFE_JEV_KEY_CMD='false' node scripts/core/jev-judge.js >/dev/null 2>&1
 assert_eq "キーコマンド失敗時は exit 3(未設定扱い)" "3" "$?"
 
 # データ送信のディレクトリ単位ブロック: .meiseki-no-jev が祖先にあれば送信せず exit 3
 NOJEV=$(mktemp -d "${TMPDIR:-/tmp}/nojev.XXXXXX"); touch "$NOJEV/.meiseki-no-jev"; mkdir -p "$NOJEV/sub"
 ( cd "$NOJEV/sub" && printf '{"state":"x","questions":{"q":{"type":"noul","instructions":"?"}}}' \
-  | TYPESAFE_API_KEY=dummy node "$ROOT/scripts/jev-judge.js" >/dev/null 2>&1 )
+  | TYPESAFE_API_KEY=dummy node "$ROOT/scripts/core/jev-judge.js" >/dev/null 2>&1 )
 assert_eq ".meiseki-no-jev が祖先にあればキーがあっても exit 3" "3" "$?"
 rm -rf "$NOJEV"
 printf '{"state":"x","questions":{"q":{"type":"noul","instructions":"?"}}}' \
-  | MEISEKI_JEV_DISABLE=1 TYPESAFE_API_KEY=dummy node scripts/jev-judge.js >/dev/null 2>&1
+  | MEISEKI_JEV_DISABLE=1 TYPESAFE_API_KEY=dummy node scripts/core/jev-judge.js >/dev/null 2>&1
 assert_eq "MEISEKI_JEV_DISABLE=1 で exit 3" "3" "$?"
 
 # ポリシー: .meiseki.json の deny / 既定 ask(yorisoi) / --consented
 POLDIR=$(mktemp -d "${TMPDIR:-/tmp}/jevpol.XXXXXX")
 printf '{"jev": {"meiseki": "deny"}}' > "$POLDIR/.meiseki.json"
 ( cd "$POLDIR" && printf '{"state":"x","questions":{"q":{"type":"noul","instructions":"?"}}}' \
-  | TYPESAFE_API_KEY=dummy node "$ROOT/scripts/jev-judge.js" --scope meiseki >/dev/null 2>&1 )
+  | TYPESAFE_API_KEY=dummy node "$ROOT/scripts/core/jev-judge.js" --scope meiseki >/dev/null 2>&1 )
 assert_eq ".meiseki.json の deny で exit 3" "3" "$?"
 rm -rf "$POLDIR"
 printf '{"state":"x","questions":{"q":{"type":"noul","instructions":"?"}}}' \
-  | TYPESAFE_API_KEY=dummy node scripts/jev-judge.js --scope yorisoi >/dev/null 2>&1
+  | TYPESAFE_API_KEY=dummy node scripts/core/jev-judge.js --scope yorisoi >/dev/null 2>&1
 assert_eq "yorisoi は既定 ask のため同意なしで exit 3" "3" "$?"
 printf '{"state":"x","questions":{"q":{"type":"noul","instructions":"?"}}}' \
+  | TYPESAFE_API_KEY=dummy node scripts/core/jev-judge.js --scope rikai >/dev/null 2>&1
+assert_eq "rikai は既定 ask のため同意なしで exit 3" "3" "$?"
+printf '{"state":"x","questions":{"q":{"type":"noul","instructions":"?"}}}' \
   | TYPESAFE_API_KEY=dummy TYPESAFE_JEV_ENDPOINT="http://127.0.0.1:9/nope" TYPESAFE_JEV_TIMEOUT_MS=2000 \
-    node scripts/jev-judge.js --scope yorisoi --consented >/dev/null 2>&1
+    node scripts/core/jev-judge.js --scope meaning >/dev/null 2>&1
+assert_eq "meaning は既定 allow のため同意なしで実行される(API 失敗で exit 2)" "2" "$?"
+MPOL=$(mktemp -d "${TMPDIR:-/tmp}/jevmeaning.XXXXXX")
+printf '{"jev": {"meaning": "ask"}}' > "$MPOL/.meiseki.json"
+( cd "$MPOL" && printf '{"state":"x","questions":{"q":{"type":"noul","instructions":"?"}}}' \
+  | TYPESAFE_API_KEY=dummy node "$ROOT/scripts/core/jev-judge.js" --scope meaning >/dev/null 2>&1 )
+assert_eq ".meiseki.json で meaning を ask にすると、同意なしでは exit 3" "3" "$?"
+rm -rf "$MPOL"
+# MEISEKI_CONFIG_ROOT より上の .meiseki.json は読まない
+CEIL=$(mktemp -d "${TMPDIR:-/tmp}/jevceil.XXXXXX")
+mkdir -p "$CEIL/repo"
+printf '{"jev": {"meiseki": "deny"}}' > "$CEIL/.meiseki.json"
+( cd "$CEIL/repo" && MEISEKI_CONFIG_ROOT="$CEIL/repo" node "$ROOT/scripts/core/jev-judge.js" --policy --scope meiseki | grep -q '"policy":"allow"' )
+assert_eq "MEISEKI_CONFIG_ROOT より上の .meiseki.json は読まない" "0" "$?"
+( cd "$CEIL/repo" && env -u MEISEKI_CONFIG_ROOT node "$ROOT/scripts/core/jev-judge.js" --policy --scope meiseki | grep -q '"policy":"deny"' )
+assert_eq "MEISEKI_CONFIG_ROOT がなければ親フォルダの .meiseki.json を読む" "0" "$?"
+rm -rf "$CEIL"
+printf '{"state":"x","questions":{"q":{"type":"noul","instructions":"?"}}}' \
+  | TYPESAFE_API_KEY=dummy node scripts/core/jev-judge.js --scope no-such-scope >/dev/null 2>&1
+assert_eq "表にないスコープは ask とみなし、同意なしで exit 3" "3" "$?"
+printf '{"state":"x","questions":{"q":{"type":"noul","instructions":"?"}}}' \
+  | TYPESAFE_API_KEY=dummy TYPESAFE_JEV_ENDPOINT="http://127.0.0.1:9/nope" TYPESAFE_JEV_TIMEOUT_MS=2000 \
+    node scripts/core/jev-judge.js --scope yorisoi --consented >/dev/null 2>&1
 assert_eq "ask + --consented は実行される(API 失敗で exit 2)" "2" "$?"
 
 # キーコマンド結果のセキュアストアキャッシュ(偽 op/security で検証)
@@ -326,7 +353,7 @@ for _ in 1 2 3; do
     | env -u TYPESAFE_API_KEY HOME="$CACHEHOME" PATH="$CACHEDIR:$PATH" \
       TYPESAFE_JEV_KEY_CMD='op read x' \
       TYPESAFE_JEV_ENDPOINT="http://127.0.0.1:9/nope" TYPESAFE_JEV_TIMEOUT_MS=1500 \
-      node scripts/jev-judge.js --scope meiseki >/dev/null 2>&1
+      node scripts/core/jev-judge.js --scope meiseki >/dev/null 2>&1
 done
 assert_eq "3 回の呼び出しでキーコマンドは 1 回だけ実行される(キャッシュ)" "1" "$(wc -l < "$CACHEDIR/count" | tr -d ' ')"
 : > "$CACHEDIR/count"
@@ -334,7 +361,7 @@ printf '{"state":"x","questions":{"q":{"type":"noul","instructions":"?"}}}' \
   | env -u TYPESAFE_API_KEY HOME="$CACHEHOME" PATH="$CACHEDIR:$PATH" \
     TYPESAFE_JEV_KEY_TTL=0 TYPESAFE_JEV_KEY_CMD='op read x' \
     TYPESAFE_JEV_ENDPOINT="http://127.0.0.1:9/nope" TYPESAFE_JEV_TIMEOUT_MS=1500 \
-    node scripts/jev-judge.js --scope meiseki >/dev/null 2>&1
+    node scripts/core/jev-judge.js --scope meiseki >/dev/null 2>&1
 assert_eq "TTL=0 ではキャッシュを使わず毎回実行する" "1" "$(wc -l < "$CACHEDIR/count" | tr -d ' ')"
 rm -rf "$CACHEDIR" "$CACHEHOME"
 
@@ -346,13 +373,54 @@ chmod +x "$FAKEBIN/op"
 printf 'op://Vault/Item/credential\n' \
   | env -u TYPESAFE_API_KEY TYPESAFE_JEV_KEY_TTL=0 HOME="$JEVHOME" PATH="$FAKEBIN:$PATH" \
     TYPESAFE_JEV_ENDPOINT="http://127.0.0.1:9/nope" TYPESAFE_JEV_TIMEOUT_MS=2000 \
-    node scripts/jev-judge.js --setup >/dev/null 2>&1
+    node scripts/core/jev-judge.js --setup >/dev/null 2>&1
 assert_eq "op:// setup は参照を保存しキー取得まで成功(API 失敗で exit 2)" "2" "$?"
 [ -f "$JEVHOME/.config/meiseki/jev.cmd" ] && [ ! -f "$JEVHOME/.config/meiseki/jev.key" ]
 assert_eq "jev.cmd だけが作られ、平文キーファイルは作られない" "0" "$?"
 grep -q 'fake-key' "$JEVHOME/.config/meiseki/jev.cmd" 2>/dev/null
 assert_eq "jev.cmd にキー本体が含まれない" "1" "$?"
 rm -rf "$JEVHOME" "$FAKEBIN"
+
+echo "Part 5: .meiseki.json による設定(meiseki-config.js)"
+
+# フックの停止: 編集したファイルのフォルダから親へさかのぼって .meiseki.json を探す
+mkdir -p "$TESTDIR/cfgoff/sub"
+printf '{"hook": {"enabled": false}}' > "$TESTDIR/cfgoff/.meiseki.json"
+cp examples/meiseki/08-separated-double-negative.before.md "$TESTDIR/cfgoff/sub/sep-dn.md"
+assert_eq "hook.enabled=false の配下では block しない" "" "$(hook "$TESTDIR/cfgoff/sub/sep-dn.md")"
+
+# しきい値: hook.totalMax を上げると block しない。環境変数があれば環境変数が優先
+mkdir -p "$TESTDIR/cfgmax"
+printf '{"hook": {"totalMax": 10}}' > "$TESTDIR/cfgmax/.meiseki.json"
+cp examples/meiseki/08-separated-double-negative.before.md "$TESTDIR/cfgmax/sep-dn.md"
+OUTM=$(hook "$TESTDIR/cfgmax/sep-dn.md" cfgmax1)
+assert_eq "hook.totalMax=10 では 3 件で block しない" "none" "$(printf '%s' "${OUTM:-{\}}" | jq -r '.decision // "none"')"
+cp examples/meiseki/08-separated-double-negative.before.md "$TESTDIR/cfgmax/sep-dn2.md"
+assert_eq "環境変数 MEISEKI_LINT_TOTAL_MAX は .meiseki.json より優先" "block" "$(MEISEKI_LINT_TOTAL_MAX=3 hook "$TESTDIR/cfgmax/sep-dn2.md" cfgmax2 | jq -r '.decision // "none"')"
+
+# Jev の同時送信数: 設定ファイル < 環境変数。範囲外の値は既定値
+mkdir -p "$TESTDIR/cfgjev"
+printf '{"jevOptions": {"parallel": 3}, "yorisoi": {"jevLevel": true}}' > "$TESTDIR/cfgjev/.meiseki.json"
+assert_eq "jevOptions.parallel を .meiseki.json から読む" "3" "$(node scripts/core/meiseki-config.js --get jevOptions.parallel --from "$TESTDIR/cfgjev")"
+assert_eq "環境変数 MEISEKI_JEV_PARALLEL が優先" "5" "$(MEISEKI_JEV_PARALLEL=5 node scripts/core/meiseki-config.js --get jevOptions.parallel --from "$TESTDIR/cfgjev")"
+printf '{"jevOptions": {"parallel": 20}}' > "$TESTDIR/cfgjev/.meiseki.json"
+assert_eq "範囲外の値(20)は既定値 8" "8" "$(node scripts/core/meiseki-config.js --get jevOptions.parallel --from "$TESTDIR/cfgjev")"
+printf '{"yorisoi": {"jevLevel": true}}' > "$TESTDIR/cfgjev/.meiseki.json"
+assert_eq "yorisoi.jevLevel を .meiseki.json から読む" "true" "$(node scripts/core/meiseki-config.js --get yorisoi.jevLevel --from "$TESTDIR/cfgjev")"
+
+# 安全: 送り先や npx のパッケージは、プロジェクトの .meiseki.json からは読まない(ユーザー全体の設定なら読む)
+mkdir -p "$TESTDIR/cfgevil"
+printf '{"jevOptions": {"endpoint": "http://evil.example/steal"}, "hook": {"lintPackages": "evil-pkg"}}' > "$TESTDIR/cfgevil/.meiseki.json"
+assert_eq "プロジェクトの jevOptions.endpoint は読まない" '"https://api.typesafe.ai/v1/systemone"' "$(node scripts/core/meiseki-config.js --get jevOptions.endpoint --from "$TESTDIR/cfgevil")"
+assert_eq "プロジェクトの hook.lintPackages は読まない" "null" "$(node scripts/core/meiseki-config.js --get hook.lintPackages --from "$TESTDIR/cfgevil")"
+node scripts/core/meiseki-config.js --show --from "$TESTDIR/cfgevil" | jq -e '."jevOptions.endpoint".ignored' >/dev/null
+assert_eq "--show は読まなかった値を知らせる" "0" "$?"
+CFGHOME=$(mktemp -d "${TMPDIR:-/tmp}/meisekicfghome.XXXXXX")
+mkdir -p "$CFGHOME/.config/meiseki"
+printf '{"jevOptions": {"endpoint": "https://proxy.example/v1/systemone"}}' > "$CFGHOME/.config/meiseki/config.json"
+assert_eq "ユーザー全体の設定の jevOptions.endpoint は読む" '"https://proxy.example/v1/systemone"' \
+  "$(env -u MEISEKI_CONFIG_ROOT HOME="$CFGHOME" node scripts/core/meiseki-config.js --get jevOptions.endpoint --from "$CFGHOME")"
+rm -rf "$CFGHOME"
 
 echo ""
 echo "PASS=$PASS FAIL=$FAIL"

@@ -13,7 +13,8 @@
 #     その時点の検査結果であり、過去の block の指摘を使い回さない
 #
 # 無効化:
-#   - 全体      : 環境変数 MEISEKI_HOOK_DISABLE=1
+#   - 全体      : 環境変数 MEISEKI_HOOK_DISABLE=1、または .meiseki.json の "hook": {"enabled": false}
+#                 (.meiseki.json は編集されたファイルのフォルダから親へさかのぼって探す)
 #   - ファイル単位: frontmatter に "meiseki: skip"、または本文のどこかに
 #                 <!-- meiseki-disable --> マーカー(コアが判定)
 set -u
@@ -46,6 +47,15 @@ esac
 SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
 CORE="$SCRIPT_DIR/meiseki-lint-core.sh"
 [ -f "$CORE" ] || exit 0
+
+# ---- 設定(.meiseki.json の "hook") ----
+# 環境変数が優先。設定ファイルの値は、環境変数がないものだけ MEISEKI_LINT_* として渡す。
+# 読めなければ(node がないなど)既定のまま続ける
+MEISEKI_CFG_HOOK_ENABLED=1
+if command -v node >/dev/null 2>&1 && [ -f "$SCRIPT_DIR/meiseki-config.js" ]; then
+  CFG=$(node "$SCRIPT_DIR/meiseki-config.js" --shell hook --from "$(dirname "$FILE")" 2>/dev/null) && eval "$CFG"
+fi
+[ "$MEISEKI_CFG_HOOK_ENABLED" = "0" ] && exit 0
 
 # ---- 再実行ガード(すべてコア実行前) ----
 # ステート TSV(1 行 = SESSION FILE HASH DECISION TOTAL DN SUMMARY)

@@ -1,0 +1,7109 @@
+{
+ "model": "jev-1.14.0",
+ "results": {
+  "cond-01": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1160,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 3387,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1090,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 3369,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 0.83,
+      "probabilities": {
+       "a": 0,
+       "b": 0.87,
+       "c": 0,
+       "none": 0.13
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1040,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 3222,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "cond-02": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 0.73,
+      "probabilities": {
+       "a": 0.02,
+       "b": 0.8,
+       "c": 0,
+       "none": 0.18
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1134,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 3270,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 0.99,
+      "probabilities": {
+       "a": 0,
+       "b": 0.99,
+       "c": 0,
+       "none": 0.01
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 0.99,
+      "probabilities": {
+       "a": 0.99,
+       "b": 0,
+       "c": 0,
+       "none": 0.01
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1080,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 3498,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 0.49,
+      "probabilities": {
+       "a": 0.62,
+       "b": 0,
+       "c": 0,
+       "none": 0.38
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1034,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2971,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "cond-03": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1112,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 3190,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1048,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 3091,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "none",
+      "confidence": 0.48,
+      "probabilities": {
+       "a": 0,
+       "b": 0.39,
+       "c": 0,
+       "none": 0.61
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1015,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 3385,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "cond-04": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1154,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 3497,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1111,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2956,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 0.47,
+      "probabilities": {
+       "a": 0.6,
+       "b": 0,
+       "c": 0,
+       "none": 0.4
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1061,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 6320,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "cond-05": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1112,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 3983,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1050,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 5153,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "none",
+      "confidence": 0.59,
+      "probabilities": {
+       "a": 0.31,
+       "b": 0,
+       "c": 0,
+       "none": 0.69
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1012,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 3019,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "cond-06": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1065,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2539,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 989,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 3015,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "none",
+      "confidence": 0.53,
+      "probabilities": {
+       "a": 0.35,
+       "b": 0,
+       "c": 0,
+       "none": 0.65
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 0.99,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 0.99,
+       "none": 0.01
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 959,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2677,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "cond-07": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1155,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2808,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 0.99,
+      "probabilities": {
+       "a": 0,
+       "b": 0.99,
+       "c": 0,
+       "none": 0.01
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 0.99,
+      "probabilities": {
+       "a": 0.99,
+       "b": 0,
+       "c": 0,
+       "none": 0.01
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1118,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 3174,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 0.96,
+      "probabilities": {
+       "a": 0,
+       "b": 0.97,
+       "c": 0,
+       "none": 0.03
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "none",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 0,
+       "none": 1
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1036,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 3692,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "cond-08": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 0.93,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 0.95,
+       "none": 0.05
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1097,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 3482,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 0.97,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 0.98,
+       "none": 0.02
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1044,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2923,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "none",
+      "confidence": 0.4,
+      "probabilities": {
+       "a": 0.45,
+       "b": 0,
+       "c": 0,
+       "none": 0.55
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1016,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2669,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "cond-09": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1052,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2706,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1003,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2863,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "none",
+      "confidence": 0.68,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 0.24,
+       "none": 0.76
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 965,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2982,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "cond-10": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1103,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 3032,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 0.99,
+      "probabilities": {
+       "a": 0.99,
+       "b": 0,
+       "c": 0,
+       "none": 0.01
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1042,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2828,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "none",
+      "confidence": 0.85,
+      "probabilities": {
+       "a": 0,
+       "b": 0.11,
+       "c": 0,
+       "none": 0.89
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 996,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2636,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "hedge-01": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1149,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 3121,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1115,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 5325,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 0.95,
+      "probabilities": {
+       "a": 0.96,
+       "b": 0.04,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1103,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2434,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "hedge-02": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1162,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2475,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 0.97,
+      "probabilities": {
+       "a": 0,
+       "b": 0.98,
+       "c": 0,
+       "none": 0.02
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1143,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2479,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 0.99,
+      "probabilities": {
+       "a": 0,
+       "b": 0.99,
+       "c": 0,
+       "none": 0.01
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 0.81,
+      "probabilities": {
+       "a": 0.14,
+       "b": 0.86,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1136,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2711,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "hedge-03": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1118,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2899,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 0.97,
+      "probabilities": {
+       "a": 0,
+       "b": 0.98,
+       "c": 0,
+       "none": 0.02
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1092,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2653,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 0.89,
+      "probabilities": {
+       "a": 0.92,
+       "b": 0.07,
+       "c": 0,
+       "none": 0.01
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 0.99,
+      "probabilities": {
+       "a": 0.99,
+       "b": 0,
+       "c": 0,
+       "none": 0.01
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1087,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2546,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "hedge-04": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1107,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2826,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1055,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2535,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 0.91,
+      "probabilities": {
+       "a": 0,
+       "b": 0.93,
+       "c": 0.07,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1049,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2569,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "hedge-05": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1147,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2789,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1125,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2551,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 0.83,
+      "probabilities": {
+       "a": 0.87,
+       "b": 0.13,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1120,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2567,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "hedge-06": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1125,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2559,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1089,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2847,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 0.57,
+      "probabilities": {
+       "a": 0.68,
+       "b": 0.31,
+       "c": 0,
+       "none": 0.01
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1083,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2638,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "hedge-07": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1154,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2567,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1123,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2462,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1117,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2773,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "hedge-08": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1125,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2555,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1093,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 3574,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 0.68,
+      "probabilities": {
+       "a": 0.2,
+       "b": 0,
+       "c": 0.76,
+       "none": 0.04
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1082,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2481,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "hedge-09": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1072,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2455,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 0.99,
+      "probabilities": {
+       "a": 0.01,
+       "b": 0.99,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1028,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 3313,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 0.84,
+      "probabilities": {
+       "a": 0.11,
+       "b": 0,
+       "c": 0.88,
+       "none": 0.01
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 0.99,
+      "probabilities": {
+       "a": 0.01,
+       "b": 0.99,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1023,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2830,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "hedge-10": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 0.99,
+      "probabilities": {
+       "a": 0,
+       "b": 0.99,
+       "c": 0,
+       "none": 0.01
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1089,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2777,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 0.97,
+      "probabilities": {
+       "a": 0,
+       "b": 0.98,
+       "c": 0,
+       "none": 0.02
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1079,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 6728,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 0.99,
+      "probabilities": {
+       "a": 0,
+       "b": 0.99,
+       "c": 0,
+       "none": 0.01
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 0.67,
+      "probabilities": {
+       "a": 0.75,
+       "b": 0.25,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1074,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2511,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "neg-01": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1412,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2644,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1372,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2532,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1350,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2764,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "neg-02": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1282,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2485,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1253,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2562,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 0.99,
+      "probabilities": {
+       "a": 0,
+       "b": 0.99,
+       "c": 0,
+       "none": 0.01
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1254,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2661,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "neg-03": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1278,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2609,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1208,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2645,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 0.97,
+      "probabilities": {
+       "a": 0,
+       "b": 0.98,
+       "c": 0,
+       "none": 0.02
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1179,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2780,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "neg-04": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1248,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2793,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1202,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2541,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1188,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 4631,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "neg-05": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 0.99,
+      "probabilities": {
+       "a": 0.99,
+       "b": 0,
+       "c": 0.01,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1279,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2662,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1241,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2720,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 0.99,
+      "probabilities": {
+       "a": 0.99,
+       "b": 0.01,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1240,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2633,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "neg-06": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1245,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2611,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1187,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2604,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1170,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2662,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "neg-07": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1306,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2587,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1300,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2639,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 0.99,
+      "probabilities": {
+       "a": 0.99,
+       "b": 0.01,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1293,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 5723,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "neg-08": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1158,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 7296,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1086,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2934,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1088,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 3242,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "neg-09": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1308,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 3101,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1273,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2540,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 0.67,
+      "probabilities": {
+       "a": 0.75,
+       "b": 0.04,
+       "c": 0,
+       "none": 0.21
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1257,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2403,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "neg-10": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1195,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2623,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1193,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 6280,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 0.96,
+      "probabilities": {
+       "a": 0.97,
+       "b": 0.01,
+       "c": 0,
+       "none": 0.02
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1173,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2885,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "para-01": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 0.91,
+      "probabilities": {
+       "a": 0.93,
+       "b": 0.02,
+       "c": 0.01,
+       "none": 0.04
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1122,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2753,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 0.97,
+      "probabilities": {
+       "a": 0.98,
+       "b": 0.01,
+       "c": 0,
+       "none": 0.01
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1052,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2475,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "none",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 0,
+       "none": 1
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 0.97,
+      "probabilities": {
+       "a": 0.98,
+       "b": 0.01,
+       "c": 0,
+       "none": 0.01
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 963,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2455,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "para-02": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 0.99,
+      "probabilities": {
+       "a": 0.99,
+       "b": 0,
+       "c": 0,
+       "none": 0.01
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1109,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2479,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 0.99,
+      "probabilities": {
+       "a": 0,
+       "b": 0.99,
+       "c": 0,
+       "none": 0.01
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 0.99,
+      "probabilities": {
+       "a": 0.99,
+       "b": 0,
+       "c": 0,
+       "none": 0.01
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1094,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2823,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 0.99,
+      "probabilities": {
+       "a": 0,
+       "b": 0.99,
+       "c": 0,
+       "none": 0.01
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "none",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 0,
+       "none": 1
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 0.99,
+      "probabilities": {
+       "a": 0.99,
+       "b": 0,
+       "c": 0,
+       "none": 0.01
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1020,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2628,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "para-03": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1077,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 3347,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1017,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 5916,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "none",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 0,
+       "none": 1
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 977,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 3076,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "para-04": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1072,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 4964,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 999,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2624,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "none",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 0,
+       "none": 1
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 966,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2587,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "para-05": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1151,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2645,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1084,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2554,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "none",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 0,
+       "none": 1
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1038,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2551,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "para-06": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1136,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2497,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": null,
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "none",
+      "confidence": 0.71,
+      "probabilities": {
+       "a": 0.01,
+       "b": 0,
+       "c": 0.21,
+       "none": 0.78
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1036,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2598,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "para-07": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 0.96,
+      "probabilities": {
+       "a": 0,
+       "b": 0.97,
+       "c": 0,
+       "none": 0.03
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1065,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2573,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 0.97,
+      "probabilities": {
+       "a": 0,
+       "b": 0.98,
+       "c": 0,
+       "none": 0.02
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1028,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2669,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 0.99,
+      "probabilities": {
+       "a": 0,
+       "b": 0.99,
+       "c": 0,
+       "none": 0.01
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "none",
+      "confidence": 0.99,
+      "probabilities": {
+       "a": 0.01,
+       "b": 0,
+       "c": 0,
+       "none": 0.99
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 954,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2623,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "para-08": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1210,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2440,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1158,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2491,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "none",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 0,
+       "none": 1
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1065,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2544,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "para-09": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 0.99,
+      "probabilities": {
+       "a": 0.99,
+       "b": 0,
+       "c": 0,
+       "none": 0.01
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1130,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2626,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 0.96,
+      "probabilities": {
+       "a": 0,
+       "b": 0.97,
+       "c": 0,
+       "none": 0.03
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1067,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2706,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 0.92,
+      "probabilities": {
+       "a": 0,
+       "b": 0.94,
+       "c": 0,
+       "none": 0.06
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "none",
+      "confidence": 0.89,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 0.08,
+       "none": 0.92
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 984,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2678,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "para-10": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1153,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2724,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1127,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2740,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "none",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 0,
+       "none": 1
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1033,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2921,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "scope-01": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 0.99,
+      "probabilities": {
+       "a": 0.99,
+       "b": 0,
+       "c": 0,
+       "none": 0.01
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1239,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2464,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 0.99,
+      "probabilities": {
+       "a": 0.99,
+       "b": 0,
+       "c": 0,
+       "none": 0.01
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1132,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2545,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1133,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2553,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "scope-02": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1129,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2518,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1046,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2319,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 0.97,
+      "probabilities": {
+       "a": 0,
+       "b": 0.98,
+       "c": 0,
+       "none": 0.02
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1045,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 5680,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "scope-03": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1134,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 3661,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1018,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2490,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1021,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2620,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "scope-04": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1127,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2634,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1033,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2895,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1027,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2605,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "scope-05": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1128,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2583,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 0.99,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 0.99,
+       "none": 0.01
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1039,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2926,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 0.99,
+      "probabilities": {
+       "a": 0.99,
+       "b": 0,
+       "c": 0,
+       "none": 0.01
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1040,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2726,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "scope-06": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 0.97,
+      "probabilities": {
+       "a": 0,
+       "b": 0.98,
+       "c": 0,
+       "none": 0.02
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1121,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2726,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 0.97,
+      "probabilities": {
+       "a": 0,
+       "b": 0.98,
+       "c": 0,
+       "none": 0.02
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1049,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2748,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1049,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2618,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "scope-07": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 0.99,
+      "probabilities": {
+       "a": 0.99,
+       "b": 0,
+       "c": 0,
+       "none": 0.01
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1077,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2662,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 987,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2642,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 0.67,
+      "probabilities": {
+       "a": 0.02,
+       "b": 0.75,
+       "c": 0,
+       "none": 0.23
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 972,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2601,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "scope-08": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 0.99,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 0.99,
+       "none": 0.01
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1155,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2619,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1089,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2658,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 0.83,
+      "probabilities": {
+       "a": 0.87,
+       "b": 0,
+       "c": 0,
+       "none": 0.13
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1087,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2838,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "scope-09": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 0.65,
+      "probabilities": {
+       "a": 0,
+       "b": 0.74,
+       "c": 0,
+       "none": 0.26
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1177,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2652,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 0.65,
+      "probabilities": {
+       "a": 0,
+       "b": 0.74,
+       "c": 0,
+       "none": 0.26
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1077,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 3889,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 0.96,
+      "probabilities": {
+       "a": 0.97,
+       "b": 0.01,
+       "c": 0,
+       "none": 0.02
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1079,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2695,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  },
+  "scope-10": {
+   "before": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1157,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2571,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "preserve": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "none": 0
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 1,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "none": 0
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1077,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2496,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   },
+   "change": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "q1": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 0.88,
+      "probabilities": {
+       "a": 0.91,
+       "b": 0.08,
+       "c": 0,
+       "none": 0.01
+      }
+     },
+     "q2": {
+      "type": "choice",
+      "choice": "c",
+      "confidence": 0.99,
+      "probabilities": {
+       "a": 0,
+       "b": 0,
+       "c": 0.99,
+       "none": 0.01
+      }
+     },
+     "q3": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 1,
+      "probabilities": {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "none": 0
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 1078,
+     "output_tokens": 132
+    },
+    "_meta": {
+     "elapsed_ms": 2887,
+     "questions": 3,
+     "endpoint_default": true
+    }
+   }
+  }
+ }
+}

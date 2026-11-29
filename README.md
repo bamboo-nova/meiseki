@@ -92,7 +92,7 @@ codex plugin add meiseki@bamboo-nova-ja-tools
 
 - プラグインを使わない場合の代替: スキルは `.agents/skills/meiseki/` を
   `~/.agents/skills/` にコピーすれば全プロジェクトで使える。フックはプロジェクトの
-  `.codex/hooks.json` に `scripts/codex-hook.sh` への絶対パスを書けば同じ検査が走る。
+  `.codex/hooks.json` に `scripts/core/codex-hook.sh` への絶対パスを書けば同じ検査が走る。
 - Codex のサンドボックスがネットワークを遮断していると、フック内の `npx` が
   パッケージを取得できず検査は素通しになる（フェイルオープン）。事前に一度
   `npm run lint -- <適当な md>` を実行してキャッシュを温めておくと確実に動く。
@@ -155,7 +155,7 @@ flowchart TD
 - v0.9.0 の Jev 層は、従来 LLM が時間をかけていた**文脈判断だけ**を肩代わりする。
   キーがなければ ② は丸ごとスキップされ、従来の二層とまったく同じに動く。
   速度の実測（約 70 倍）と採用条件は後述の[「Jev 高速判定層」](#jev-高速判定層v090-から)を参照。
-- MCP サーバーは持たない。textlint は `npx`、Jev は同梱の `scripts/jev-judge.js` で呼ぶ。
+- MCP サーバーは持たない。textlint は `npx`、Jev は同梱の `scripts/core/jev-judge.js` で呼ぶ。
 - プラグイン全体の構成図（コンポーネントの棚卸しと実行フロー）は `docs/diagrams/` にある。
 
 ### 使い方
@@ -186,28 +186,60 @@ U+FFFD は元の文字が失われていて推測復元が危険なため、正�
 
 リライトの前後で「変わってはいけないもの」が変わっていないかを、同梱のスクリプトで機械的に比べる。書き換えた LLM が自分で読み直すだけでは、見落としに気づく手段がないためである。最も重い失敗は、二重否定を畳むときの論理の反転(`「影響がないとは言えません」` → `「影響しません」`)である。
 
-| 比べるもの | 恐れありとする変化 |
-|---|---|
-| 保護領域(コード・引用・数式・URL) | 1 文字でも変わった |
-| 数値・識別子(API 名・関数名など)・「」の語 | 文書全体から消えた、または原文にないものが現れた |
-| 否定の数 | 段落ごとの増減が奇数(二重否定を正しく畳むと 2 つずつ減るため、偶数の減少は畳み込みとみなす) |
-| 条件・例外・限定の印(`場合`・`ただし`・`のみ` など) | 段落ごとに減った |
-| 確度・義務・全称・部分の印(`ことがある`・`べき`・`常に`・`一部` など) | 段落ごとに減った(`ことがある` → `する` のような言い切りへの変化) |
+指摘は、言い換えの余地があるかどうかで 2 段階に分ける(v0.11.1 から)。
+
+| 比べるもの | 指摘する変化 | 段階 |
+|---|---|---|
+| 保護領域(コード・引用・数式・URL) | 1 文字でも変わった | 恐れあり |
+| 数値(値と単位)・識別子(API 名・関数名など)・「」の語 | 文書全体から消えた、または原文にないものが現れた | 恐れあり |
+| 否定の数 | 段落ごとの増減が奇数(二重否定を正しく畳むと 2 つずつ減るため、偶数の減少は畳み込みとみなす) | 要確認 |
+| 条件・例外・限定の印(`場合`・`ただし`・`のみ` など) | 段落ごとに減った | 要確認 |
+| 確度・義務・全称・部分の印(`ことがある`・`べき`・`常に`・`一部` など) | 段落ごとに減った(`ことがある` → `する` のような言い切りへの変化) | 要確認 |
+| 数値の修飾(`最大`・`約`・`以上` など) | 同じ値で修飾の種類が変わった(`最大 5 回` と `5 回まで` は同じとみなす) | 要確認 |
+
+事実(数値・識別子・コード)は言い換えようがないので、変われば恐れありとする。否定・条件・確度の印は、正しい言い換え(`場合には` → `〜と`、`保証するものではありません` → `保証しません`)でも増減するので、要確認にとどめる。
 
 - 印は言い換えや活用の違いをまとめて数える。`ことがある`・`こともある`・`場合がある` はどれも「可能性」の印 1 つとして扱う
 - 段落は文字の重なりで前後を対応づける。meiseki は文の分割や統合、段落の削除をするので、文単位ではなく段落単位で比べる
 - 恐れありの段落は、LLM が 1 回だけ直して再検査する。それでも残れば、スクリプトがその段落を原文に戻す。意味を保ったまま直せない箇所は原文のまま残す、というガードレールを機械で守る
+- 要確認の段落は、LLM が原文と読み比べ、印が表していた意味が残っているかを確かめる。残っていなければ直す。自動では戻さない
+- 架空の説明文 50 組の正しい書き換えで測ると、恐れありが出たのは 1 組だった。この 1 組でも、書き換えが原文にない数値を計算して書いており、指摘として正しい。意味を変えた書き換え 50 組では、48 組で恐れありか要確認が出た。データは `experiments/fidelity-benchmark/` にある
 - スクリプトは印の増減を報告するだけで、意味が保たれたかの合否は決めない。何も出なかったことは合格を意味しないので、LLM による確認も続けて行う
 - 所要時間は文字数にほぼ比例し、2.5 万字で約 0.1 秒、25 万字で約 0.9 秒(Apple M1 での実測)。どの大きさでも textlint 1 回の 5% 未満で、リライト全体の速度はほとんど変わらない。測定方法と生データは `experiments/meaning-benchmark/` にある(`npm run bench:meaning` で再計測できる)
 - 依存パッケージなし・ネットワーク不要で、どのホストでも同じに動く。`node` が使えない環境では機械検算を飛ばし、LLM による確認だけで進む(textlint と同じフェイルオープン)
 
-手動で実行する場合は次のとおり。終了コードは 0 = 恐れなし、1 = 恐れあり、2 = 判定不能、3 = 対象外(日本語なし)。
+手動で実行する場合は次のとおり。終了コードは 0 = 指摘なし、1 = 恐れありか要確認がある、2 = 判定不能、3 = 対象外(日本語なし)。
 
 ```bash
 npm run check:meaning -- --before 前.md --after 後.md          # 指摘を表示
 npm run check:meaning -- --before 前.md --after 後.md --json   # JSON で出力
 npm run check:meaning -- --before 前.md --after 後.md --revert-risky --out 最終.md   # 恐れありの段落を原文に戻す
 npm run test:meaning   # 意味を保った 10 組と、意味を変えた 7 種類などのテスト(例は examples/meaning/)
+```
+
+### Jev による意味の判定（v0.12.0 から・任意）
+
+Jev が使えるときは、書き換えで変わった段落の原文と書き換え後を並べて Jev に渡し、意味が保たれたかを判定させる。決定論の検算は「印の数」しか見ないので、正しい言い換えでも要確認が出る。印を数える規則を増やしても、言い換えの組み合わせには追いつかない。そこで、意味の判定そのものを Jev に任せる。
+
+| 観点 | 質問の型 | 答えの例 |
+|---|---|---|
+| 確度 | Choice | 同じ ／ 強まった（可能性 → 断定） ／ 弱まった |
+| 対象範囲 | Choice | 同じ ／ 広がった ／ 狭まった |
+| 条件・例外 | Choice | 保たれた ／ 消えた ／ 変わった ／ 増えた |
+| 否定の向き | Choice | 同じ ／ 逆になった |
+| 情報の欠け | Noul | 原文の事実が書き換え後から抜けているか |
+| 全体 | Score | 同じ意味 〜 逆の意味の 4 段階 |
+
+- どれか 1 つでも「変わった」と判定されたら指摘する（平均はとらない）。指摘された段落は 1 回だけ直し、直らなければ原文に戻す
+- 数値・識別子・コードは、これまでどおり決定論の検算で判定する。Jev が使えない環境では、v0.11.1 と同じく LLM が要確認を読み比べる
+- 精度: 閾値は架空の説明文 100 組（調整用）だけで決めた。そのうえで、別に書き起こして固定しておいた 100 組（検証用）で 1 回だけ測った。結果は、意味を変えた書き換えの検出 96%（48/50）、正しい書き換えの誤検出 2%（1/50）だった。確度の強化は見逃しが出やすいので、確度の要確認だけは Jev を使うときも LLM が読み比べる。手順・データ・生の結果は `experiments/fidelity-benchmark/` にある
+- 送信: 書き換えで変わった段落をすべて送る。文書の大半を送ることもある。スコープは `meaning` で、既定は `allow`（確認せずに送る）。TypeSafe は申請すれば ZDR を適用できるので、既定では確認しない。ZDR では、送った文章が保持されない。確認したい場合は `.meiseki.json` で `ask`、送りたくない場合は `deny` にする
+- 速度: Jev の応答は、文の量によらず 1 リクエスト 2〜5 秒かかる。変わった段落を 1 リクエストに最大 8 組まとめ、複数のリクエストは同じプロセスから最大 8 件同時に送る。長さを理由に止めることはしない。Step 6 では textlint・markdownlint と同時に走らせる。待ち時間は 300 字で 2.9 秒、9.6 万字で 7.2 秒で、Jev で増えるのは 2 秒以下だった。工程別の実測は `experiments/pipeline-benchmark/` にある
+
+```bash
+npm run check:meaning-jev -- --before 前.md --after 後.md          # 判定を表示
+npm run check:meaning-jev -- --before 前.md --after 後.md --revert --out 最終.md   # 指摘された段落を原文に戻す
+npm run bench:meaning-jev -- --set dev --rescore experiments/fidelity-benchmark/results/dev/raw.json   # 保存した生データで採点し直す
 ```
 
 ### Jev 高速判定層（v0.9.0 から）
@@ -235,14 +267,14 @@ Jev はバッチでも単問 1 回とほぼ同じ時間で返すため、「全�
   2. Claude Code の設定(MCP サーバーのキー設定と同じ要領): `~/.claude/settings.json` の `"env"` に `"TYPESAFE_API_KEY": "..."` を書くと、スキルの実行環境に自動で引き継がれる
   3. 環境変数: シェルで `TYPESAFE_API_KEY` を設定する(最優先で参照される。CI 向け)
   4. キーコマンド: 1Password 等の鍵管理ツールを使っている場合の任意の方式。シェルの設定ファイルに `export TYPESAFE_JEV_KEY_CMD='op read "op://Private/TypeSafe Jev/credential"'` と書く。設定に残るのは取得コマンドの文字列だけで、キー本体はどのファイルにも残らない
-  - キーコマンドと `op://` 参照の取得結果は、OS のセキュアストア(macOS=キーチェーン / Linux=libsecret / Windows=DPAPI)に 1 時間キャッシュされる。これにより 1Password の承認プロンプトは 1 時間に 1 回で済む。キャッシュは暗号化保存で平文ファイルは作らず、期限切れのエントリは Jev 層の次回起動時に削除される(キーの解決経路に関係なく掃除される)。`TYPESAFE_JEV_KEY_TTL`(秒)で期間を変更、`0` で無効化、`node scripts/jev-judge.js --clear-cache` で即時削除できる。対応ストアがない環境(ヘッドレス Linux 等)ではキャッシュせず毎回取得する
+  - キーコマンドと `op://` 参照の取得結果は、OS のセキュアストア(macOS=キーチェーン / Linux=libsecret / Windows=DPAPI)に 1 時間キャッシュされる。これにより 1Password の承認プロンプトは 1 時間に 1 回で済む。キャッシュは暗号化保存で平文ファイルは作らず、期限切れのエントリは Jev 層の次回起動時に削除される(キーの解決経路に関係なく掃除される)。`TYPESAFE_JEV_KEY_TTL`(秒)で期間を変更、`0` で無効化、`node scripts/core/jev-judge.js --clear-cache` で即時削除できる。対応ストアがない環境(ヘッドレス Linux 等)ではキャッシュせず毎回取得する
   - 平文の扱い: キーを直接貼る方式((1) のキー貼り付け・(2)・(3))は、ユーザー領域の設定ファイルにキーが平文で残る(権限で保護)。キー本体をディスクに残したくない場合は、(1) の `op://` 参照か (4) を使う
   - Claude Code のセッション内からなら、「Jev のキーを設定したい」と頼むとスキルが実行コマンドを案内する(プラグインとしてインストールした場合も、設置先のパスをスキルが解決する)。`!` プレフィックスのターミナル実行なので、キー入力はエコーされず会話ログにも残らない
   - マーケットプレイス(`claude plugin install`)で導入した場合は、リポジトリを clone しなくても次の 2 行で設定できる
 
     ```bash
     MEISEKI_DIR=$(ls -d ~/.claude/plugins/cache/bamboo-nova-ja-tools/meiseki/* | sort -V | tail -1)
-    node "$MEISEKI_DIR/scripts/jev-judge.js" --setup
+    node "$MEISEKI_DIR/scripts/core/jev-judge.js" --setup
     ```
 
   - キーの保存先は `~/.config/meiseki/` で、プラグインの設置場所と独立している。プラグインを更新・再インストールしてもキー設定はそのまま使える
@@ -254,7 +286,7 @@ Jev はバッチでも単問 1 回とほぼ同じ時間で返すため、「全�
 外部へ送信したくない文書を扱う場合は、次のいずれかで Jev を無効化できる。いずれも従来動作への完全なフォールバックで、機能は失われない。
 
 - そのプロジェクトのルートに `.meiseki-no-jev` ファイルを置く(空で可)。作業ディレクトリの祖先も探索されるため、リポジトリ単位で確実に止まる
-- プロジェクトの `.meiseki.json` でスコープ別のポリシーを書く。例: `{"jev": {"meiseki": "ask", "yorisoi": "deny"}}`。`deny` は常に拒否、`ask` はスキルがその都度ユーザーに確認してから実行する(既定: meiseki=allow、yorisoi=ask)。コピーして使える設定例と、置き場所・値の意味・確かめ方は [`examples/config/`](examples/config/) にある
+- プロジェクトの `.meiseki.json` でスコープ別のポリシーを書く。例: `{"jev": {"meiseki": "ask", "yorisoi": "deny"}}`。`deny` は常に拒否、`ask` はスキルがその都度ユーザーに確認してから実行する。既定は meiseki=allow、yorisoi=ask、meaning=allow、rikai=ask。`.meiseki.json` には、Jev の同時送信数、フックの有効化としきい値、yorisoi の Jev 利用も書ける。環境変数の多くを 1 か所にまとめられる。コピーして使える設定例と、置き場所・値の意味・確かめ方は [`examples/config/`](examples/config/) にある
 - 環境変数 `MEISEKI_JEV_DISABLE=1` を設定する(セッション・CI 単位)
 - そもそもキーを設定しない(既定の状態)
 - 上記の実測の対象データ・再現手順・生データは `experiments/jev-benchmark/` にある(`npm run bench:jev` で随時再計測できる)
@@ -346,7 +378,7 @@ RLS = Σ(カテゴリ件数 × 重み) ÷ 本文の文数 × 100   （低いほ�
 - 準拠する規範：[在留支援のためのやさしい日本語ガイドライン](https://www.moj.go.jp/isa/support/portal/plainjapanese_guideline.html)（2020年8月）。
   二重否定の禁止・受身や推測表現の回避・敬語の単純化・表記規則（西暦、
   午前/午後、「〜」の禁止）などを、textlint と同梱の prh 辞書（`prh-yorisoi.yml`）で機械検出する
-- 語彙レベルの機械判定：同梱スクリプト（`scripts/yorisoi-vocab-check.js`）が
+- 語彙レベルの機械判定：同梱スクリプト（`scripts/core/yorisoi-vocab-check.js`）が
   形態素解析（kuromoji.js。初回のみ自動取得）で本文を分解し、同梱の語彙リストと照合して
   目標レベルを超える語を行位置つきで報告する。既定の目標は **N4 相当**（`「N3 で」`のように変更可）
 - **「N○相当」はすべて推定値**。JLPT の公式語彙リストは2010年以降非公開のため、
@@ -446,7 +478,7 @@ Claude は同一セッション内で meiseki を適用し、ファイルを書�
 Claude が report.md を Write / Edit
         │
         ▼
-[PostToolUse hook] scripts/meiseki-check.sh（検査本体は scripts/meiseki-lint-core.sh）
+[PostToolUse hook] scripts/core/meiseki-check.sh（検査本体は scripts/core/meiseki-lint-core.sh）
   ├─ 対象外（.md 以外 / 除外パス / 日本語なし / opt-out）→ 何もしない
   ├─ 再実行ガード（内容ハッシュ）→ 判定済み・上限到達 → lint せず終了
   ├─ 対象外領域をマスク（コード・数式・引用・参考文献・図表キャプション）
@@ -459,7 +491,7 @@ Claude が report.md を Write / Edit
 - **発動条件**：`no-double-negative-ja`（カテゴリ A）が 1 件以上、または textlint 指摘が計 3 件以上。
   分離型・丁寧形の二重否定（prh 補完辞書で検出）は通常の prh 指摘として合計に数える。
   なお本家 SKILL.md §7 の受け入れ基準は「after < before」の**相対比較**であり、絶対閾値を持たない。
-  そのためこの発動条件は hook 側の簡易基準である（`scripts/meiseki-check.sh` 冒頭を参照）。
+  そのためこの発動条件は hook 側の簡易基準である（`scripts/core/meiseki-check.sh` 冒頭を参照）。
 - **対象外領域のマスキング**：SKILL.md §3 の対象外宣言をフック側でも実装している。
   コードフェンス（mermaid 含む）・数式（`$...$` / `$$...$$` / `\begin{...}`）・引用ブロック・
   図表キャプション行（`図1:` / `Table 1.` 等）・参考文献セクション（`## 参考文献` / `## References` 等の
@@ -467,7 +499,7 @@ Claude が report.md を Write / Edit
   いったエントリのフォーマットに依存しない**）・本文中の IEEE 形式 `[1] ...` 行・脚注定義 `[^1]:` は、
   lint 前に空行へ置換され判定に影響しない。学術系文書の参考文献・数式・キャプションが
   誤検知される問題への対策。
-- **テスト**：`npm run test:hook`（= `scripts/test-meiseki-check.sh`）を用意した。
+- **テスト**：`npm run test:hook`（= `scripts/tests/test-meiseki-check.sh`）を用意した。
   補完辞書の検出網羅と、hook の判定・除外・マスキング・opt-out・ループ防止を自動テストできる。
 - **除外**：`CLAUDE.md` / `AGENTS.md` / `MEMORY.md` / `SKILL.md` / `*.study.md`、`.claude/` `plans/` `memory/`
   `node_modules/` `.git/` `scratchpad/` `/tmp` 配下、`examples/`・`references/` 配下、
@@ -483,7 +515,12 @@ Claude が report.md を Write / Edit
   リライトでは解決できず、制御文字や半角カナが意図的なケースもあるため。
   UTF-8 として読めないファイル（Shift_JIS 等）も同様に警告する。
   これらは RLS・block 閾値に数えない。
-- **無効化**：環境変数 `MEISEKI_HOOK_DISABLE=1`、またはプラグイン自体の無効化。
+- **無効化**：方法は 3 つある。
+  - 環境変数 `MEISEKI_HOOK_DISABLE=1`
+  - `.meiseki.json` の `"hook": {"enabled": false}`（そのフォルダより下だけ）
+  - プラグイン自体の無効化
+
+  しきい値も `.meiseki.json` の `hook` で変えられる（[`examples/config/`](examples/config/)）。
   ファイル単位では frontmatter に `meiseki: skip`、または本文のどこかに
   `<!-- meiseki-disable -->` と書くとそのファイルだけ検査対象から外れる。
 - **PDF について**：PDF は生成後の修正ができない。そのため生成元の Markdown 段階で
@@ -504,17 +541,30 @@ meiseki/
 │   ├── hooks.json           # Claude Code 用 PostToolUse hook 定義
 │   └── codex-hooks.json     # Codex CLI 用 PostToolUse hook 定義
 ├── scripts/
-│   ├── meiseki-lint-core.sh     # 決定論層コア：マスキング + textlint + 閾値判定（ホスト非依存。環境変数でルールセット差し替え可）
-│   ├── meiseki-check.sh         # Claude Code アダプタ：JSON 入出力と再実行ガード
-│   ├── codex-hook.sh            # Codex アダプタ：apply_patch エンベロープからパスを抽出して橋渡し
-│   ├── yorisoi-vocab-check.js  # 語彙レベル判定のラッパー（本体はスキル同梱）
-│   ├── jev-judge.js             # Jev 判定クライアント（キー解決・フォールバック・--setup/--check）
-│   ├── meiseki-invariants.js    # 意味の検算のラッパー（本体はスキル同梱。npm run check:meaning）
-│   ├── test-meaning.js          # 意味の検算の自動テスト（npm run test:meaning）
-│   ├── bench-meaning.js         # 意味の検算の所要時間ベンチ（npm run bench:meaning）
-│   ├── bench-jev.js             # Jev の速度・一致率ベンチ（npm run bench:jev）
-│   ├── test-meiseki-check.sh    # hook・prh 補完辞書・Jev フォールバックの自動テスト（npm run test:hook）
-│   └── test-yorisoi.sh         # yorisoi の検出・語彙判定の自動テスト（npm run test:yorisoi）
+│   ├── core/                    # 本命の処理（フック・スキルから使う）
+│   │   ├── meiseki-check.sh         # Claude Code アダプタ：JSON 入出力と再実行ガード
+│   │   ├── codex-hook.sh            # Codex アダプタ：apply_patch エンベロープからパスを抽出して橋渡し
+│   │   ├── meiseki-lint-core.sh     # 決定論層コア：マスキング + textlint + 閾値判定（ホスト非依存）
+│   │   ├── meiseki-config.js        # 設定の読み込み（環境変数 > .meiseki.json > ユーザー全体の設定 > 既定値。--show で確認）
+│   │   ├── jev-judge.js             # Jev 判定クライアント（キー解決・ポリシー・--setup/--check）
+│   │   ├── jev-meaning.js           # Jev による意味の判定（観点別の質問・原文への戻し。npm run check:meaning-jev）
+│   │   ├── meiseki-invariants.js    # 意味の検算のラッパー（本体はスキル同梱。npm run check:meaning）
+│   │   └── yorisoi-vocab-check.js   # 語彙レベル判定のラッパー（本体はスキル同梱）
+│   ├── bench/                   # ベンチマーク（npm run bench:*。手順は experiments/README.md）
+│   │   ├── bench-meaning-jev.py     # 意味の判定の精度（調整用・検証用）
+│   │   ├── bench-fidelity.py        # サンプルの検証・第 1 回の方式（選択式）の測定
+│   │   ├── check_fidelity.py        # 第 1 回の方式の採点（比較用）
+│   │   ├── bench-pipeline.py        # 工程別の所要時間
+│   │   ├── bench-jev-batch.js       # 1 リクエストにまとめる組の数と、応答時間・判定
+│   │   ├── bench-meaning.js         # 決定論の検算の所要時間
+│   │   └── bench-jev.js             # Jev 高速判定層の速度・一致率
+│   ├── tests/                   # 自動テスト（npm run test:*）
+│   │   ├── test-meaning.js          # 意味の検算と Jev による判定（送信なし）
+│   │   ├── test-meiseki-check.sh    # hook・prh 補完辞書・Jev・設定ファイル
+│   │   ├── test-yorisoi.sh          # yorisoi の検出・語彙判定
+│   │   └── test_rikai_*.py          # rikai のスクリプト
+│   ├── codex-hook.sh            # 互換用の転送ファイル（以前のパスを書いた Codex の設定を壊さないため）
+│   └── jev-judge.js             # 互換用の転送ファイル（以前の案内の `scripts/jev-judge.js --setup` を壊さないため）
 ├── .agents/skills/          # Agent Skills 標準の配置（Claude Code と Codex が共用）
 │   ├── meiseki/
 │   │   ├── SKILL.md         # 明晰化スキルの LLM オーケストレーター
@@ -546,9 +596,11 @@ meiseki/
 │       ├── SKILL.md
 │       ├── scripts/         # build_pdf.py / svglib.py
 │       └── assets/style.tex
-├── experiments/
+├── experiments/                 # 実験（一覧と再現手順は experiments/README.md）
 │   ├── jev-benchmark/           # Jev ベンチの対象データ・再現手順・実測の生データ
-│   └── meaning-benchmark/       # 意味の検算の所要時間の測り方・実測の生データ
+│   ├── meaning-benchmark/       # 意味の検算の所要時間の測り方・実測の生データ
+│   ├── fidelity-benchmark/      # 意味の判定の精度の測定（調整用・検証用のサンプル各 100 組、計画、生データ）
+│   └── pipeline-benchmark/      # 工程別の所要時間（文書の整形と意味の判定、Jev のまとめ方）
 ├── examples/
 │   ├── meiseki/             # 明晰化の適用例（before/after 9 ペア + 実測 RLS）
 │   ├── yorisoi/            # やさしい日本語化の適用例（before/after 3 ペア + 実測 YLS）

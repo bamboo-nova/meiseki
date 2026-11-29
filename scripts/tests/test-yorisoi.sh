@@ -4,10 +4,12 @@
 #           やさしい日本語の良文に誤検知がないか。
 #   Part 2: vocab-check.js — 語彙レベル超過の検出・許容・終了コード。
 #   Part 3: examples/yorisoi — after は textlint 0 件かつ語彙超過 0。
-# 実行: npm run test:yorisoi  (または bash scripts/test-yorisoi.sh)
+# 実行: npm run test:yorisoi  (または bash scripts/tests/test-yorisoi.sh)
 # 注意: 初回は npx / npm のパッケージ取得で数十秒かかる。
 set -u
-cd "$(dirname "$0")/.." || exit 1
+cd "$(dirname "$0")/../.." || exit 1
+# リポジトリの外側(親フォルダやユーザー全体)の .meiseki.json に左右されないようにする
+export MEISEKI_CONFIG_ROOT="$(pwd)"
 
 PASS=0; FAIL=0
 ok() { PASS=$((PASS + 1)); echo "  ok  - $1"; }
@@ -22,13 +24,13 @@ trap cleanup EXIT
 
 CONFIG=.agents/skills/yorisoi/references/textlint-yorisoi.config.json
 lint() {
-  npx --min-release-age=7 --yes \
+  npx --min-release-age=7 --prefer-offline --yes \
     --package textlint@15.8.0 \
     --package textlint-rule-preset-ja-technical-writing@12.0.2 \
     --package textlint-rule-prh@6.1.1 \
     textlint -c "$CONFIG" -f json "$1" 2>/dev/null
 }
-vocab() { node scripts/yorisoi-vocab-check.js --level "${2:-N4}" --format json "$1"; }
+vocab() { node scripts/core/yorisoi-vocab-check.js --level "${2:-N4}" --format json "$1"; }
 
 echo "Part 1: prh-yorisoi.yml(ガイドライン由来の検出)"
 
@@ -120,7 +122,7 @@ done
 RC=0
 MEISEKI_LINT_CONFIG="$CONFIG" \
 MEISEKI_LINT_PACKAGES="textlint@15.8.0 textlint-rule-preset-ja-technical-writing@12.0.2 textlint-rule-prh@6.1.1" \
-bash scripts/meiseki-lint-core.sh "$TESTDIR/viol.md" >/dev/null || RC=$?
+bash scripts/core/meiseki-lint-core.sh "$TESTDIR/viol.md" >/dev/null || RC=$?
 assert_eq "lint-core を yorisoi 構成で実行すると block(rc=1)" "1" "$RC"
 
 

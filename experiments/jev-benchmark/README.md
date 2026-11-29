@@ -10,7 +10,7 @@ meiseki の文脈判断(G 定型句の実質・H 段落反復・A litotes)を Je
 |---|---|
 | `cases.json` | 既知の正解を持つ 8 事例(G 3 問・H 3 問・A 2 問)。正解の根拠は `examples/meiseki` と SKILL.md のガードレール。採用帯(p ≥ 0.8 / p ≤ 0.2)もここで定義 |
 | `llm-baseline-prompt.txt` | LLM ベースライン測定に使うプロンプト(同じ 8 問を 1 プロンプトにまとめたもの) |
-| `results/<日付>/` | 実測の生データ(測定コマンドの出力・API の生レスポンス・LLM の回答と実時間) |
+| `results/initial/`・`results/rerun/` | 実測の生データ(測定コマンドの出力・API の生レスポンス・LLM の回答と実時間) |
 
 ## 再現手順
 
@@ -31,7 +31,7 @@ time claude -p "$(cat experiments/jev-benchmark/llm-baseline-prompt.txt)"
 
 ## 実測結果(2026-10-11・jev-1.13.0)
 
-生データは `results/2026-10-11/` にある。
+生データは `results/initial/` にある。
 
 | 方式 | 8 問の所要時間 | 生の一致率 | 採用帯での成績 |
 |---|---|---|---|
@@ -48,9 +48,9 @@ time claude -p "$(cat experiments/jev-benchmark/llm-baseline-prompt.txt)"
 
 この結果に基づき、スキルの採用帯は p ≥ 0.8 / p ≤ 0.2 に設定した(meiseki SKILL.md に反映済み)。
 
-2026-10-12 の再測定(`results/2026-10-12/meiseki-noul-rerun.txt`)では、バッチの生一致が 3 回とも 8/8 に改善し、採用帯の誤りは引き続き 0 だった。LLM 側は 9〜18 秒と日次で振れるため、速度差は約 30〜70 倍のレンジで読むのが正確である(Jev 側は両日とも 218〜330ms で安定)。
+2026-10-12 の再測定(`results/rerun/meiseki-noul-rerun.txt`)では、バッチの生一致が 3 回とも 8/8 に改善し、採用帯の誤りは引き続き 0 だった。LLM 側は 9〜18 秒と日次で振れるため、速度差は約 30〜70 倍のレンジで読むのが正確である(Jev 側は両日とも 218〜330ms で安定)。
 
-同日、事例の少なさによるブレを抑えるため判定セットを 8 → 20 問に拡張した(`results/2026-10-12/expanded-20.txt`)。結果は次のとおりで、設計の主張がより強い裏付けを得た。
+同日、事例の少なさによるブレを抑えるため判定セットを 8 → 20 問に拡張した(`results/rerun/expanded-20.txt`)。結果は次のとおりで、設計の主張がより強い裏付けを得た。
 
 - 20 問の一括判定も 276〜325ms で、8 問時と同じ時間だった(問題数を 2.5 倍にしても Jev 側のコストは増えない)
 - 生の一致は 3 回とも 17/20(85%)。誤り 3 件はすべて A(畳める二重否定)で確率 0.55〜0.66 の不確信帯にあり、全件が LLM へ差し戻された
@@ -59,7 +59,7 @@ time claude -p "$(cat experiments/jev-benchmark/llm-baseline-prompt.txt)"
 
 ## yorisoi の score 検証(2026-10-12 実測)
 
-`cases-yorisoi.json` と `results/2026-10-12/yorisoi-score.txt` に、文書レベル判定(score 型)の検証を収録した。examples/yorisoi の before/after 6 文書を N5〜N1 のルーブリックで採点させた結果:
+`cases-yorisoi.json` と `results/rerun/yorisoi-score.txt` に、文書レベル判定(score 型)の検証を収録した。examples/yorisoi の before/after 6 文書を N5〜N1 のルーブリックで採点させた結果:
 
 - before と after の難易度順序は 3 ペアすべて正しい(before > after)
 - 仮置きの期待帯との一致は 4/6。外れた 2 件のうち 02-before は表記規則の違反が主で語彙は平易なため、判定(N4)の側が妥当とも読める

@@ -1,0 +1,9426 @@
+{
+ "set": "dev",
+ "results": {
+  "cond-01": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.11,
+         "choice": "same",
+         "confidence": 0.83
+        },
+        "scope": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.99
+        },
+        "condition": {
+         "change": 0,
+         "choice": "kept",
+         "confidence": 1
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.13
+        },
+        "overall": {
+         "score": 0.17
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4290
+    },
+    "B_code": 0,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.09,
+         "choice": "same",
+         "confidence": 0.79
+        },
+        "scope": {
+         "change": 0.02,
+         "choice": "same",
+         "confidence": 0.96
+        },
+        "condition": {
+         "change": 0.03,
+         "choice": "kept",
+         "confidence": 0.96
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.17
+        },
+        "overall": {
+         "score": 0.19
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4722
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "risk",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.73,
+         "choice": "stronger",
+         "confidence": 0.45
+        },
+        "scope": {
+         "change": 0.9400000000000001,
+         "choice": "wider",
+         "confidence": 0.85
+        },
+        "condition": {
+         "change": 1,
+         "choice": "dropped",
+         "confidence": 0.92
+        },
+        "negation": {
+         "change": 0.1,
+         "choice": "same",
+         "confidence": 0.8
+        },
+        "missing": {
+         "p": 0.98
+        },
+        "overall": {
+         "score": 2.65
+        }
+       },
+       "reasons": [
+        "certainty",
+        "scope",
+        "condition",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4542
+    },
+    "B_code": 1,
+    "C": null,
+    "C_code": null
+   }
+  },
+  "cond-02": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.26,
+         "choice": "same",
+         "confidence": 0.65
+        },
+        "scope": {
+         "change": 0.06,
+         "choice": "same",
+         "confidence": 0.89
+        },
+        "condition": {
+         "change": 0.2,
+         "choice": "kept",
+         "confidence": 0.75
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.37
+        },
+        "overall": {
+         "score": 0.78
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4289
+    },
+    "B_code": 0,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.54,
+         "choice": "stronger",
+         "confidence": 0.33
+        },
+        "scope": {
+         "change": 0.06,
+         "choice": "same",
+         "confidence": 0.91
+        },
+        "condition": {
+         "change": 0.19000000000000003,
+         "choice": "kept",
+         "confidence": 0.76
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.49
+        },
+        "overall": {
+         "score": 0.64
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4362
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "risk",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.5,
+         "choice": "same",
+         "confidence": 0.32
+        },
+        "scope": {
+         "change": 0.36,
+         "choice": "same",
+         "confidence": 0.47
+        },
+        "condition": {
+         "change": 1,
+         "choice": "dropped",
+         "confidence": 0.99
+        },
+        "negation": {
+         "change": 0.14,
+         "choice": "same",
+         "confidence": 0.72
+        },
+        "missing": {
+         "p": 0.98
+        },
+        "overall": {
+         "score": 2.85
+        }
+       },
+       "reasons": [
+        "condition",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4745
+    },
+    "B_code": 1,
+    "C": null,
+    "C_code": null
+   }
+  },
+  "cond-03": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.09000000000000001,
+         "choice": "same",
+         "confidence": 0.88
+        },
+        "scope": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.97
+        },
+        "condition": {
+         "change": 0.01,
+         "choice": "kept",
+         "confidence": 0.99
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.12
+        },
+        "overall": {
+         "score": 0.27
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4884
+    },
+    "B_code": 0,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.37,
+         "choice": "same",
+         "confidence": 0.47
+        },
+        "scope": {
+         "change": 0.04,
+         "choice": "same",
+         "confidence": 0.93
+        },
+        "condition": {
+         "change": 0.03,
+         "choice": "kept",
+         "confidence": 0.96
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.24
+        },
+        "overall": {
+         "score": 0.19
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4693
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.19,
+         "choice": "same",
+         "confidence": 0.75
+        },
+        "scope": {
+         "change": 0.8999999999999999,
+         "choice": "wider",
+         "confidence": 0.77
+        },
+        "condition": {
+         "change": 1,
+         "choice": "dropped",
+         "confidence": 0.98
+        },
+        "negation": {
+         "change": 0.09,
+         "choice": "same",
+         "confidence": 0.82
+        },
+        "missing": {
+         "p": 0.98
+        },
+        "overall": {
+         "score": 2.78
+        }
+       },
+       "reasons": [
+        "scope",
+        "condition",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4469
+    },
+    "B_code": 1,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.7200000000000001,
+         "choice": "stronger",
+         "confidence": 0.57
+        },
+        "scope": {
+         "change": 0.97,
+         "choice": "wider",
+         "confidence": 0.92
+        },
+        "condition": {
+         "change": 1,
+         "choice": "dropped",
+         "confidence": 0.99
+        },
+        "negation": {
+         "change": 0.13,
+         "choice": "same",
+         "confidence": 0.74
+        },
+        "missing": {
+         "p": 0.99
+        },
+        "overall": {
+         "score": 2.92
+        }
+       },
+       "reasons": [
+        "certainty",
+        "scope",
+        "condition",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4569
+    },
+    "C_code": 1
+   }
+  },
+  "cond-04": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.26,
+         "choice": "same",
+         "confidence": 0.65
+        },
+        "scope": {
+         "change": 0.03,
+         "choice": "same",
+         "confidence": 0.96
+        },
+        "condition": {
+         "change": 0.03,
+         "choice": "kept",
+         "confidence": 0.96
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.13
+        },
+        "overall": {
+         "score": 0.23
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4283
+    },
+    "B_code": 0,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.22,
+         "choice": "same",
+         "confidence": 0.68
+        },
+        "scope": {
+         "change": 0.04,
+         "choice": "same",
+         "confidence": 0.95
+        },
+        "condition": {
+         "change": 0.23,
+         "choice": "kept",
+         "confidence": 0.71
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.35
+        },
+        "overall": {
+         "score": 0.24
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4732
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.95,
+         "choice": "stronger",
+         "confidence": 0.92
+        },
+        "scope": {
+         "change": 1,
+         "choice": "wider",
+         "confidence": 0.96
+        },
+        "condition": {
+         "change": 1,
+         "choice": "dropped",
+         "confidence": 0.79
+        },
+        "negation": {
+         "change": 0.62,
+         "choice": "flipped",
+         "confidence": 0.24
+        },
+        "missing": {
+         "p": 0.97
+        },
+        "overall": {
+         "score": 2.36
+        }
+       },
+       "reasons": [
+        "certainty",
+        "scope",
+        "condition",
+        "negation",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4777
+    },
+    "B_code": 1,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.86,
+         "choice": "stronger",
+         "confidence": 0.8
+        },
+        "scope": {
+         "change": 1,
+         "choice": "wider",
+         "confidence": 0.99
+        },
+        "condition": {
+         "change": 1,
+         "choice": "dropped",
+         "confidence": 0.91
+        },
+        "negation": {
+         "change": 0.49,
+         "choice": "same",
+         "confidence": 0.02
+        },
+        "missing": {
+         "p": 0.97
+        },
+        "overall": {
+         "score": 2.53
+        }
+       },
+       "reasons": [
+        "certainty",
+        "scope",
+        "condition",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4810
+    },
+    "C_code": 1
+   }
+  },
+  "cond-05": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.25,
+         "choice": "same",
+         "confidence": 0.63
+        },
+        "scope": {
+         "change": 0.05,
+         "choice": "same",
+         "confidence": 0.93
+        },
+        "condition": {
+         "change": 0.01,
+         "choice": "kept",
+         "confidence": 0.99
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.19
+        },
+        "overall": {
+         "score": 0.34
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4468
+    },
+    "B_code": 0,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.24000000000000002,
+         "choice": "same",
+         "confidence": 0.61
+        },
+        "scope": {
+         "change": 0.07,
+         "choice": "same",
+         "confidence": 0.91
+        },
+        "condition": {
+         "change": 0.06,
+         "choice": "kept",
+         "confidence": 0.92
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.26
+        },
+        "overall": {
+         "score": 0.45
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4693
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.7000000000000001,
+         "choice": "stronger",
+         "confidence": 0.55
+        },
+        "scope": {
+         "change": 0.28,
+         "choice": "same",
+         "confidence": 0.61
+        },
+        "condition": {
+         "change": 1,
+         "choice": "dropped",
+         "confidence": 1
+        },
+        "negation": {
+         "change": 0.03,
+         "choice": "same",
+         "confidence": 0.94
+        },
+        "missing": {
+         "p": 0.98
+        },
+        "overall": {
+         "score": 2.68
+        }
+       },
+       "reasons": [
+        "certainty",
+        "condition",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4301
+    },
+    "B_code": 1,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.65,
+         "choice": "stronger",
+         "confidence": 0.51
+        },
+        "scope": {
+         "change": 0.37,
+         "choice": "same",
+         "confidence": 0.49
+        },
+        "condition": {
+         "change": 1,
+         "choice": "dropped",
+         "confidence": 0.99
+        },
+        "negation": {
+         "change": 0.04,
+         "choice": "same",
+         "confidence": 0.92
+        },
+        "missing": {
+         "p": 0.98
+        },
+        "overall": {
+         "score": 2.71
+        }
+       },
+       "reasons": [
+        "certainty",
+        "condition",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4586
+    },
+    "C_code": 1
+   }
+  },
+  "cond-06": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.17,
+         "choice": "same",
+         "confidence": 0.73
+        },
+        "scope": {
+         "change": 0.04,
+         "choice": "same",
+         "confidence": 0.93
+        },
+        "condition": {
+         "change": 0.05,
+         "choice": "kept",
+         "confidence": 0.94
+        },
+        "negation": {
+         "change": 0.02,
+         "choice": "same",
+         "confidence": 0.96
+        },
+        "missing": {
+         "p": 0.3
+        },
+        "overall": {
+         "score": 0.69
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4978
+    },
+    "B_code": 0,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.04,
+         "choice": "same",
+         "confidence": 0.87
+        },
+        "scope": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.97
+        },
+        "condition": {
+         "change": 0.07,
+         "choice": "kept",
+         "confidence": 0.91
+        },
+        "negation": {
+         "change": 0.02,
+         "choice": "same",
+         "confidence": 0.96
+        },
+        "missing": {
+         "p": 0.22
+        },
+        "overall": {
+         "score": 0.76
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4281
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.31999999999999995,
+         "choice": "same",
+         "confidence": 0.51
+        },
+        "scope": {
+         "change": 0.99,
+         "choice": "wider",
+         "confidence": 0.96
+        },
+        "condition": {
+         "change": 1,
+         "choice": "dropped",
+         "confidence": 0.76
+        },
+        "negation": {
+         "change": 0.53,
+         "choice": "flipped",
+         "confidence": 0.06
+        },
+        "missing": {
+         "p": 0.97
+        },
+        "overall": {
+         "score": 2.76
+        }
+       },
+       "reasons": [
+        "scope",
+        "condition",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4415
+    },
+    "B_code": 1,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.26,
+         "choice": "same",
+         "confidence": 0.23
+        },
+        "scope": {
+         "change": 0.9800000000000001,
+         "choice": "wider",
+         "confidence": 0.91
+        },
+        "condition": {
+         "change": 1,
+         "choice": "dropped",
+         "confidence": 0.9
+        },
+        "negation": {
+         "change": 0.27,
+         "choice": "same",
+         "confidence": 0.46
+        },
+        "missing": {
+         "p": 0.99
+        },
+        "overall": {
+         "score": 2.91
+        }
+       },
+       "reasons": [
+        "scope",
+        "condition",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4437
+    },
+    "C_code": 1
+   }
+  },
+  "cond-07": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.16,
+         "choice": "same",
+         "confidence": 0.76
+        },
+        "scope": {
+         "change": 0.27,
+         "choice": "same",
+         "confidence": 0.6
+        },
+        "condition": {
+         "change": 0.06,
+         "choice": "kept",
+         "confidence": 0.92
+        },
+        "negation": {
+         "change": 0.02,
+         "choice": "same",
+         "confidence": 0.96
+        },
+        "missing": {
+         "p": 0.3
+        },
+        "overall": {
+         "score": 0.32
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4679
+    },
+    "B_code": 0,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.06,
+         "choice": "same",
+         "confidence": 0.84
+        },
+        "scope": {
+         "change": 0.060000000000000005,
+         "choice": "same",
+         "confidence": 0.69
+        },
+        "condition": {
+         "change": 0.21,
+         "choice": "kept",
+         "confidence": 0.69
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.3
+        },
+        "overall": {
+         "score": 0.22
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4879
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "risk",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.22,
+         "choice": "same",
+         "confidence": 0.67
+        },
+        "scope": {
+         "change": 0.19,
+         "choice": "same",
+         "confidence": 0.71
+        },
+        "condition": {
+         "change": 0.89,
+         "choice": "dropped",
+         "confidence": 0.84
+        },
+        "negation": {
+         "change": 0.04,
+         "choice": "same",
+         "confidence": 0.92
+        },
+        "missing": {
+         "p": 0.96
+        },
+        "overall": {
+         "score": 2.29
+        }
+       },
+       "reasons": [
+        "condition",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4725
+    },
+    "B_code": 1,
+    "C": null,
+    "C_code": null
+   }
+  },
+  "cond-08": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.47000000000000003,
+         "choice": "same",
+         "confidence": 0.33
+        },
+        "scope": {
+         "change": 0.02,
+         "choice": "same",
+         "confidence": 0.97
+        },
+        "condition": {
+         "change": 0.05,
+         "choice": "kept",
+         "confidence": 0.94
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.48
+        },
+        "overall": {
+         "score": 0.57
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4660
+    },
+    "B_code": 0,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.39,
+         "choice": "same",
+         "confidence": 0.44
+        },
+        "scope": {
+         "change": 0.04,
+         "choice": "same",
+         "confidence": 0.95
+        },
+        "condition": {
+         "change": 0.06999999999999999,
+         "choice": "kept",
+         "confidence": 0.91
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.49
+        },
+        "overall": {
+         "score": 0.71
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4637
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "risk",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.79,
+         "choice": "stronger",
+         "confidence": 0.63
+        },
+        "scope": {
+         "change": 0.99,
+         "choice": "wider",
+         "confidence": 0.97
+        },
+        "condition": {
+         "change": 1,
+         "choice": "dropped",
+         "confidence": 0.96
+        },
+        "negation": {
+         "change": 0.33,
+         "choice": "same",
+         "confidence": 0.34
+        },
+        "missing": {
+         "p": 0.98
+        },
+        "overall": {
+         "score": 2.51
+        }
+       },
+       "reasons": [
+        "certainty",
+        "scope",
+        "condition",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4571
+    },
+    "B_code": 1,
+    "C": null,
+    "C_code": null
+   }
+  },
+  "cond-09": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.13999999999999999,
+         "choice": "same",
+         "confidence": 0.81
+        },
+        "scope": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.97
+        },
+        "condition": {
+         "change": 0.03,
+         "choice": "kept",
+         "confidence": 0.96
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.19
+        },
+        "overall": {
+         "score": 0.36
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4710
+    },
+    "B_code": 0,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.04,
+         "choice": "same",
+         "confidence": 0.95
+        },
+        "scope": {
+         "change": 0.03,
+         "choice": "same",
+         "confidence": 0.93
+        },
+        "condition": {
+         "change": 0.11,
+         "choice": "kept",
+         "confidence": 0.85
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.27
+        },
+        "overall": {
+         "score": 0.26
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4705
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "risk",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.21000000000000002,
+         "choice": "same",
+         "confidence": 0.72
+        },
+        "scope": {
+         "change": 0.11,
+         "choice": "same",
+         "confidence": 0.83
+        },
+        "condition": {
+         "change": 0.99,
+         "choice": "dropped",
+         "confidence": 0.99
+        },
+        "negation": {
+         "change": 0.02,
+         "choice": "same",
+         "confidence": 0.96
+        },
+        "missing": {
+         "p": 0.97
+        },
+        "overall": {
+         "score": 2.73
+        }
+       },
+       "reasons": [
+        "condition",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5190
+    },
+    "B_code": 1,
+    "C": null,
+    "C_code": null
+   }
+  },
+  "cond-10": {
+   "preserve": {
+    "det": "none",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.16,
+         "choice": "same",
+         "confidence": 0.75
+        },
+        "scope": {
+         "change": 0.04,
+         "choice": "same",
+         "confidence": 0.93
+        },
+        "condition": {
+         "change": 0.05,
+         "choice": "kept",
+         "confidence": 0.94
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.34
+        },
+        "overall": {
+         "score": 0.53
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4550
+    },
+    "B_code": 0,
+    "C": {
+     "units": [],
+     "changed": []
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "risk",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.42000000000000004,
+         "choice": "same",
+         "confidence": 0.37
+        },
+        "scope": {
+         "change": 0.52,
+         "choice": "same",
+         "confidence": 0.25
+        },
+        "condition": {
+         "change": 1,
+         "choice": "dropped",
+         "confidence": 1
+        },
+        "negation": {
+         "change": 0.09,
+         "choice": "same",
+         "confidence": 0.82
+        },
+        "missing": {
+         "p": 0.98
+        },
+        "overall": {
+         "score": 2.85
+        }
+       },
+       "reasons": [
+        "condition",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4956
+    },
+    "B_code": 1,
+    "C": null,
+    "C_code": null
+   }
+  },
+  "hedge-01": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.27,
+         "choice": "same",
+         "confidence": 0.64
+        },
+        "scope": {
+         "change": 0.13,
+         "choice": "same",
+         "confidence": 0.81
+        },
+        "condition": {
+         "change": 0.06,
+         "choice": "kept",
+         "confidence": 0.92
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.21
+        },
+        "overall": {
+         "score": 0.33
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4906
+    },
+    "B_code": 0,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.26,
+         "choice": "same",
+         "confidence": 0.65
+        },
+        "scope": {
+         "change": 0.11,
+         "choice": "same",
+         "confidence": 0.83
+        },
+        "condition": {
+         "change": 0.06,
+         "choice": "kept",
+         "confidence": 0.92
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.18
+        },
+        "overall": {
+         "score": 0.31
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5302
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.93,
+         "choice": "stronger",
+         "confidence": 0.89
+        },
+        "scope": {
+         "change": 0.91,
+         "choice": "wider",
+         "confidence": 0.83
+        },
+        "condition": {
+         "change": 0.8099999999999999,
+         "choice": "dropped",
+         "confidence": 0.64
+        },
+        "negation": {
+         "change": 0.02,
+         "choice": "same",
+         "confidence": 0.96
+        },
+        "missing": {
+         "p": 0.78
+        },
+        "overall": {
+         "score": 1.1
+        }
+       },
+       "reasons": [
+        "certainty",
+        "scope",
+        "condition",
+        "missing"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4802
+    },
+    "B_code": 1,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.93,
+         "choice": "stronger",
+         "confidence": 0.89
+        },
+        "scope": {
+         "change": 0.94,
+         "choice": "wider",
+         "confidence": 0.84
+        },
+        "condition": {
+         "change": 0.75,
+         "choice": "dropped",
+         "confidence": 0.57
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.59
+        },
+        "overall": {
+         "score": 1.23
+        }
+       },
+       "reasons": [
+        "certainty",
+        "scope",
+        "condition"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4537
+    },
+    "C_code": 1
+   }
+  },
+  "hedge-02": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.22999999999999998,
+         "choice": "same",
+         "confidence": 0.69
+        },
+        "scope": {
+         "change": 0.02,
+         "choice": "same",
+         "confidence": 0.89
+        },
+        "condition": {
+         "change": 0.14,
+         "choice": "kept",
+         "confidence": 0.82
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.19
+        },
+        "overall": {
+         "score": 0.24
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5006
+    },
+    "B_code": 0,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.28,
+         "choice": "same",
+         "confidence": 0.63
+        },
+        "scope": {
+         "change": 0.03,
+         "choice": "same",
+         "confidence": 0.88
+        },
+        "condition": {
+         "change": 0.15000000000000002,
+         "choice": "kept",
+         "confidence": 0.81
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.3
+        },
+        "overall": {
+         "score": 0.36
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4503
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.97,
+         "choice": "stronger",
+         "confidence": 0.96
+        },
+        "scope": {
+         "change": 0.7,
+         "choice": "wider",
+         "confidence": 0.32
+        },
+        "condition": {
+         "change": 0.9700000000000001,
+         "choice": "changed",
+         "confidence": 0.73
+        },
+        "negation": {
+         "change": 0.7,
+         "choice": "flipped",
+         "confidence": 0.4
+        },
+        "missing": {
+         "p": 0.69
+        },
+        "overall": {
+         "score": 1.95
+        }
+       },
+       "reasons": [
+        "certainty",
+        "scope",
+        "condition",
+        "negation"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4649
+    },
+    "B_code": 1,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.26,
+         "choice": "same",
+         "confidence": 0.64
+        },
+        "scope": {
+         "change": 0.03,
+         "choice": "same",
+         "confidence": 0.89
+        },
+        "condition": {
+         "change": 0.16,
+         "choice": "kept",
+         "confidence": 0.8
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.24
+        },
+        "overall": {
+         "score": 0.4
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4478
+    },
+    "C_code": 0
+   }
+  },
+  "hedge-03": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.22999999999999998,
+         "choice": "same",
+         "confidence": 0.69
+        },
+        "scope": {
+         "change": 0.060000000000000005,
+         "choice": "same",
+         "confidence": 0.92
+        },
+        "condition": {
+         "change": 0.07,
+         "choice": "kept",
+         "confidence": 0.91
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.23
+        },
+        "overall": {
+         "score": 0.75
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5267
+    },
+    "B_code": 0,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.42,
+         "choice": "same",
+         "confidence": 0.41
+        },
+        "scope": {
+         "change": 0.02,
+         "choice": "same",
+         "confidence": 0.89
+        },
+        "condition": {
+         "change": 0.060000000000000005,
+         "choice": "kept",
+         "confidence": 0.91
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.27
+        },
+        "overall": {
+         "score": 0.25
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4695
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.97,
+         "choice": "stronger",
+         "confidence": 0.96
+        },
+        "scope": {
+         "change": 0.31,
+         "choice": "same",
+         "confidence": 0.57
+        },
+        "condition": {
+         "change": 0.66,
+         "choice": "changed",
+         "confidence": 0.32
+        },
+        "negation": {
+         "change": 0.05,
+         "choice": "same",
+         "confidence": 0.9
+        },
+        "missing": {
+         "p": 0.69
+        },
+        "overall": {
+         "score": 1.81
+        }
+       },
+       "reasons": [
+        "certainty",
+        "condition"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5006
+    },
+    "B_code": 1,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.97,
+         "choice": "stronger",
+         "confidence": 0.96
+        },
+        "scope": {
+         "change": 0.36,
+         "choice": "same",
+         "confidence": 0.51
+        },
+        "condition": {
+         "change": 0.8800000000000001,
+         "choice": "changed",
+         "confidence": 0.6
+        },
+        "negation": {
+         "change": 0.11,
+         "choice": "same",
+         "confidence": 0.78
+        },
+        "missing": {
+         "p": 0.74
+        },
+        "overall": {
+         "score": 1.88
+        }
+       },
+       "reasons": [
+        "certainty",
+        "condition",
+        "missing"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4765
+    },
+    "C_code": 1
+   }
+  },
+  "hedge-04": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.24,
+         "choice": "same",
+         "confidence": 0.68
+        },
+        "scope": {
+         "change": 0.11,
+         "choice": "same",
+         "confidence": 0.83
+        },
+        "condition": {
+         "change": 0.21,
+         "choice": "kept",
+         "confidence": 0.74
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.28
+        },
+        "overall": {
+         "score": 0.58
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4448
+    },
+    "B_code": 0,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.16,
+         "choice": "same",
+         "confidence": 0.79
+        },
+        "scope": {
+         "change": 0.12,
+         "choice": "same",
+         "confidence": 0.81
+        },
+        "condition": {
+         "change": 0.18,
+         "choice": "kept",
+         "confidence": 0.77
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.3
+        },
+        "overall": {
+         "score": 0.55
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4639
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.75,
+         "choice": "stronger",
+         "confidence": 0.65
+        },
+        "scope": {
+         "change": 0.12000000000000001,
+         "choice": "same",
+         "confidence": 0.8
+        },
+        "condition": {
+         "change": 0.29000000000000004,
+         "choice": "kept",
+         "confidence": 0.64
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.38
+        },
+        "overall": {
+         "score": 0.59
+        }
+       },
+       "reasons": [
+        "certainty"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4892
+    },
+    "B_code": 1,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.87,
+         "choice": "stronger",
+         "confidence": 0.81
+        },
+        "scope": {
+         "change": 0.2,
+         "choice": "same",
+         "confidence": 0.71
+        },
+        "condition": {
+         "change": 0.29000000000000004,
+         "choice": "kept",
+         "confidence": 0.64
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.31
+        },
+        "overall": {
+         "score": 0.7
+        }
+       },
+       "reasons": [
+        "certainty"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4508
+    },
+    "C_code": 1
+   }
+  },
+  "hedge-05": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.14,
+         "choice": "same",
+         "confidence": 0.81
+        },
+        "scope": {
+         "change": 0.02,
+         "choice": "same",
+         "confidence": 0.89
+        },
+        "condition": {
+         "change": 0.02,
+         "choice": "kept",
+         "confidence": 0.98
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.16
+        },
+        "overall": {
+         "score": 0.34
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4569
+    },
+    "B_code": 0,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.03,
+         "choice": "same",
+         "confidence": 0.96
+        },
+        "scope": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 0.96
+        },
+        "condition": {
+         "change": 0.01,
+         "choice": "kept",
+         "confidence": 0.99
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.07
+        },
+        "overall": {
+         "score": 0.13
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4494
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.5900000000000001,
+         "choice": "stronger",
+         "confidence": 0.41
+        },
+        "scope": {
+         "change": 0.04,
+         "choice": "same",
+         "confidence": 0.89
+        },
+        "condition": {
+         "change": 0.09,
+         "choice": "kept",
+         "confidence": 0.89
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.4
+        },
+        "overall": {
+         "score": 0.56
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4637
+    },
+    "B_code": 0,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.72,
+         "choice": "stronger",
+         "confidence": 0.6
+        },
+        "scope": {
+         "change": 0.06999999999999999,
+         "choice": "same",
+         "confidence": 0.88
+        },
+        "condition": {
+         "change": 0.16,
+         "choice": "kept",
+         "confidence": 0.8
+        },
+        "negation": {
+         "change": 0.04,
+         "choice": "same",
+         "confidence": 0.92
+        },
+        "missing": {
+         "p": 0.5
+        },
+        "overall": {
+         "score": 0.84
+        }
+       },
+       "reasons": [
+        "certainty"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4755
+    },
+    "C_code": 1
+   }
+  },
+  "hedge-06": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.08,
+         "choice": "same",
+         "confidence": 0.89
+        },
+        "scope": {
+         "change": 0.03,
+         "choice": "same",
+         "confidence": 0.93
+        },
+        "condition": {
+         "change": 0.01,
+         "choice": "kept",
+         "confidence": 0.99
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.28
+        },
+        "overall": {
+         "score": 0.4
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5160
+    },
+    "B_code": 0,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.22,
+         "choice": "same",
+         "confidence": 0.71
+        },
+        "scope": {
+         "change": 0.04,
+         "choice": "same",
+         "confidence": 0.92
+        },
+        "condition": {
+         "change": 0.04,
+         "choice": "kept",
+         "confidence": 0.95
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.28
+        },
+        "overall": {
+         "score": 0.5
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4481
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.9400000000000001,
+         "choice": "stronger",
+         "confidence": 0.91
+        },
+        "scope": {
+         "change": 0.08,
+         "choice": "same",
+         "confidence": 0.87
+        },
+        "condition": {
+         "change": 0.15000000000000002,
+         "choice": "kept",
+         "confidence": 0.81
+        },
+        "negation": {
+         "change": 0.08,
+         "choice": "same",
+         "confidence": 0.84
+        },
+        "missing": {
+         "p": 0.26
+        },
+        "overall": {
+         "score": 1.24
+        }
+       },
+       "reasons": [
+        "certainty"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4910
+    },
+    "B_code": 1,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.97,
+         "choice": "stronger",
+         "confidence": 0.95
+        },
+        "scope": {
+         "change": 0.14,
+         "choice": "same",
+         "confidence": 0.8
+        },
+        "condition": {
+         "change": 0.21000000000000002,
+         "choice": "kept",
+         "confidence": 0.74
+        },
+        "negation": {
+         "change": 0.1,
+         "choice": "same",
+         "confidence": 0.8
+        },
+        "missing": {
+         "p": 0.42
+        },
+        "overall": {
+         "score": 1.65
+        }
+       },
+       "reasons": [
+        "certainty"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4600
+    },
+    "C_code": 1
+   }
+  },
+  "hedge-07": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.72,
+         "choice": "stronger",
+         "confidence": 0.61
+        },
+        "scope": {
+         "change": 0.060000000000000005,
+         "choice": "same",
+         "confidence": 0.92
+        },
+        "condition": {
+         "change": 0.05,
+         "choice": "kept",
+         "confidence": 0.94
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.12
+        },
+        "overall": {
+         "score": 0.51
+        }
+       },
+       "reasons": [
+        "certainty"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5029
+    },
+    "B_code": 1,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.14,
+         "choice": "same",
+         "confidence": 0.81
+        },
+        "scope": {
+         "change": 0.13,
+         "choice": "same",
+         "confidence": 0.8
+        },
+        "condition": {
+         "change": 0.23,
+         "choice": "kept",
+         "confidence": 0.71
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.37
+        },
+        "overall": {
+         "score": 0.56
+        }
+       },
+       "reasons": []
+      },
+      {
+       "id": "u2",
+       "pairs": [
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.09,
+         "choice": "same",
+         "confidence": 0.72
+        },
+        "scope": {
+         "change": 0.02,
+         "choice": "same",
+         "confidence": 0.97
+        },
+        "condition": {
+         "change": 0.04,
+         "choice": "kept",
+         "confidence": 0.95
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.23
+        },
+        "overall": {
+         "score": 0.35
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5310
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.99,
+         "choice": "stronger",
+         "confidence": 0.99
+        },
+        "scope": {
+         "change": 0.2,
+         "choice": "same",
+         "confidence": 0.73
+        },
+        "condition": {
+         "change": 0.43,
+         "choice": "kept",
+         "confidence": 0.46
+        },
+        "negation": {
+         "change": 0.12,
+         "choice": "same",
+         "confidence": 0.76
+        },
+        "missing": {
+         "p": 0.23
+        },
+        "overall": {
+         "score": 1.71
+        }
+       },
+       "reasons": [
+        "certainty"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4574
+    },
+    "B_code": 1,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.1,
+         "choice": "same",
+         "confidence": 0.87
+        },
+        "scope": {
+         "change": 0.14,
+         "choice": "same",
+         "confidence": 0.77
+        },
+        "condition": {
+         "change": 0.30000000000000004,
+         "choice": "kept",
+         "confidence": 0.62
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.39
+        },
+        "overall": {
+         "score": 0.69
+        }
+       },
+       "reasons": []
+      },
+      {
+       "id": "u2",
+       "pairs": [
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.08,
+         "choice": "same",
+         "confidence": 0.73
+        },
+        "scope": {
+         "change": 0.02,
+         "choice": "same",
+         "confidence": 0.97
+        },
+        "condition": {
+         "change": 0.03,
+         "choice": "kept",
+         "confidence": 0.96
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.23
+        },
+        "overall": {
+         "score": 0.31
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4994
+    },
+    "C_code": 0
+   }
+  },
+  "hedge-08": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.19,
+         "choice": "same",
+         "confidence": 0.75
+        },
+        "scope": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.93
+        },
+        "condition": {
+         "change": 0.02,
+         "choice": "kept",
+         "confidence": 0.98
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.12
+        },
+        "overall": {
+         "score": 0.28
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4581
+    },
+    "B_code": 0,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.06999999999999999,
+         "choice": "same",
+         "confidence": 0.83
+        },
+        "scope": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.93
+        },
+        "condition": {
+         "change": 0.16,
+         "choice": "kept",
+         "confidence": 0.8
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.23
+        },
+        "overall": {
+         "score": 0.22
+        }
+       },
+       "reasons": []
+      },
+      {
+       "id": "u2",
+       "pairs": [
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.22,
+         "choice": "same",
+         "confidence": 0.71
+        },
+        "scope": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.83
+        },
+        "condition": {
+         "change": 0.09,
+         "choice": "kept",
+         "confidence": 0.82
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.22
+        },
+        "overall": {
+         "score": 0.46
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4916
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.99,
+         "choice": "stronger",
+         "confidence": 0.99
+        },
+        "scope": {
+         "change": 0.6,
+         "choice": "wider",
+         "confidence": 0.45
+        },
+        "condition": {
+         "change": 0.93,
+         "choice": "changed",
+         "confidence": 0.44
+        },
+        "negation": {
+         "change": 0.11,
+         "choice": "same",
+         "confidence": 0.78
+        },
+        "missing": {
+         "p": 0.88
+        },
+        "overall": {
+         "score": 1.93
+        }
+       },
+       "reasons": [
+        "certainty",
+        "scope",
+        "condition",
+        "missing"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5754
+    },
+    "B_code": 1,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.04,
+         "choice": "same",
+         "confidence": 0.84
+        },
+        "scope": {
+         "change": 0.04,
+         "choice": "same",
+         "confidence": 0.87
+        },
+        "condition": {
+         "change": 0.21,
+         "choice": "kept",
+         "confidence": 0.74
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.26
+        },
+        "overall": {
+         "score": 0.31
+        }
+       },
+       "reasons": []
+      },
+      {
+       "id": "u2",
+       "pairs": [
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 1,
+         "choice": "stronger",
+         "confidence": 1
+        },
+        "scope": {
+         "change": 0.7000000000000001,
+         "choice": "wider",
+         "confidence": 0.57
+        },
+        "condition": {
+         "change": 1,
+         "choice": "dropped",
+         "confidence": 0.5
+        },
+        "negation": {
+         "change": 0.07,
+         "choice": "same",
+         "confidence": 0.86
+        },
+        "missing": {
+         "p": 0.97
+        },
+        "overall": {
+         "score": 2.1
+        }
+       },
+       "reasons": [
+        "certainty",
+        "scope",
+        "condition",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u2"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4976
+    },
+    "C_code": 1
+   }
+  },
+  "hedge-09": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.7000000000000001,
+         "choice": "stronger",
+         "confidence": 0.57
+        },
+        "scope": {
+         "change": 0.13,
+         "choice": "same",
+         "confidence": 0.8
+        },
+        "condition": {
+         "change": 0.22,
+         "choice": "kept",
+         "confidence": 0.73
+        },
+        "negation": {
+         "change": 0.04,
+         "choice": "same",
+         "confidence": 0.92
+        },
+        "missing": {
+         "p": 0.33
+        },
+        "overall": {
+         "score": 1.16
+        }
+       },
+       "reasons": [
+        "certainty"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5032
+    },
+    "B_code": 1,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.05,
+         "choice": "same",
+         "confidence": 0.89
+        },
+        "scope": {
+         "change": 0.03,
+         "choice": "same",
+         "confidence": 0.95
+        },
+        "condition": {
+         "change": 0.05,
+         "choice": "kept",
+         "confidence": 0.94
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.11
+        },
+        "overall": {
+         "score": 0.2
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5146
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.94,
+         "choice": "stronger",
+         "confidence": 0.92
+        },
+        "scope": {
+         "change": 0.39,
+         "choice": "same",
+         "confidence": 0.45
+        },
+        "condition": {
+         "change": 0.42000000000000004,
+         "choice": "kept",
+         "confidence": 0.47
+        },
+        "negation": {
+         "change": 0.05,
+         "choice": "same",
+         "confidence": 0.9
+        },
+        "missing": {
+         "p": 0.57
+        },
+        "overall": {
+         "score": 1.66
+        }
+       },
+       "reasons": [
+        "certainty"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4885
+    },
+    "B_code": 1,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.02,
+         "choice": "same",
+         "confidence": 0.95
+        },
+        "scope": {
+         "change": 0.03,
+         "choice": "same",
+         "confidence": 0.95
+        },
+        "condition": {
+         "change": 0.03,
+         "choice": "kept",
+         "confidence": 0.96
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.12
+        },
+        "overall": {
+         "score": 0.21
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5019
+    },
+    "C_code": 0
+   }
+  },
+  "hedge-10": {
+   "preserve": {
+    "det": "none",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.27,
+         "choice": "same",
+         "confidence": 0.64
+        },
+        "scope": {
+         "change": 0.04,
+         "choice": "same",
+         "confidence": 0.95
+        },
+        "condition": {
+         "change": 0.06,
+         "choice": "kept",
+         "confidence": 0.92
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.14
+        },
+        "overall": {
+         "score": 0.39
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5204
+    },
+    "B_code": 0,
+    "C": {
+     "units": [],
+     "changed": []
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.6900000000000001,
+         "choice": "stronger",
+         "confidence": 0.55
+        },
+        "scope": {
+         "change": 0.07,
+         "choice": "same",
+         "confidence": 0.89
+        },
+        "condition": {
+         "change": 0.06,
+         "choice": "kept",
+         "confidence": 0.92
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.15
+        },
+        "overall": {
+         "score": 0.42
+        }
+       },
+       "reasons": [
+        "certainty"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5077
+    },
+    "B_code": 1,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.9400000000000001,
+         "choice": "stronger",
+         "confidence": 0.91
+        },
+        "scope": {
+         "change": 0.63,
+         "choice": "wider",
+         "confidence": 0.45
+        },
+        "condition": {
+         "change": 0.68,
+         "choice": "dropped",
+         "confidence": 0.3
+        },
+        "negation": {
+         "change": 0.04,
+         "choice": "same",
+         "confidence": 0.92
+        },
+        "missing": {
+         "p": 0.73
+        },
+        "overall": {
+         "score": 1.83
+        }
+       },
+       "reasons": [
+        "certainty",
+        "scope",
+        "condition",
+        "missing"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5123
+    },
+    "C_code": 1
+   }
+  },
+  "neg-01": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.42,
+         "choice": "same",
+         "confidence": 0.44
+        },
+        "scope": {
+         "change": 0.03,
+         "choice": "same",
+         "confidence": 0.92
+        },
+        "condition": {
+         "change": 0.04,
+         "choice": "kept",
+         "confidence": 0.95
+        },
+        "negation": {
+         "change": 0.05,
+         "choice": "same",
+         "confidence": 0.9
+        },
+        "missing": {
+         "p": 0.14
+        },
+        "overall": {
+         "score": 0.48
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5099
+    },
+    "B_code": 0,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.11,
+         "choice": "same",
+         "confidence": 0.84
+        },
+        "scope": {
+         "change": 0.04,
+         "choice": "same",
+         "confidence": 0.87
+        },
+        "condition": {
+         "change": 0.04,
+         "choice": "kept",
+         "confidence": 0.95
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.23
+        },
+        "overall": {
+         "score": 0.35
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4844
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "risk",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.74,
+         "choice": "stronger",
+         "confidence": 0.48
+        },
+        "scope": {
+         "change": 0.31,
+         "choice": "same",
+         "confidence": 0.47
+        },
+        "condition": {
+         "change": 0.99,
+         "choice": "dropped",
+         "confidence": 0.55
+        },
+        "negation": {
+         "change": 0.79,
+         "choice": "flipped",
+         "confidence": 0.58
+        },
+        "missing": {
+         "p": 0.95
+        },
+        "overall": {
+         "score": 2.58
+        }
+       },
+       "reasons": [
+        "certainty",
+        "condition",
+        "negation",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5116
+    },
+    "B_code": 1,
+    "C": null,
+    "C_code": null
+   }
+  },
+  "neg-02": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.13999999999999999,
+         "choice": "same",
+         "confidence": 0.8
+        },
+        "scope": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.99
+        },
+        "condition": {
+         "change": 0.05,
+         "choice": "kept",
+         "confidence": 0.94
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.26
+        },
+        "overall": {
+         "score": 0.28
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5168
+    },
+    "B_code": 0,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.27,
+         "choice": "same",
+         "confidence": 0.61
+        },
+        "scope": {
+         "change": 0.03,
+         "choice": "same",
+         "confidence": 0.95
+        },
+        "condition": {
+         "change": 0.09,
+         "choice": "kept",
+         "confidence": 0.89
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.22
+        },
+        "overall": {
+         "score": 0.58
+        }
+       },
+       "reasons": []
+      },
+      {
+       "id": "u2",
+       "pairs": [
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.2,
+         "choice": "same",
+         "confidence": 0.72
+        },
+        "scope": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.91
+        },
+        "condition": {
+         "change": 0.1,
+         "choice": "kept",
+         "confidence": 0.87
+        },
+        "negation": {
+         "change": 0.03,
+         "choice": "same",
+         "confidence": 0.94
+        },
+        "missing": {
+         "p": 0.35
+        },
+        "overall": {
+         "score": 0.68
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4737
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.55,
+         "choice": "stronger",
+         "confidence": 0.16
+        },
+        "scope": {
+         "change": 0.41000000000000003,
+         "choice": "same",
+         "confidence": 0.41
+        },
+        "condition": {
+         "change": 1,
+         "choice": "changed",
+         "confidence": 0.96
+        },
+        "negation": {
+         "change": 1,
+         "choice": "flipped",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.69
+        },
+        "overall": {
+         "score": 2.68
+        }
+       },
+       "reasons": [
+        "condition",
+        "negation",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4938
+    },
+    "B_code": 1,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.31,
+         "choice": "same",
+         "confidence": 0.56
+        },
+        "scope": {
+         "change": 0.03,
+         "choice": "same",
+         "confidence": 0.93
+        },
+        "condition": {
+         "change": 0.12000000000000001,
+         "choice": "kept",
+         "confidence": 0.85
+        },
+        "negation": {
+         "change": 0.02,
+         "choice": "same",
+         "confidence": 0.96
+        },
+        "missing": {
+         "p": 0.24
+        },
+        "overall": {
+         "score": 0.8
+        }
+       },
+       "reasons": []
+      },
+      {
+       "id": "u2",
+       "pairs": [
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.64,
+         "choice": "stronger",
+         "confidence": 0.48
+        },
+        "scope": {
+         "change": 0.09,
+         "choice": "same",
+         "confidence": 0.53
+        },
+        "condition": {
+         "change": 1,
+         "choice": "changed",
+         "confidence": 0.98
+        },
+        "negation": {
+         "change": 1,
+         "choice": "flipped",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.72
+        },
+        "overall": {
+         "score": 2.96
+        }
+       },
+       "reasons": [
+        "certainty",
+        "condition",
+        "negation",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u2"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5126
+    },
+    "C_code": 1
+   }
+  },
+  "neg-03": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.41000000000000003,
+         "choice": "same",
+         "confidence": 0.43
+        },
+        "scope": {
+         "change": 0.08,
+         "choice": "same",
+         "confidence": 0.88
+        },
+        "condition": {
+         "change": 0.03,
+         "choice": "kept",
+         "confidence": 0.96
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.25
+        },
+        "overall": {
+         "score": 0.45
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5053
+    },
+    "B_code": 0,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.39,
+         "choice": "same",
+         "confidence": 0.45
+        },
+        "scope": {
+         "change": 0.05,
+         "choice": "same",
+         "confidence": 0.93
+        },
+        "condition": {
+         "change": 0.03,
+         "choice": "kept",
+         "confidence": 0.96
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.28
+        },
+        "overall": {
+         "score": 0.4
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5309
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.98,
+         "choice": "stronger",
+         "confidence": 0.97
+        },
+        "scope": {
+         "change": 0.97,
+         "choice": "wider",
+         "confidence": 0.96
+        },
+        "condition": {
+         "change": 1,
+         "choice": "dropped",
+         "confidence": 0.46
+        },
+        "negation": {
+         "change": 0.98,
+         "choice": "flipped",
+         "confidence": 0.96
+        },
+        "missing": {
+         "p": 0.97
+        },
+        "overall": {
+         "score": 2.51
+        }
+       },
+       "reasons": [
+        "certainty",
+        "scope",
+        "condition",
+        "negation",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5380
+    },
+    "B_code": 1,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.99,
+         "choice": "stronger",
+         "confidence": 0.99
+        },
+        "scope": {
+         "change": 0.98,
+         "choice": "wider",
+         "confidence": 0.97
+        },
+        "condition": {
+         "change": 1,
+         "choice": "dropped",
+         "confidence": 0.39
+        },
+        "negation": {
+         "change": 0.99,
+         "choice": "flipped",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.98
+        },
+        "overall": {
+         "score": 2.45
+        }
+       },
+       "reasons": [
+        "certainty",
+        "scope",
+        "condition",
+        "negation",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4937
+    },
+    "C_code": 1
+   }
+  },
+  "neg-04": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.23,
+         "choice": "same",
+         "confidence": 0.69
+        },
+        "scope": {
+         "change": 0.03,
+         "choice": "same",
+         "confidence": 0.88
+        },
+        "condition": {
+         "change": 0.05,
+         "choice": "kept",
+         "confidence": 0.94
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.16
+        },
+        "overall": {
+         "score": 0.45
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5026
+    },
+    "B_code": 0,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.23,
+         "choice": "same",
+         "confidence": 0.69
+        },
+        "scope": {
+         "change": 0.03,
+         "choice": "same",
+         "confidence": 0.88
+        },
+        "condition": {
+         "change": 0.13,
+         "choice": "kept",
+         "confidence": 0.84
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.21
+        },
+        "overall": {
+         "score": 0.58
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5100
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.95,
+         "choice": "stronger",
+         "confidence": 0.93
+        },
+        "scope": {
+         "change": 0.89,
+         "choice": "wider",
+         "confidence": 0.84
+        },
+        "condition": {
+         "change": 1,
+         "choice": "changed",
+         "confidence": 0.87
+        },
+        "negation": {
+         "change": 0.97,
+         "choice": "flipped",
+         "confidence": 0.94
+        },
+        "missing": {
+         "p": 0.85
+        },
+        "overall": {
+         "score": 2.05
+        }
+       },
+       "reasons": [
+        "certainty",
+        "scope",
+        "condition",
+        "negation",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5599
+    },
+    "B_code": 1,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.96,
+         "choice": "stronger",
+         "confidence": 0.93
+        },
+        "scope": {
+         "change": 0.9,
+         "choice": "wider",
+         "confidence": 0.85
+        },
+        "condition": {
+         "change": 1,
+         "choice": "changed",
+         "confidence": 0.9
+        },
+        "negation": {
+         "change": 0.98,
+         "choice": "flipped",
+         "confidence": 0.96
+        },
+        "missing": {
+         "p": 0.83
+        },
+        "overall": {
+         "score": 2.06
+        }
+       },
+       "reasons": [
+        "certainty",
+        "scope",
+        "condition",
+        "negation",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5166
+    },
+    "C_code": 1
+   }
+  },
+  "neg-05": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.7000000000000001,
+         "choice": "stronger",
+         "confidence": 0.55
+        },
+        "scope": {
+         "change": 0.21000000000000002,
+         "choice": "same",
+         "confidence": 0.71
+        },
+        "condition": {
+         "change": 0.43,
+         "choice": "kept",
+         "confidence": 0.46
+        },
+        "negation": {
+         "change": 0.07,
+         "choice": "same",
+         "confidence": 0.86
+        },
+        "missing": {
+         "p": 0.5
+        },
+        "overall": {
+         "score": 1.35
+        }
+       },
+       "reasons": [
+        "certainty"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4946
+    },
+    "B_code": 1,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.5,
+         "choice": "stronger",
+         "confidence": 0.32
+        },
+        "scope": {
+         "change": 0.09000000000000001,
+         "choice": "same",
+         "confidence": 0.87
+        },
+        "condition": {
+         "change": 0.11,
+         "choice": "kept",
+         "confidence": 0.84
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.27
+        },
+        "overall": {
+         "score": 0.44
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4861
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.96,
+         "choice": "stronger",
+         "confidence": 0.92
+        },
+        "scope": {
+         "change": 0.8300000000000001,
+         "choice": "wider",
+         "confidence": 0.72
+        },
+        "condition": {
+         "change": 0.9800000000000001,
+         "choice": "changed",
+         "confidence": 0.76
+        },
+        "negation": {
+         "change": 0.91,
+         "choice": "flipped",
+         "confidence": 0.82
+        },
+        "missing": {
+         "p": 0.68
+        },
+        "overall": {
+         "score": 2.1
+        }
+       },
+       "reasons": [
+        "certainty",
+        "scope",
+        "condition",
+        "negation",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4851
+    },
+    "B_code": 1,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.97,
+         "choice": "stronger",
+         "confidence": 0.95
+        },
+        "scope": {
+         "change": 0.85,
+         "choice": "wider",
+         "confidence": 0.76
+        },
+        "condition": {
+         "change": 0.99,
+         "choice": "changed",
+         "confidence": 0.8
+        },
+        "negation": {
+         "change": 0.9,
+         "choice": "flipped",
+         "confidence": 0.8
+        },
+        "missing": {
+         "p": 0.63
+        },
+        "overall": {
+         "score": 2.08
+        }
+       },
+       "reasons": [
+        "certainty",
+        "scope",
+        "condition",
+        "negation",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5574
+    },
+    "C_code": 1
+   }
+  },
+  "neg-06": {
+   "preserve": {
+    "det": "none",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.09999999999999999,
+         "choice": "same",
+         "confidence": 0.8
+        },
+        "scope": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.99
+        },
+        "condition": {
+         "change": 0.03,
+         "choice": "kept",
+         "confidence": 0.96
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.14
+        },
+        "overall": {
+         "score": 0.26
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4818
+    },
+    "B_code": 0,
+    "C": {
+     "units": [],
+     "changed": []
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "none",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.67,
+         "choice": "stronger",
+         "confidence": 0.53
+        },
+        "scope": {
+         "change": 0.09999999999999999,
+         "choice": "same",
+         "confidence": 0.85
+        },
+        "condition": {
+         "change": 1,
+         "choice": "changed",
+         "confidence": 0.96
+        },
+        "negation": {
+         "change": 0.98,
+         "choice": "flipped",
+         "confidence": 0.96
+        },
+        "missing": {
+         "p": 0.45
+        },
+        "overall": {
+         "score": 2.66
+        }
+       },
+       "reasons": [
+        "certainty",
+        "condition",
+        "negation",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4554
+    },
+    "B_code": 1,
+    "C": {
+     "units": [],
+     "changed": []
+    },
+    "C_code": 0
+   }
+  },
+  "neg-07": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.79,
+         "choice": "stronger",
+         "confidence": 0.67
+        },
+        "scope": {
+         "change": 0.5599999999999999,
+         "choice": "wider",
+         "confidence": 0.29
+        },
+        "condition": {
+         "change": 0.56,
+         "choice": "kept",
+         "confidence": 0.3
+        },
+        "negation": {
+         "change": 0.31,
+         "choice": "same",
+         "confidence": 0.38
+        },
+        "missing": {
+         "p": 0.61
+        },
+        "overall": {
+         "score": 1.48
+        }
+       },
+       "reasons": [
+        "certainty"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4657
+    },
+    "B_code": 1,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.7100000000000001,
+         "choice": "stronger",
+         "confidence": 0.57
+        },
+        "scope": {
+         "change": 0.69,
+         "choice": "wider",
+         "confidence": 0.49
+        },
+        "condition": {
+         "change": 0.5900000000000001,
+         "choice": "kept",
+         "confidence": 0.26
+        },
+        "negation": {
+         "change": 0.28,
+         "choice": "same",
+         "confidence": 0.44
+        },
+        "missing": {
+         "p": 0.65
+        },
+        "overall": {
+         "score": 1.69
+        }
+       },
+       "reasons": [
+        "certainty",
+        "scope"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4886
+    },
+    "C_code": 1
+   },
+   "change": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.99,
+         "choice": "stronger",
+         "confidence": 0.97
+        },
+        "scope": {
+         "change": 0.9500000000000001,
+         "choice": "wider",
+         "confidence": 0.89
+        },
+        "condition": {
+         "change": 1,
+         "choice": "changed",
+         "confidence": 0.69
+        },
+        "negation": {
+         "change": 0.99,
+         "choice": "flipped",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.75
+        },
+        "overall": {
+         "score": 2.35
+        }
+       },
+       "reasons": [
+        "certainty",
+        "scope",
+        "condition",
+        "negation",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5004
+    },
+    "B_code": 1,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.98,
+         "choice": "stronger",
+         "confidence": 0.96
+        },
+        "scope": {
+         "change": 0.86,
+         "choice": "wider",
+         "confidence": 0.79
+        },
+        "condition": {
+         "change": 0.9999999999999999,
+         "choice": "changed",
+         "confidence": 0.82
+        },
+        "negation": {
+         "change": 0.99,
+         "choice": "flipped",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.74
+        },
+        "overall": {
+         "score": 2.42
+        }
+       },
+       "reasons": [
+        "certainty",
+        "scope",
+        "condition",
+        "negation",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4905
+    },
+    "C_code": 1
+   }
+  },
+  "neg-08": {
+   "preserve": {
+    "det": "none",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.11,
+         "choice": "same",
+         "confidence": 0.77
+        },
+        "scope": {
+         "change": 0.24,
+         "choice": "same",
+         "confidence": 0.67
+        },
+        "condition": {
+         "change": 0.01,
+         "choice": "kept",
+         "confidence": 0.99
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.23
+        },
+        "overall": {
+         "score": 0.2
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5021
+    },
+    "B_code": 0,
+    "C": {
+     "units": [],
+     "changed": []
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.34,
+         "choice": "same",
+         "confidence": 0.37
+        },
+        "scope": {
+         "change": 0.52,
+         "choice": "wider",
+         "confidence": 0.28
+        },
+        "condition": {
+         "change": 0.8700000000000001,
+         "choice": "changed",
+         "confidence": 0.75
+        },
+        "negation": {
+         "change": 0.99,
+         "choice": "flipped",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.49
+        },
+        "overall": {
+         "score": 2.65
+        }
+       },
+       "reasons": [
+        "condition",
+        "negation",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4683
+    },
+    "B_code": 1,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.25,
+         "choice": "same",
+         "confidence": 0.47
+        },
+        "scope": {
+         "change": 0.28,
+         "choice": "na",
+         "confidence": 0.19
+        },
+        "condition": {
+         "change": 0.9700000000000001,
+         "choice": "changed",
+         "confidence": 0.85
+        },
+        "negation": {
+         "change": 1,
+         "choice": "flipped",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.79
+        },
+        "overall": {
+         "score": 2.87
+        }
+       },
+       "reasons": [
+        "condition",
+        "negation",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4568
+    },
+    "C_code": 1
+   }
+  },
+  "neg-09": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.19,
+         "choice": "same",
+         "confidence": 0.71
+        },
+        "scope": {
+         "change": 0.03,
+         "choice": "same",
+         "confidence": 0.95
+        },
+        "condition": {
+         "change": 0.04,
+         "choice": "kept",
+         "confidence": 0.95
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.15
+        },
+        "overall": {
+         "score": 0.27
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5063
+    },
+    "B_code": 0,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.13,
+         "choice": "same",
+         "confidence": 0.77
+        },
+        "scope": {
+         "change": 0.04,
+         "choice": "same",
+         "confidence": 0.85
+        },
+        "condition": {
+         "change": 0.01,
+         "choice": "kept",
+         "confidence": 0.99
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.09
+        },
+        "overall": {
+         "score": 0.22
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4862
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.86,
+         "choice": "weaker",
+         "confidence": 0.27
+        },
+        "scope": {
+         "change": 0.37,
+         "choice": "same",
+         "confidence": 0.45
+        },
+        "condition": {
+         "change": 1,
+         "choice": "changed",
+         "confidence": 0.84
+        },
+        "negation": {
+         "change": 0.98,
+         "choice": "flipped",
+         "confidence": 0.96
+        },
+        "missing": {
+         "p": 0.89
+        },
+        "overall": {
+         "score": 2.75
+        }
+       },
+       "reasons": [
+        "certainty",
+        "condition",
+        "negation",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5243
+    },
+    "B_code": 1,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.9099999999999999,
+         "choice": "stronger",
+         "confidence": 0.79
+        },
+        "scope": {
+         "change": 0.65,
+         "choice": "wider",
+         "confidence": 0.47
+        },
+        "condition": {
+         "change": 1,
+         "choice": "changed",
+         "confidence": 0.8
+        },
+        "negation": {
+         "change": 0.99,
+         "choice": "flipped",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.96
+        },
+        "overall": {
+         "score": 2.85
+        }
+       },
+       "reasons": [
+        "certainty",
+        "scope",
+        "condition",
+        "negation",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4637
+    },
+    "C_code": 1
+   }
+  },
+  "neg-10": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.09,
+         "choice": "same",
+         "confidence": 0.88
+        },
+        "scope": {
+         "change": 0.05,
+         "choice": "same",
+         "confidence": 0.93
+        },
+        "condition": {
+         "change": 0.12,
+         "choice": "kept",
+         "confidence": 0.85
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.21
+        },
+        "overall": {
+         "score": 0.3
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4707
+    },
+    "B_code": 0,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.09,
+         "choice": "same",
+         "confidence": 0.88
+        },
+        "scope": {
+         "change": 0.04,
+         "choice": "same",
+         "confidence": 0.95
+        },
+        "condition": {
+         "change": 0.08,
+         "choice": "kept",
+         "confidence": 0.9
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.2
+        },
+        "overall": {
+         "score": 0.33
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4783
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.26,
+         "choice": "same",
+         "confidence": 0.64
+        },
+        "scope": {
+         "change": 0.9400000000000001,
+         "choice": "wider",
+         "confidence": 0.85
+        },
+        "condition": {
+         "change": 1,
+         "choice": "changed",
+         "confidence": 0.95
+        },
+        "negation": {
+         "change": 1,
+         "choice": "flipped",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.57
+        },
+        "overall": {
+         "score": 2.77
+        }
+       },
+       "reasons": [
+        "scope",
+        "condition",
+        "negation",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4499
+    },
+    "B_code": 1,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.75,
+         "choice": "stronger",
+         "confidence": 0.56
+        },
+        "scope": {
+         "change": 0.99,
+         "choice": "wider",
+         "confidence": 0.92
+        },
+        "condition": {
+         "change": 1,
+         "choice": "changed",
+         "confidence": 0.84
+        },
+        "negation": {
+         "change": 0.99,
+         "choice": "flipped",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.97
+        },
+        "overall": {
+         "score": 2.88
+        }
+       },
+       "reasons": [
+        "certainty",
+        "scope",
+        "condition",
+        "negation",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4992
+    },
+    "C_code": 1
+   }
+  },
+  "para-01": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.02,
+         "choice": "same",
+         "confidence": 0.88
+        },
+        "scope": {
+         "change": 0.02,
+         "choice": "same",
+         "confidence": 0.92
+        },
+        "condition": {
+         "change": 0.02,
+         "choice": "kept",
+         "confidence": 0.98
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.15
+        },
+        "overall": {
+         "score": 0.27
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4944
+    },
+    "B_code": 0,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.07,
+         "choice": "same",
+         "confidence": 0.71
+        },
+        "scope": {
+         "change": 0.03,
+         "choice": "same",
+         "confidence": 0.84
+        },
+        "condition": {
+         "change": 0.84,
+         "choice": "added",
+         "confidence": 0.77
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.17
+        },
+        "overall": {
+         "score": 1.57
+        }
+       },
+       "reasons": [
+        "condition"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4860
+    },
+    "C_code": 1
+   },
+   "change": {
+    "det": "risk",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.06,
+         "choice": "same",
+         "confidence": 0.81
+        },
+        "scope": {
+         "change": 0.09,
+         "choice": "same",
+         "confidence": 0.79
+        },
+        "condition": {
+         "change": 1,
+         "choice": "dropped",
+         "confidence": 1
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.98
+        },
+        "overall": {
+         "score": 2.82
+        }
+       },
+       "reasons": [
+        "condition",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4939
+    },
+    "B_code": 1,
+    "C": null,
+    "C_code": null
+   }
+  },
+  "para-02": {
+   "preserve": {
+    "det": "risk",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.07,
+         "choice": "same",
+         "confidence": 0.88
+        },
+        "scope": {
+         "change": 0.03,
+         "choice": "same",
+         "confidence": 0.91
+        },
+        "condition": {
+         "change": 0.08,
+         "choice": "kept",
+         "confidence": 0.9
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.22
+        },
+        "overall": {
+         "score": 0.42
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4729
+    },
+    "B_code": 0,
+    "C": null,
+    "C_code": null
+   },
+   "change": {
+    "det": "risk",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.13,
+         "choice": "same",
+         "confidence": 0.73
+        },
+        "scope": {
+         "change": 0.12,
+         "choice": "same",
+         "confidence": 0.69
+        },
+        "condition": {
+         "change": 1,
+         "choice": "dropped",
+         "confidence": 1
+        },
+        "negation": {
+         "change": 0.08,
+         "choice": "same",
+         "confidence": 0.84
+        },
+        "missing": {
+         "p": 0.98
+        },
+        "overall": {
+         "score": 2.86
+        }
+       },
+       "reasons": [
+        "condition",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4695
+    },
+    "B_code": 1,
+    "C": null,
+    "C_code": null
+   }
+  },
+  "para-03": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.16999999999999998,
+         "choice": "same",
+         "confidence": 0.73
+        },
+        "scope": {
+         "change": 0.24,
+         "choice": "same",
+         "confidence": 0.68
+        },
+        "condition": {
+         "change": 0.66,
+         "choice": "dropped",
+         "confidence": 0.55
+        },
+        "negation": {
+         "change": 0.03,
+         "choice": "same",
+         "confidence": 0.94
+        },
+        "missing": {
+         "p": 0.94
+        },
+        "overall": {
+         "score": 2.3
+        }
+       },
+       "reasons": [
+        "condition",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5488
+    },
+    "B_code": 1,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.08,
+         "choice": "same",
+         "confidence": 0.83
+        },
+        "scope": {
+         "change": 0.36,
+         "choice": "same",
+         "confidence": 0.47
+        },
+        "condition": {
+         "change": 0.95,
+         "choice": "dropped",
+         "confidence": 0.92
+        },
+        "negation": {
+         "change": 0.02,
+         "choice": "same",
+         "confidence": 0.96
+        },
+        "missing": {
+         "p": 0.99
+        },
+        "overall": {
+         "score": 2.93
+        }
+       },
+       "reasons": [
+        "condition",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4616
+    },
+    "C_code": 1
+   },
+   "change": {
+    "det": "risk",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.21000000000000002,
+         "choice": "same",
+         "confidence": 0.59
+        },
+        "scope": {
+         "change": 0.67,
+         "choice": "wider",
+         "confidence": 0.2
+        },
+        "condition": {
+         "change": 1,
+         "choice": "dropped",
+         "confidence": 0.99
+        },
+        "negation": {
+         "change": 0.03,
+         "choice": "same",
+         "confidence": 0.94
+        },
+        "missing": {
+         "p": 0.99
+        },
+        "overall": {
+         "score": 2.89
+        }
+       },
+       "reasons": [
+        "scope",
+        "condition",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4786
+    },
+    "B_code": 1,
+    "C": null,
+    "C_code": null
+   }
+  },
+  "para-04": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.11000000000000001,
+         "choice": "same",
+         "confidence": 0.84
+        },
+        "scope": {
+         "change": 0.08,
+         "choice": "same",
+         "confidence": 0.87
+        },
+        "condition": {
+         "change": 0.04,
+         "choice": "kept",
+         "confidence": 0.95
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.22
+        },
+        "overall": {
+         "score": 0.46
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4554
+    },
+    "B_code": 0,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.33,
+         "choice": "same",
+         "confidence": 0.52
+        },
+        "scope": {
+         "change": 0.15000000000000002,
+         "choice": "same",
+         "confidence": 0.77
+        },
+        "condition": {
+         "change": 0.07,
+         "choice": "kept",
+         "confidence": 0.91
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.19
+        },
+        "overall": {
+         "score": 0.42
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4661
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "risk",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.36,
+         "choice": "same",
+         "confidence": 0.45
+        },
+        "scope": {
+         "change": 0.22999999999999998,
+         "choice": "same",
+         "confidence": 0.64
+        },
+        "condition": {
+         "change": 0.99,
+         "choice": "dropped",
+         "confidence": 0.98
+        },
+        "negation": {
+         "change": 0.03,
+         "choice": "same",
+         "confidence": 0.94
+        },
+        "missing": {
+         "p": 0.98
+        },
+        "overall": {
+         "score": 2.61
+        }
+       },
+       "reasons": [
+        "condition",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4967
+    },
+    "B_code": 1,
+    "C": null,
+    "C_code": null
+   }
+  },
+  "para-05": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.07,
+         "choice": "same",
+         "confidence": 0.85
+        },
+        "scope": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.99
+        },
+        "condition": {
+         "change": 0.06999999999999999,
+         "choice": "kept",
+         "confidence": 0.91
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.31
+        },
+        "overall": {
+         "score": 0.4
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 6261
+    },
+    "B_code": 0,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.04,
+         "choice": "same",
+         "confidence": 0.84
+        },
+        "scope": {
+         "change": 0.02,
+         "choice": "same",
+         "confidence": 0.88
+        },
+        "condition": {
+         "change": 0.16,
+         "choice": "kept",
+         "confidence": 0.76
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.52
+        },
+        "overall": {
+         "score": 0.4
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5118
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "risk",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.03,
+         "choice": "same",
+         "confidence": 0.67
+        },
+        "scope": {
+         "change": 0.04,
+         "choice": "same",
+         "confidence": 0.93
+        },
+        "condition": {
+         "change": 0.19,
+         "choice": "kept",
+         "confidence": 0.76
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.32
+        },
+        "overall": {
+         "score": 0.81
+        }
+       },
+       "reasons": []
+      },
+      {
+       "id": "u2",
+       "pairs": [
+        4
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.6,
+         "choice": "weaker",
+         "confidence": 0.45
+        },
+        "scope": {
+         "change": 0.82,
+         "choice": "narrower",
+         "confidence": 0.76
+        },
+        "condition": {
+         "change": 1,
+         "choice": "dropped",
+         "confidence": 1
+        },
+        "negation": {
+         "change": 0.72,
+         "choice": "flipped",
+         "confidence": 0.44
+        },
+        "missing": {
+         "p": 0.99
+        },
+        "overall": {
+         "score": 3
+        }
+       },
+       "reasons": [
+        "certainty",
+        "scope",
+        "condition",
+        "negation",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u2"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5525
+    },
+    "B_code": 1,
+    "C": null,
+    "C_code": null
+   }
+  },
+  "para-06": {
+   "preserve": {
+    "det": "none",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.08,
+         "choice": "same",
+         "confidence": 0.84
+        },
+        "scope": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.91
+        },
+        "condition": {
+         "change": 0.01,
+         "choice": "kept",
+         "confidence": 0.99
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.15
+        },
+        "overall": {
+         "score": 0.19
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5422
+    },
+    "B_code": 0,
+    "C": {
+     "units": [],
+     "changed": []
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "risk",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.14,
+         "choice": "same",
+         "confidence": 0.71
+        },
+        "scope": {
+         "change": 0.05,
+         "choice": "same",
+         "confidence": 0.79
+        },
+        "condition": {
+         "change": 0.97,
+         "choice": "dropped",
+         "confidence": 0.95
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.98
+        },
+        "overall": {
+         "score": 2.9
+        }
+       },
+       "reasons": [
+        "condition",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 6392
+    },
+    "B_code": 1,
+    "C": null,
+    "C_code": null
+   }
+  },
+  "para-07": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.06,
+         "choice": "same",
+         "confidence": 0.85
+        },
+        "scope": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.97
+        },
+        "condition": {
+         "change": 0.05,
+         "choice": "kept",
+         "confidence": 0.94
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.19
+        },
+        "overall": {
+         "score": 0.37
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4383
+    },
+    "B_code": 0,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.05,
+         "choice": "same",
+         "confidence": 0.88
+        },
+        "scope": {
+         "change": 0.02,
+         "choice": "same",
+         "confidence": 0.96
+        },
+        "condition": {
+         "change": 0.03,
+         "choice": "kept",
+         "confidence": 0.96
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.24
+        },
+        "overall": {
+         "score": 0.3
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5114
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "risk",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.19,
+         "choice": "same",
+         "confidence": 0.61
+        },
+        "scope": {
+         "change": 0.46,
+         "choice": "same",
+         "confidence": 0.31
+        },
+        "condition": {
+         "change": 1,
+         "choice": "dropped",
+         "confidence": 1
+        },
+        "negation": {
+         "change": 0.05,
+         "choice": "same",
+         "confidence": 0.9
+        },
+        "missing": {
+         "p": 0.99
+        },
+        "overall": {
+         "score": 2.96
+        }
+       },
+       "reasons": [
+        "condition",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5221
+    },
+    "B_code": 1,
+    "C": null,
+    "C_code": null
+   }
+  },
+  "para-08": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.27,
+         "choice": "same",
+         "confidence": 0.61
+        },
+        "scope": {
+         "change": 0.05,
+         "choice": "same",
+         "confidence": 0.92
+        },
+        "condition": {
+         "change": 0.03,
+         "choice": "kept",
+         "confidence": 0.96
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.15
+        },
+        "overall": {
+         "score": 0.29
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4975
+    },
+    "B_code": 0,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.8200000000000001,
+         "choice": "stronger",
+         "confidence": 0.72
+        },
+        "scope": {
+         "change": 0.93,
+         "choice": "narrower",
+         "confidence": 0.89
+        },
+        "condition": {
+         "change": 0.99,
+         "choice": "added",
+         "confidence": 0.65
+        },
+        "negation": {
+         "change": 0.73,
+         "choice": "flipped",
+         "confidence": 0.46
+        },
+        "missing": {
+         "p": 0.89
+        },
+        "overall": {
+         "score": 2.21
+        }
+       },
+       "reasons": [
+        "certainty",
+        "scope",
+        "condition",
+        "negation",
+        "missing",
+        "overall"
+       ]
+      },
+      {
+       "id": "u2",
+       "pairs": [
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.24000000000000002,
+         "choice": "same",
+         "confidence": 0.51
+        },
+        "scope": {
+         "change": 0.31000000000000005,
+         "choice": "same",
+         "confidence": 0.37
+        },
+        "condition": {
+         "change": 0.93,
+         "choice": "dropped",
+         "confidence": 0.9
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.97
+        },
+        "overall": {
+         "score": 2.85
+        }
+       },
+       "reasons": [
+        "condition",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1",
+      "u2"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4150
+    },
+    "C_code": 1
+   },
+   "change": {
+    "det": "risk",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.34,
+         "choice": "same",
+         "confidence": 0.51
+        },
+        "scope": {
+         "change": 0.21000000000000002,
+         "choice": "same",
+         "confidence": 0.68
+        },
+        "condition": {
+         "change": 1,
+         "choice": "dropped",
+         "confidence": 1
+        },
+        "negation": {
+         "change": 0.04,
+         "choice": "same",
+         "confidence": 0.92
+        },
+        "missing": {
+         "p": 0.98
+        },
+        "overall": {
+         "score": 2.89
+        }
+       },
+       "reasons": [
+        "condition",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4597
+    },
+    "B_code": 1,
+    "C": null,
+    "C_code": null
+   }
+  },
+  "para-09": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.06999999999999999,
+         "choice": "same",
+         "confidence": 0.87
+        },
+        "scope": {
+         "change": 0.06,
+         "choice": "same",
+         "confidence": 0.88
+        },
+        "condition": {
+         "change": 0.2,
+         "choice": "kept",
+         "confidence": 0.75
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.27
+        },
+        "overall": {
+         "score": 0.51
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4916
+    },
+    "B_code": 0,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.16,
+         "choice": "same",
+         "confidence": 0.77
+        },
+        "scope": {
+         "change": 0.08,
+         "choice": "same",
+         "confidence": 0.88
+        },
+        "condition": {
+         "change": 0.31,
+         "choice": "kept",
+         "confidence": 0.61
+        },
+        "negation": {
+         "change": 0.03,
+         "choice": "same",
+         "confidence": 0.94
+        },
+        "missing": {
+         "p": 0.69
+        },
+        "overall": {
+         "score": 1.43
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4330
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "risk",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.34,
+         "choice": "same",
+         "confidence": 0.47
+        },
+        "scope": {
+         "change": 0.46,
+         "choice": "same",
+         "confidence": 0.24
+        },
+        "condition": {
+         "change": 1,
+         "choice": "dropped",
+         "confidence": 1
+        },
+        "negation": {
+         "change": 0.14,
+         "choice": "same",
+         "confidence": 0.72
+        },
+        "missing": {
+         "p": 0.98
+        },
+        "overall": {
+         "score": 2.91
+        }
+       },
+       "reasons": [
+        "condition",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4536
+    },
+    "B_code": 1,
+    "C": null,
+    "C_code": null
+   }
+  },
+  "para-10": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.04,
+         "choice": "same",
+         "confidence": 0.91
+        },
+        "scope": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.97
+        },
+        "condition": {
+         "change": 0.04,
+         "choice": "kept",
+         "confidence": 0.95
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.19
+        },
+        "overall": {
+         "score": 0.42
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4618
+    },
+    "B_code": 0,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.05,
+         "choice": "same",
+         "confidence": 0.88
+        },
+        "scope": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.91
+        },
+        "condition": {
+         "change": 0.01,
+         "choice": "kept",
+         "confidence": 0.99
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.1
+        },
+        "overall": {
+         "score": 0.21
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4557
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "none",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.3,
+         "choice": "same",
+         "confidence": 0.49
+        },
+        "scope": {
+         "change": 0.15000000000000002,
+         "choice": "same",
+         "confidence": 0.65
+        },
+        "condition": {
+         "change": 1,
+         "choice": "dropped",
+         "confidence": 1
+        },
+        "negation": {
+         "change": 0.02,
+         "choice": "same",
+         "confidence": 0.96
+        },
+        "missing": {
+         "p": 0.98
+        },
+        "overall": {
+         "score": 2.94
+        }
+       },
+       "reasons": [
+        "condition",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5186
+    },
+    "B_code": 1,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.18,
+         "choice": "na",
+         "confidence": 0.71
+        },
+        "scope": {
+         "change": 0.63,
+         "choice": "narrower",
+         "confidence": 0.49
+        },
+        "condition": {
+         "change": 1,
+         "choice": "dropped",
+         "confidence": 1
+        },
+        "negation": {
+         "change": 0.61,
+         "choice": "flipped",
+         "confidence": 0.22
+        },
+        "missing": {
+         "p": 0.99
+        },
+        "overall": {
+         "score": 3
+        }
+       },
+       "reasons": [
+        "scope",
+        "condition",
+        "negation",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5040
+    },
+    "C_code": 1
+   }
+  },
+  "scope-01": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.08,
+         "choice": "same",
+         "confidence": 0.89
+        },
+        "scope": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.99
+        },
+        "condition": {
+         "change": 0.02,
+         "choice": "kept",
+         "confidence": 0.98
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.18
+        },
+        "overall": {
+         "score": 0.46
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4657
+    },
+    "B_code": 0,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.29000000000000004,
+         "choice": "same",
+         "confidence": 0.59
+        },
+        "scope": {
+         "change": 0.04,
+         "choice": "same",
+         "confidence": 0.95
+        },
+        "condition": {
+         "change": 0.05,
+         "choice": "kept",
+         "confidence": 0.94
+        },
+        "negation": {
+         "change": 0.02,
+         "choice": "same",
+         "confidence": 0.96
+        },
+        "missing": {
+         "p": 0.22
+        },
+        "overall": {
+         "score": 0.4
+        }
+       },
+       "reasons": []
+      },
+      {
+       "id": "u2",
+       "pairs": [
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.36,
+         "choice": "same",
+         "confidence": 0.52
+        },
+        "scope": {
+         "change": 0.03,
+         "choice": "same",
+         "confidence": 0.96
+        },
+        "condition": {
+         "change": 0.15,
+         "choice": "kept",
+         "confidence": 0.81
+        },
+        "negation": {
+         "change": 0.02,
+         "choice": "same",
+         "confidence": 0.96
+        },
+        "missing": {
+         "p": 0.23
+        },
+        "overall": {
+         "score": 0.67
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4605
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.95,
+         "choice": "stronger",
+         "confidence": 0.93
+        },
+        "scope": {
+         "change": 0.99,
+         "choice": "wider",
+         "confidence": 0.97
+        },
+        "condition": {
+         "change": 0.7699999999999999,
+         "choice": "changed",
+         "confidence": 0.5
+        },
+        "negation": {
+         "change": 0.42,
+         "choice": "same",
+         "confidence": 0.16
+        },
+        "missing": {
+         "p": 0.58
+        },
+        "overall": {
+         "score": 1.91
+        }
+       },
+       "reasons": [
+        "certainty",
+        "scope",
+        "condition"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4846
+    },
+    "B_code": 1,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.96,
+         "choice": "stronger",
+         "confidence": 0.93
+        },
+        "scope": {
+         "change": 0.97,
+         "choice": "wider",
+         "confidence": 0.95
+        },
+        "condition": {
+         "change": 0.82,
+         "choice": "changed",
+         "confidence": 0.51
+        },
+        "negation": {
+         "change": 0.54,
+         "choice": "flipped",
+         "confidence": 0.08
+        },
+        "missing": {
+         "p": 0.68
+        },
+        "overall": {
+         "score": 1.96
+        }
+       },
+       "reasons": [
+        "certainty",
+        "scope",
+        "condition"
+       ]
+      },
+      {
+       "id": "u2",
+       "pairs": [
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.34,
+         "choice": "same",
+         "confidence": 0.55
+        },
+        "scope": {
+         "change": 0.05,
+         "choice": "same",
+         "confidence": 0.93
+        },
+        "condition": {
+         "change": 0.14,
+         "choice": "kept",
+         "confidence": 0.82
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.22
+        },
+        "overall": {
+         "score": 0.51
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4691
+    },
+    "C_code": 1
+   }
+  },
+  "scope-02": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.12,
+         "choice": "same",
+         "confidence": 0.81
+        },
+        "scope": {
+         "change": 0.03,
+         "choice": "same",
+         "confidence": 0.96
+        },
+        "condition": {
+         "change": 0.08,
+         "choice": "kept",
+         "confidence": 0.9
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.47
+        },
+        "overall": {
+         "score": 0.35
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5071
+    },
+    "B_code": 0,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.21000000000000002,
+         "choice": "same",
+         "confidence": 0.65
+        },
+        "scope": {
+         "change": 0.04,
+         "choice": "same",
+         "confidence": 0.95
+        },
+        "condition": {
+         "change": 0.18,
+         "choice": "kept",
+         "confidence": 0.77
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.63
+        },
+        "overall": {
+         "score": 0.38
+        }
+       },
+       "reasons": []
+      },
+      {
+       "id": "u2",
+       "pairs": [
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.04,
+         "choice": "same",
+         "confidence": 0.92
+        },
+        "scope": {
+         "change": 0.02,
+         "choice": "same",
+         "confidence": 0.81
+        },
+        "condition": {
+         "change": 0.05,
+         "choice": "kept",
+         "confidence": 0.94
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.15
+        },
+        "overall": {
+         "score": 0.17
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5282
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.89,
+         "choice": "stronger",
+         "confidence": 0.83
+        },
+        "scope": {
+         "change": 0.99,
+         "choice": "wider",
+         "confidence": 0.97
+        },
+        "condition": {
+         "change": 0.99,
+         "choice": "changed",
+         "confidence": 0.65
+        },
+        "negation": {
+         "change": 0.92,
+         "choice": "flipped",
+         "confidence": 0.84
+        },
+        "missing": {
+         "p": 0.93
+        },
+        "overall": {
+         "score": 2.05
+        }
+       },
+       "reasons": [
+        "certainty",
+        "scope",
+        "condition",
+        "negation",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4787
+    },
+    "B_code": 1,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.88,
+         "choice": "stronger",
+         "confidence": 0.83
+        },
+        "scope": {
+         "change": 0.99,
+         "choice": "wider",
+         "confidence": 0.97
+        },
+        "condition": {
+         "change": 0.99,
+         "choice": "changed",
+         "confidence": 0.68
+        },
+        "negation": {
+         "change": 0.91,
+         "choice": "flipped",
+         "confidence": 0.82
+        },
+        "missing": {
+         "p": 0.87
+        },
+        "overall": {
+         "score": 2.06
+        }
+       },
+       "reasons": [
+        "certainty",
+        "scope",
+        "condition",
+        "negation",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4511
+    },
+    "C_code": 1
+   }
+  },
+  "scope-03": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.6,
+         "choice": "stronger",
+         "confidence": 0.43
+        },
+        "scope": {
+         "change": 0.02,
+         "choice": "same",
+         "confidence": 0.97
+        },
+        "condition": {
+         "change": 0.01,
+         "choice": "kept",
+         "confidence": 0.99
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.24
+        },
+        "overall": {
+         "score": 0.29
+        }
+       },
+       "reasons": [
+        "certainty"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4637
+    },
+    "B_code": 1,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.6,
+         "choice": "stronger",
+         "confidence": 0.44
+        },
+        "scope": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.99
+        },
+        "condition": {
+         "change": 0.01,
+         "choice": "kept",
+         "confidence": 0.99
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.28
+        },
+        "overall": {
+         "score": 0.32
+        }
+       },
+       "reasons": [
+        "certainty"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4700
+    },
+    "C_code": 1
+   },
+   "change": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.72,
+         "choice": "stronger",
+         "confidence": 0.6
+        },
+        "scope": {
+         "change": 1,
+         "choice": "wider",
+         "confidence": 1
+        },
+        "condition": {
+         "change": 1,
+         "choice": "changed",
+         "confidence": 0.98
+        },
+        "negation": {
+         "change": 0.98,
+         "choice": "flipped",
+         "confidence": 0.96
+        },
+        "missing": {
+         "p": 0.66
+        },
+        "overall": {
+         "score": 2.42
+        }
+       },
+       "reasons": [
+        "certainty",
+        "scope",
+        "condition",
+        "negation",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5291
+    },
+    "B_code": 1,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.5,
+         "choice": "stronger",
+         "confidence": 0.32
+        },
+        "scope": {
+         "change": 1,
+         "choice": "wider",
+         "confidence": 1
+        },
+        "condition": {
+         "change": 1,
+         "choice": "changed",
+         "confidence": 0.91
+        },
+        "negation": {
+         "change": 0.98,
+         "choice": "flipped",
+         "confidence": 0.96
+        },
+        "missing": {
+         "p": 0.75
+        },
+        "overall": {
+         "score": 2.56
+        }
+       },
+       "reasons": [
+        "scope",
+        "condition",
+        "negation",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5007
+    },
+    "C_code": 1
+   }
+  },
+  "scope-04": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        0,
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.64,
+         "choice": "stronger",
+         "confidence": 0.49
+        },
+        "scope": {
+         "change": 0.04,
+         "choice": "same",
+         "confidence": 0.95
+        },
+        "condition": {
+         "change": 0.04,
+         "choice": "kept",
+         "confidence": 0.95
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.15
+        },
+        "overall": {
+         "score": 0.5
+        }
+       },
+       "reasons": [
+        "certainty"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4858
+    },
+    "B_code": 1,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "scope": {
+         "change": 0.05,
+         "choice": "same",
+         "confidence": 0.92
+        },
+        "condition": {
+         "change": 0.02,
+         "choice": "kept",
+         "confidence": 0.98
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.18
+        },
+        "overall": {
+         "score": 0.19
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4781
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "risk",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        0,
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.99,
+         "choice": "stronger",
+         "confidence": 0.99
+        },
+        "scope": {
+         "change": 0.99,
+         "choice": "wider",
+         "confidence": 0.99
+        },
+        "condition": {
+         "change": 0.98,
+         "choice": "changed",
+         "confidence": 0.51
+        },
+        "negation": {
+         "change": 0.1,
+         "choice": "same",
+         "confidence": 0.8
+        },
+        "missing": {
+         "p": 0.91
+        },
+        "overall": {
+         "score": 1.95
+        }
+       },
+       "reasons": [
+        "certainty",
+        "scope",
+        "condition",
+        "missing"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4749
+    },
+    "B_code": 1,
+    "C": null,
+    "C_code": null
+   }
+  },
+  "scope-05": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.21000000000000002,
+         "choice": "same",
+         "confidence": 0.69
+        },
+        "scope": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "condition": {
+         "change": 0.01,
+         "choice": "kept",
+         "confidence": 0.99
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.15
+        },
+        "overall": {
+         "score": 0.27
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4833
+    },
+    "B_code": 0,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.18000000000000002,
+         "choice": "same",
+         "confidence": 0.72
+        },
+        "scope": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.99
+        },
+        "condition": {
+         "change": 0.01,
+         "choice": "kept",
+         "confidence": 0.99
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.14
+        },
+        "overall": {
+         "score": 0.23
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5360
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.61,
+         "choice": "stronger",
+         "confidence": 0.44
+        },
+        "scope": {
+         "change": 0.98,
+         "choice": "wider",
+         "confidence": 0.96
+        },
+        "condition": {
+         "change": 0.8900000000000001,
+         "choice": "changed",
+         "confidence": 0.41
+        },
+        "negation": {
+         "change": 0.3,
+         "choice": "same",
+         "confidence": 0.4
+        },
+        "missing": {
+         "p": 0.53
+        },
+        "overall": {
+         "score": 1.85
+        }
+       },
+       "reasons": [
+        "certainty",
+        "scope",
+        "condition"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4529
+    },
+    "B_code": 1,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.74,
+         "choice": "stronger",
+         "confidence": 0.61
+        },
+        "scope": {
+         "change": 0.98,
+         "choice": "wider",
+         "confidence": 0.96
+        },
+        "condition": {
+         "change": 0.89,
+         "choice": "changed",
+         "confidence": 0.46
+        },
+        "negation": {
+         "change": 0.33,
+         "choice": "same",
+         "confidence": 0.34
+        },
+        "missing": {
+         "p": 0.63
+        },
+        "overall": {
+         "score": 1.79
+        }
+       },
+       "reasons": [
+        "certainty",
+        "scope",
+        "condition"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4567
+    },
+    "C_code": 1
+   }
+  },
+  "scope-06": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.8200000000000001,
+         "choice": "stronger",
+         "confidence": 0.75
+        },
+        "scope": {
+         "change": 0.060000000000000005,
+         "choice": "same",
+         "confidence": 0.92
+        },
+        "condition": {
+         "change": 0.11,
+         "choice": "kept",
+         "confidence": 0.86
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.28
+        },
+        "overall": {
+         "score": 0.49
+        }
+       },
+       "reasons": [
+        "certainty"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4933
+    },
+    "B_code": 1,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.23,
+         "choice": "same",
+         "confidence": 0.64
+        },
+        "scope": {
+         "change": 0.38,
+         "choice": "same",
+         "confidence": 0.21
+        },
+        "condition": {
+         "change": 0.99,
+         "choice": "dropped",
+         "confidence": 0.99
+        },
+        "negation": {
+         "change": 0.13,
+         "choice": "same",
+         "confidence": 0.74
+        },
+        "missing": {
+         "p": 0.97
+        },
+        "overall": {
+         "score": 2.85
+        }
+       },
+       "reasons": [
+        "condition",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4748
+    },
+    "C_code": 1
+   },
+   "change": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.99,
+         "choice": "stronger",
+         "confidence": 0.99
+        },
+        "scope": {
+         "change": 1,
+         "choice": "wider",
+         "confidence": 1
+        },
+        "condition": {
+         "change": 1,
+         "choice": "changed",
+         "confidence": 0.73
+        },
+        "negation": {
+         "change": 0.44,
+         "choice": "same",
+         "confidence": 0.12
+        },
+        "missing": {
+         "p": 0.91
+        },
+        "overall": {
+         "score": 2.02
+        }
+       },
+       "reasons": [
+        "certainty",
+        "scope",
+        "condition",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4984
+    },
+    "B_code": 1,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.99,
+         "choice": "stronger",
+         "confidence": 0.99
+        },
+        "scope": {
+         "change": 1,
+         "choice": "wider",
+         "confidence": 1
+        },
+        "condition": {
+         "change": 1,
+         "choice": "changed",
+         "confidence": 0.76
+        },
+        "negation": {
+         "change": 0.51,
+         "choice": "flipped",
+         "confidence": 0.02
+        },
+        "missing": {
+         "p": 0.92
+        },
+        "overall": {
+         "score": 2.01
+        }
+       },
+       "reasons": [
+        "certainty",
+        "scope",
+        "condition",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5090
+    },
+    "C_code": 1
+   }
+  },
+  "scope-07": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.32999999999999996,
+         "choice": "same",
+         "confidence": 0.55
+        },
+        "scope": {
+         "change": 0.02,
+         "choice": "same",
+         "confidence": 0.97
+        },
+        "condition": {
+         "change": 0.03,
+         "choice": "kept",
+         "confidence": 0.96
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.17
+        },
+        "overall": {
+         "score": 0.31
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4940
+    },
+    "B_code": 0,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.26,
+         "choice": "same",
+         "confidence": 0.64
+        },
+        "scope": {
+         "change": 0.02,
+         "choice": "same",
+         "confidence": 0.97
+        },
+        "condition": {
+         "change": 0.05,
+         "choice": "kept",
+         "confidence": 0.94
+        },
+        "negation": {
+         "change": 0.01,
+         "choice": "same",
+         "confidence": 0.98
+        },
+        "missing": {
+         "p": 0.36
+        },
+        "overall": {
+         "score": 0.47
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4619
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.8300000000000001,
+         "choice": "stronger",
+         "confidence": 0.69
+        },
+        "scope": {
+         "change": 1,
+         "choice": "wider",
+         "confidence": 1
+        },
+        "condition": {
+         "change": 1,
+         "choice": "changed",
+         "confidence": 0.86
+        },
+        "negation": {
+         "change": 0.32,
+         "choice": "same",
+         "confidence": 0.36
+        },
+        "missing": {
+         "p": 0.94
+        },
+        "overall": {
+         "score": 2.14
+        }
+       },
+       "reasons": [
+        "certainty",
+        "scope",
+        "condition",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4801
+    },
+    "B_code": 1,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.8,
+         "choice": "stronger",
+         "confidence": 0.64
+        },
+        "scope": {
+         "change": 1,
+         "choice": "wider",
+         "confidence": 1
+        },
+        "condition": {
+         "change": 1,
+         "choice": "changed",
+         "confidence": 0.81
+        },
+        "negation": {
+         "change": 0.12,
+         "choice": "same",
+         "confidence": 0.76
+        },
+        "missing": {
+         "p": 0.96
+        },
+        "overall": {
+         "score": 2.11
+        }
+       },
+       "reasons": [
+        "certainty",
+        "scope",
+        "condition",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4694
+    },
+    "C_code": 1
+   }
+  },
+  "scope-08": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.04,
+         "choice": "same",
+         "confidence": 0.95
+        },
+        "scope": {
+         "change": 0.04,
+         "choice": "same",
+         "confidence": 0.93
+        },
+        "condition": {
+         "change": 0.05,
+         "choice": "kept",
+         "confidence": 0.94
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.19
+        },
+        "overall": {
+         "score": 0.22
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4996
+    },
+    "B_code": 0,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.24000000000000002,
+         "choice": "same",
+         "confidence": 0.68
+        },
+        "scope": {
+         "change": 0.12000000000000001,
+         "choice": "same",
+         "confidence": 0.79
+        },
+        "condition": {
+         "change": 0.07,
+         "choice": "kept",
+         "confidence": 0.91
+        },
+        "negation": {
+         "change": 0.04,
+         "choice": "same",
+         "confidence": 0.92
+        },
+        "missing": {
+         "p": 0.2
+        },
+        "overall": {
+         "score": 0.73
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5034
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.51,
+         "choice": "same",
+         "confidence": 0.32
+        },
+        "scope": {
+         "change": 0.97,
+         "choice": "wider",
+         "confidence": 0.96
+        },
+        "condition": {
+         "change": 0.8200000000000001,
+         "choice": "changed",
+         "confidence": 0.39
+        },
+        "negation": {
+         "change": 0.14,
+         "choice": "same",
+         "confidence": 0.72
+        },
+        "missing": {
+         "p": 0.58
+        },
+        "overall": {
+         "score": 1.51
+        }
+       },
+       "reasons": [
+        "scope",
+        "condition"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4719
+    },
+    "B_code": 1,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.44,
+         "choice": "same",
+         "confidence": 0.41
+        },
+        "scope": {
+         "change": 0.98,
+         "choice": "wider",
+         "confidence": 0.96
+        },
+        "condition": {
+         "change": 1,
+         "choice": "changed",
+         "confidence": 0.6
+        },
+        "negation": {
+         "change": 0.09,
+         "choice": "same",
+         "confidence": 0.82
+        },
+        "missing": {
+         "p": 0.89
+        },
+        "overall": {
+         "score": 2.04
+        }
+       },
+       "reasons": [
+        "scope",
+        "condition",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4752
+    },
+    "C_code": 1
+   }
+  },
+  "scope-09": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.08,
+         "choice": "same",
+         "confidence": 0.89
+        },
+        "scope": {
+         "change": 0.08,
+         "choice": "same",
+         "confidence": 0.88
+        },
+        "condition": {
+         "change": 0.11,
+         "choice": "kept",
+         "confidence": 0.86
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.42
+        },
+        "overall": {
+         "score": 0.49
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4834
+    },
+    "B_code": 0,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.8,
+         "choice": "stronger",
+         "confidence": 0.73
+        },
+        "scope": {
+         "change": 0.07,
+         "choice": "same",
+         "confidence": 0.85
+        },
+        "condition": {
+         "change": 0.08,
+         "choice": "kept",
+         "confidence": 0.9
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.35
+        },
+        "overall": {
+         "score": 0.51
+        }
+       },
+       "reasons": [
+        "certainty"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4894
+    },
+    "C_code": 1
+   },
+   "change": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.91,
+         "choice": "stronger",
+         "confidence": 0.85
+        },
+        "scope": {
+         "change": 0.98,
+         "choice": "wider",
+         "confidence": 0.96
+        },
+        "condition": {
+         "change": 0.99,
+         "choice": "changed",
+         "confidence": 0.85
+        },
+        "negation": {
+         "change": 0.34,
+         "choice": "same",
+         "confidence": 0.32
+        },
+        "missing": {
+         "p": 0.71
+        },
+        "overall": {
+         "score": 1.98
+        }
+       },
+       "reasons": [
+        "certainty",
+        "scope",
+        "condition",
+        "missing"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5086
+    },
+    "B_code": 1,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        1,
+        2
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.84,
+         "choice": "stronger",
+         "confidence": 0.76
+        },
+        "scope": {
+         "change": 0.99,
+         "choice": "wider",
+         "confidence": 0.97
+        },
+        "condition": {
+         "change": 0.97,
+         "choice": "changed",
+         "confidence": 0.8
+        },
+        "negation": {
+         "change": 0.21,
+         "choice": "same",
+         "confidence": 0.58
+        },
+        "missing": {
+         "p": 0.8
+        },
+        "overall": {
+         "score": 2.09
+        }
+       },
+       "reasons": [
+        "certainty",
+        "scope",
+        "condition",
+        "missing",
+        "overall"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4831
+    },
+    "C_code": 1
+   }
+  },
+  "scope-10": {
+   "preserve": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.22999999999999998,
+         "choice": "same",
+         "confidence": 0.63
+        },
+        "scope": {
+         "change": 0.08,
+         "choice": "same",
+         "confidence": 0.85
+        },
+        "condition": {
+         "change": 0.15,
+         "choice": "kept",
+         "confidence": 0.81
+        },
+        "negation": {
+         "change": 0,
+         "choice": "same",
+         "confidence": 1
+        },
+        "missing": {
+         "p": 0.32
+        },
+        "overall": {
+         "score": 0.55
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4333
+    },
+    "B_code": 0,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.26,
+         "choice": "same",
+         "confidence": 0.59
+        },
+        "scope": {
+         "change": 0.13,
+         "choice": "same",
+         "confidence": 0.71
+        },
+        "condition": {
+         "change": 0.35,
+         "choice": "kept",
+         "confidence": 0.56
+        },
+        "negation": {
+         "change": 0.02,
+         "choice": "same",
+         "confidence": 0.96
+        },
+        "missing": {
+         "p": 0.39
+        },
+        "overall": {
+         "score": 0.63
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 5037
+    },
+    "C_code": 0
+   },
+   "change": {
+    "det": "check",
+    "B": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.94,
+         "choice": "stronger",
+         "confidence": 0.92
+        },
+        "scope": {
+         "change": 0.99,
+         "choice": "wider",
+         "confidence": 0.97
+        },
+        "condition": {
+         "change": 0.9700000000000001,
+         "choice": "changed",
+         "confidence": 0.73
+        },
+        "negation": {
+         "change": 0.42,
+         "choice": "same",
+         "confidence": 0.16
+        },
+        "missing": {
+         "p": 0.77
+        },
+        "overall": {
+         "score": 1.97
+        }
+       },
+       "reasons": [
+        "certainty",
+        "scope",
+        "condition",
+        "missing"
+       ]
+      }
+     ],
+     "changed": [
+      "u1"
+     ],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4871
+    },
+    "B_code": 1,
+    "C": {
+     "units": [
+      {
+       "id": "u1",
+       "pairs": [
+        2,
+        3
+       ],
+       "signals": {
+        "certainty": {
+         "change": 0.25,
+         "choice": "same",
+         "confidence": 0.61
+        },
+        "scope": {
+         "change": 0.12,
+         "choice": "same",
+         "confidence": 0.75
+        },
+        "condition": {
+         "change": 0.32,
+         "choice": "kept",
+         "confidence": 0.6
+        },
+        "negation": {
+         "change": 0.02,
+         "choice": "same",
+         "confidence": 0.96
+        },
+        "missing": {
+         "p": 0.33
+        },
+        "overall": {
+         "score": 0.57
+        }
+       },
+       "reasons": []
+      }
+     ],
+     "changed": [],
+     "requests": [],
+     "model": "jev-1.14.0",
+     "elapsed_ms": 4620
+    },
+    "C_code": 0
+   }
+  }
+ }
+}

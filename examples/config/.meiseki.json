@@ -1,6 +1,22 @@
 {
   "jev": {
     "meiseki": "ask",
-    "yorisoi": "ask"
+    "yorisoi": "ask",
+    "meaning": "allow",
+    "rikai": "ask"
+  },
+  "jevOptions": {
+    "parallel": 8,
+    "timeoutMs": null
+  },
+  "hook": {
+    "enabled": true,
+    "totalMax": 3,
+    "primaryMax": 0,
+    "primaryRule": "no-double-negative-ja",
+    "mask": true
+  },
+  "yorisoi": {
+    "jevLevel": false
   }
 }

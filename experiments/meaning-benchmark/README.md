@@ -8,8 +8,8 @@ meiseki の処理速度は使い続けてもらえるかを左右するため、
 
 | ファイル | 内容 |
 |---|---|
-| `../../scripts/bench-meaning.js` | 測定スクリプト(`npm run bench:meaning`) |
-| `results/<日付>/bench.json` | 実測の生データ(測定環境と、文書ごとの中央値・最大値) |
+| `../../scripts/bench/bench-meaning.js` | 測定スクリプト(`npm run bench:meaning`) |
+| `results/bench.json` | 実測の生データ(測定環境と、文書ごとの中央値・最大値) |
 
 ## 測り方
 
@@ -29,12 +29,12 @@ meiseki の処理速度は使い続けてもらえるかを左右するため、
 ```bash
 npm run bench:meaning                      # 検算と textlint の両方を測る
 npm run bench:meaning -- --no-textlint     # 検算だけを測る(数秒で終わる)
-npm run bench:meaning -- --runs 10 --save experiments/meaning-benchmark/results/<日付>/bench.json
+npm run bench:meaning -- --runs 10 --save experiments/meaning-benchmark/results/bench.json
 ```
 
 ## 実測結果(2026-11-14・Apple M1・Node v24.15.0)
 
-生データは `results/2026-11-14/bench.json` にある。
+生データは `results/bench.json` にある。
 
 | 文書 | 文字数 | 検算(中央値 / 最大) | textlint 1 回 | 比 |
 |---|---:|---:|---:|---:|
@@ -58,6 +58,23 @@ npm run bench:meaning -- --runs 10 --save experiments/meaning-benchmark/results/
 - 意味を変えた書き換え(`examples/meaning/` の 7 種類): すべて検出
 
 ただし、規則は `examples/meiseki` の 9 組を見ながら調整した。実際の書き換えでの誤検出率は、もっと多くの組で測る必要がある。
+
+### 調整に使っていない 50 組での測定(v0.11.1)
+
+`experiments/fidelity-benchmark/` の架空の説明文 50 組で、正しい書き換えを検算した。v0.11.0 の規則では 45 組(90%)で `恐れあり` が出た。原因は 3 つあった。
+
+- 言い換えで印の数が変わる(「場合には」→「〜と」、「保証するものではありません」→「保証しません」)
+- 数値の書き方が変わる(「最大 5 回」→「上限: 5 回」)
+- インラインコードをコードブロックへ移す
+
+v0.11.1 では、言い換えの余地がない事実(数値・識別子・コード)だけを `恐れあり` にし、否定・条件・確度の印は `要確認` に分けた。数値は値と単位で比べ、修飾は別に比べる。結果は次のとおり。
+
+| | 恐れあり | 要確認のみ | 指摘なし |
+|---|---:|---:|---:|
+| 正しい書き換え 50 組 | 1 | 44 | 5 |
+| 意味を変えた書き換え 50 組 | 17 | 31 | 2 |
+
+正しい書き換えで `恐れあり` が出た 1 組は、書き換えが原文にない数値(「10 回を超えた分」→「11 回目から」)を計算して書いたもので、指摘として正しい。`要確認` は正しい書き換えでも大半で出るので、スキル層が原文と読み比べて確かめる。
 
 ## 過去の改善
 

@@ -7,7 +7,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "\"${PLUGIN_ROOT}\"/scripts/codex-hook.sh",
+            "command": "\"${PLUGIN_ROOT}\"/scripts/core/codex-hook.sh",
             "timeout": 120
           }
         ]

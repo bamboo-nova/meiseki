@@ -91,7 +91,7 @@ interactive Codex session and trust the meiseki hook to enable it.
 
 - Alternative without the plugin: copy `.agents/skills/meiseki/` into
   `~/.agents/skills/` to use the skill in every project. For the hook, write the
-  absolute path to `scripts/codex-hook.sh` into the project's `.codex/hooks.json`
+  absolute path to `scripts/core/codex-hook.sh` into the project's `.codex/hooks.json`
   and the same check will run.
 - If the Codex sandbox blocks network access, `npx` inside the hook cannot fetch
   packages and the check passes through silently (fail-open). Running
@@ -154,7 +154,7 @@ Layer roles: (1) detects double negatives, sentence length, redundancy, and LLM 
 - The v0.9.0 Jev layer takes over **only the contextual judgments** the LLM used to spend time on.
   Without a key, layer (2) is skipped entirely and the plugin behaves exactly like the original two layers.
   For measured speed (roughly 70x) and adoption criteria, see [Jev fast-decision layer](#jev-fast-decision-layer-since-v090) below.
-- No MCP server. textlint runs via `npx`; Jev is called through the bundled `scripts/jev-judge.js`.
+- No MCP server. textlint runs via `npx`; Jev is called through the bundled `scripts/core/jev-judge.js`.
 - Full plugin structure maps (component inventory and execution flow) live in `docs/diagrams/`.
 
 ### Usage
@@ -187,28 +187,60 @@ original is lost, so guessing a replacement would fabricate meaning.
 
 A bundled script mechanically compares the text before and after the rewrite to confirm that nothing that must stay the same has changed. Having the rewriting LLM re-read its own output gives no way to notice what it missed. The most serious failure is flipping the logic when folding a double negative (`「影響がないとは言えません」` "it cannot be said there is no impact" → `「影響しません」` "there is no impact").
 
-| Compared | Flagged as a risk when |
-|---|---|
-| Protected regions (code, quotes, math, URLs) | even one character changes |
-| Numbers, identifiers (API and function names), terms in 「」 | they disappear from the whole document, or ones absent from the original appear |
-| Number of negations | the change within a paragraph is odd (folding a double negative correctly removes them in pairs, so an even decrease is treated as a fold) |
-| Condition / exception / limitation markers (`場合`, `ただし`, `のみ`, …) | they decrease within a paragraph |
-| Certainty / obligation / universal / partial markers (`ことがある`, `べき`, `常に`, `一部`, …) | they decrease within a paragraph (e.g. a hedge `ことがある` turned into an assertion `する`) |
+Findings come in two levels, depending on whether a correct paraphrase can change them (since v0.11.1).
+
+| Compared | Flagged when | Level |
+|---|---|---|
+| Protected regions (code, quotes, math, URLs) | even one character changes | risk |
+| Numbers (value and unit), identifiers (API and function names), terms in 「」 | they disappear from the whole document, or ones absent from the original appear | risk |
+| Number of negations | the change within a paragraph is odd (folding a double negative correctly removes them in pairs, so an even decrease is treated as a fold) | needs check |
+| Condition / exception / limitation markers (`場合`, `ただし`, `のみ`, …) | they decrease within a paragraph | needs check |
+| Certainty / obligation / universal / partial markers (`ことがある`, `べき`, `常に`, `一部`, …) | they decrease within a paragraph (e.g. a hedge `ことがある` turned into an assertion `する`) | needs check |
+| Number qualifiers (`最大`, `約`, `以上`, …) | the same value gets a different kind of qualifier (`最大 5 回` and `5 回まで` count as the same) | needs check |
+
+Facts (numbers, identifiers, code) cannot be paraphrased, so any change is a risk. Negation, condition, and certainty markers also shift under correct paraphrases (`場合には` → `〜と`, `保証するものではありません` → `保証しません`), so they only need a check.
 
 - Markers are counted by class, so paraphrases and inflections collapse together: `ことがある`, `こともある`, and `場合がある` each count as one "possibility" marker
 - Paragraphs are aligned by character overlap. meiseki splits and merges sentences and deletes paragraphs, so comparison is per paragraph, not per sentence
-- For a flagged paragraph, the LLM makes one fix and the check runs again. If the risk remains, the script restores that paragraph to the original. This enforces the guardrail "leave text in its original form when it cannot be fixed without changing its meaning"
+- For a paragraph flagged as a risk, the LLM makes one fix and the check runs again. If the risk remains, the script restores that paragraph to the original. This enforces the guardrail "leave text in its original form when it cannot be fixed without changing its meaning"
+- For a paragraph that needs a check, the LLM compares it with the original and confirms that what the marker expressed is still there. If not, it fixes the paragraph. These are never restored automatically
+- On 50 correct rewrites of fictional explanatory text, only 1 pair was flagged as a risk (a legitimate flag: the rewrite wrote a number computed from the original). On 50 meaning-changing rewrites, 48 were flagged as a risk or as needing a check. The data is in `experiments/fidelity-benchmark/`
 - The script only reports marker changes; it does not decide whether meaning was preserved. No findings does not mean a pass, so the LLM's own checks still follow
 - Run time grows roughly linearly with length: about 0.1 s for 25,000 characters and about 0.9 s for 250,000 characters (measured on an Apple M1). At every size it stays under 5% of one textlint run, so the overall rewrite speed barely changes. The method and raw data are in `experiments/meaning-benchmark/` (re-measure with `npm run bench:meaning`)
 - No dependencies and no network, so it behaves the same on every host. Where `node` is unavailable, the mechanical check is skipped and only the LLM checks run (fail-open, like textlint)
 
-To run it by hand (exit codes: 0 = no risk, 1 = risk, 2 = cannot judge, 3 = out of scope, i.e. no Japanese):
+To run it by hand (exit codes: 0 = no findings, 1 = a risk or a needs-check finding, 2 = cannot judge, 3 = out of scope, i.e. no Japanese):
 
 ```bash
 npm run check:meaning -- --before before.md --after after.md          # show findings
 npm run check:meaning -- --before before.md --after after.md --json   # JSON output
 npm run check:meaning -- --before before.md --after after.md --revert-risky --out final.md   # restore flagged paragraphs
 npm run test:meaning   # tests: 10 meaning-preserving pairs, 7 kinds of meaning changes, and more (examples in examples/meaning/)
+```
+
+### Meaning judgment with Jev (since v0.12.0, optional)
+
+When Jev is available, the skill gives Jev the original and rewritten text of every changed paragraph side by side and asks whether the meaning was preserved. The deterministic check only counts markers, so correct paraphrases also need a check, and adding more counting rules cannot keep up with every paraphrase. So the meaning judgment itself goes to Jev.
+
+| Aspect | Question type | Example answers |
+|---|---|---|
+| Certainty | Choice | same / stronger (possibility → assertion) / weaker |
+| Scope | Choice | same / wider / narrower |
+| Conditions and exceptions | Choice | kept / dropped / changed / added |
+| Negation direction | Choice | same / flipped |
+| Missing information | Noul | is a fact from the original missing from the rewrite? |
+| Overall | Score | 4 levels from same meaning to opposite meaning |
+
+- If any aspect is judged changed, the paragraph is flagged (no averaging). A flagged paragraph gets one fix and is restored to the original if it is still flagged
+- Numbers, identifiers, and code are still judged by the deterministic check. Without Jev, the LLM compares the needs-check findings as in v0.11.1
+- Accuracy: thresholds were chosen using only 100 fictional pairs (tuning set). They were then measured once on a separate 100 pairs that had been written and frozen in advance (held-out set): 96% (48/50) of meaning-changing rewrites detected, 2% (1/50) of correct rewrites flagged. Strengthened certainty is the most common miss, so the LLM still compares certainty findings itself even when Jev is used. Procedure, data, and raw results are in `experiments/fidelity-benchmark/`
+- Sending: every changed paragraph is sent, which can be most of the document. The scope is `meaning`, default `allow` (sent without asking), because TypeSafe can apply ZDR (no retention of sent text) to any organization on request. Set it to `ask` in `.meiseki.json` to confirm first, or `deny` to never send
+- Speed: each Jev request takes 2–5 s regardless of text size. Up to 8 changed-paragraph groups go into one request, and multiple requests are sent up to 8 at a time from the same process. It never stops to ask because of length. Running textlint, markdownlint, and Jev together, Step 6 took 2.9 s for 300 characters and 7.2 s for 96,000 characters (Jev adds 2 s or less). Per-step measurements are in `experiments/pipeline-benchmark/`
+
+```bash
+npm run check:meaning-jev -- --before before.md --after after.md          # show the judgment
+npm run check:meaning-jev -- --before before.md --after after.md --revert --out final.md   # restore flagged paragraphs
+npm run bench:meaning-jev -- --set dev --rescore experiments/fidelity-benchmark/results/dev/raw.json   # re-score saved raw data
 ```
 
 ### Jev fast-decision layer (since v0.9.0)
@@ -236,14 +268,14 @@ It is used in two places: meiseki's pre-rewrite contextual judgments (the 8 ques
   2. Claude Code settings (same style as MCP server keys): add `"TYPESAFE_API_KEY": "..."` to `"env"` in `~/.claude/settings.json`, and it propagates to the skill's execution environment
   3. Environment variable: set `TYPESAFE_API_KEY` in your shell (checked first; suited to CI)
   4. Key command: an optional style for secret-manager users (such as 1Password). Put `export TYPESAFE_JEV_KEY_CMD='op read "op://Private/TypeSafe Jev/credential"'` in your shell profile; only the retrieval command string is stored, and the key itself never touches disk
-  - Results from key commands and `op://` references are cached for 1 hour in the OS secure store (macOS Keychain / Linux libsecret / Windows DPAPI), so 1Password asks for approval once per hour instead of per call. The cache is encrypted storage — no plaintext files — and expired entries are deleted the next time the Jev layer runs, regardless of how the key is resolved. Tune with `TYPESAFE_JEV_KEY_TTL` (seconds), disable with `0`, purge with `node scripts/jev-judge.js --clear-cache`. Environments without a secure store (headless Linux, etc.) skip caching and fetch every time
+  - Results from key commands and `op://` references are cached for 1 hour in the OS secure store (macOS Keychain / Linux libsecret / Windows DPAPI), so 1Password asks for approval once per hour instead of per call. The cache is encrypted storage — no plaintext files — and expired entries are deleted the next time the Jev layer runs, regardless of how the key is resolved. Tune with `TYPESAFE_JEV_KEY_TTL` (seconds), disable with `0`, purge with `node scripts/core/jev-judge.js --clear-cache`. Environments without a secure store (headless Linux, etc.) skip caching and fetch every time
   - On plaintext: pasting the key directly ((1) with a raw key, (2), (3)) keeps it in plaintext inside user-owned config files (protected by permissions). To keep key material off disk entirely, use the `op://` reference in (1) or option (4)
   - From inside a Claude Code session, just ask "set up the Jev key" and the skill resolves the right command for you (including the install path when running as a marketplace plugin); with the `!` terminal prefix, the key is never echoed and never lands in the conversation log
   - If you installed via the marketplace (`claude plugin install`), you can set it up without cloning the repository:
 
     ```bash
     MEISEKI_DIR=$(ls -d ~/.claude/plugins/cache/bamboo-nova-ja-tools/meiseki/* | sort -V | tail -1)
-    node "$MEISEKI_DIR/scripts/jev-judge.js" --setup
+    node "$MEISEKI_DIR/scripts/core/jev-judge.js" --setup
     ```
 
   - Keys are stored under `~/.config/meiseki/`, independent of where the plugin lives, so updating or reinstalling the plugin never loses your key setup
@@ -255,7 +287,7 @@ On data transmission and privacy: enabling Jev sends the text under judgment to 
 For documents that must not leave your machine, disable Jev with any of the following. Each is a complete fallback to the previous behavior; no functionality is lost.
 
 - Put a `.meiseki-no-jev` file (empty is fine) at the project root. Ancestor directories are scanned, so this reliably stops transmission for the whole repository
-- Write a per-scope policy in the project's `.meiseki.json`, e.g. `{"jev": {"meiseki": "ask", "yorisoi": "deny"}}`. `deny` always blocks; `ask` makes the skill confirm with you each time before running (defaults: meiseki=allow, yorisoi=ask). A ready-to-copy example, plus where the file is looked up, what each value means, and how to check the active policy, is in [`examples/config/`](examples/config/) (written in Japanese)
+- Write a per-scope policy in the project's `.meiseki.json`, e.g. `{"jev": {"meiseki": "ask", "yorisoi": "deny"}}`. `deny` always blocks; `ask` makes the skill confirm with you each time before running (defaults: meiseki=allow, yorisoi=ask, meaning=allow, rikai=ask). `.meiseki.json` can also hold Jev concurrency, hook on/off and thresholds, and yorisoi's Jev opt-in, so most environment variables can live in one file. A ready-to-copy example, plus where the file is looked up, what each value means, and how to check the active settings, is in [`examples/config/`](examples/config/) (written in Japanese)
 - Set the environment variable `MEISEKI_JEV_DISABLE=1` (per session / CI)
 - Simply do not configure a key (the default state)
 - The dataset, reproduction steps, and raw results behind these numbers live in `experiments/jev-benchmark/` (re-measure any time with `npm run bench:jev`)
@@ -349,7 +381,7 @@ It keeps the same two-layer architecture and adds an **official external norm** 
   negatives, avoidance of passive and speculative phrasing, simplified honorifics, and notation
   rules (Western calendar years, AM/PM times, no "〜" ranges) are machine-detected by textlint
   plus a bundled prh dictionary (`prh-yorisoi.yml`)
-- Vocabulary-level checking: a bundled script (`scripts/yorisoi-vocab-check.js`) tokenizes the
+- Vocabulary-level checking: a bundled script (`scripts/core/yorisoi-vocab-check.js`) tokenizes the
   text with kuromoji.js (auto-fetched on first run) and reports words above the target level with
   line positions. The default target is **roughly N4** (changeable, e.g. 「N3 で」)
 - **Every "N-level" label is an estimate.** The official JLPT vocabulary lists have been
@@ -453,7 +485,7 @@ Claude then applies meiseki within the same session and rewrites the file.
 Claude Writes / Edits report.md
         │
         ▼
-[PostToolUse hook] scripts/meiseki-check.sh (the check core is scripts/meiseki-lint-core.sh)
+[PostToolUse hook] scripts/core/meiseki-check.sh (the check core is scripts/core/meiseki-lint-core.sh)
   ├─ Out of scope (non-.md / excluded path / no Japanese / opt-out) → do nothing
   ├─ Re-run guard (content hash) → already judged / limit reached → exit without linting
   ├─ Mask out-of-scope regions (code, math, quotes, references, figure/table captions)
@@ -466,7 +498,7 @@ Claude Writes / Edits report.md
 - **Trigger condition**: at least one `no-double-negative-ja` finding (category A), or 3+ textlint findings in total.
   Separated / polite-form double negatives (caught by the prh supplement dictionary) count toward the total as ordinary prh findings.
   Note that the acceptance criterion in SKILL.md §7 is the **relative comparison** "after < before" with no absolute threshold;
-  this trigger condition is therefore a simplified hook-side criterion (see the top of `scripts/meiseki-check.sh`).
+  this trigger condition is therefore a simplified hook-side criterion (see the top of `scripts/core/meiseki-check.sh`).
 - **Masking of out-of-scope regions**: the out-of-scope declaration in SKILL.md §3 is also implemented on the hook side.
   Code fences (including mermaid), math (`$...$` / `$$...$$` / `\begin{...}`), quote blocks,
   figure/table caption lines (`図1:` / `Table 1.` etc.), reference sections (from a heading like
@@ -474,7 +506,7 @@ Claude Writes / Edits report.md
   depend on the entry format: Nature / ASA / APA / IEEE / Japanese styles all work**), inline IEEE-style
   `[1] ...` lines, and footnote definitions `[^1]:` are replaced with blank lines before linting and do
   not affect the judgment. This addresses false positives on references, math, and captions in academic documents.
-- **Tests**: `npm run test:hook` (= `scripts/test-meiseki-check.sh`) is provided.
+- **Tests**: `npm run test:hook` (= `scripts/tests/test-meiseki-check.sh`) is provided.
   It automatically tests the supplement dictionary's detection coverage and the hook's judgment, exclusions, masking, opt-out, and loop prevention.
 - **Exclusions**: `CLAUDE.md` / `AGENTS.md` / `MEMORY.md` / `SKILL.md` / `*.study.md`; anything under `.claude/`, `plans/`, `memory/`,
   `node_modules/`, `.git/`, `scratchpad/`, `/tmp`; anything under `examples/` or `references/`;
@@ -491,7 +523,7 @@ Claude Writes / Edits report.md
   asking the user how to proceed — a rewrite cannot fix these, and control characters or
   half-width kana are sometimes intentional. Files that are not valid UTF-8 (e.g. Shift_JIS) get the same warning.
   None of these count toward RLS or the block threshold.
-- **Disabling**: set the environment variable `MEISEKI_HOOK_DISABLE=1`, or disable the plugin itself.
+- **Disabling**: set the environment variable `MEISEKI_HOOK_DISABLE=1`, set `"hook": {"enabled": false}` in `.meiseki.json` (that folder and below only), or disable the plugin itself. Thresholds can also be set under `hook` in `.meiseki.json` (see [`examples/config/`](examples/config/)).
   Per file, add `meiseki: skip` to the frontmatter or write `<!-- meiseki-disable -->` anywhere in
   the body to exclude just that file.
 - **About PDFs**: a PDF cannot be fixed after generation, so this hook guarantees clarity at the
@@ -512,17 +544,30 @@ meiseki/
 │   ├── hooks.json           # PostToolUse hook definition for Claude Code
 │   └── codex-hooks.json     # PostToolUse hook definition for Codex CLI
 ├── scripts/
-│   ├── meiseki-lint-core.sh     # Deterministic-layer core: masking + textlint + threshold check (rule set swappable via env vars)
-│   ├── meiseki-check.sh         # Claude Code adapter: JSON I/O and re-run guard
-│   ├── codex-hook.sh            # Codex adapter: extracts paths from the apply_patch envelope and bridges
-│   ├── yorisoi-vocab-check.js  # Wrapper for the vocabulary-level checker (core ships inside the skill)
-│   ├── jev-judge.js             # Jev decision client (key resolution, fallback, --setup/--check)
-│   ├── meiseki-invariants.js    # Meaning-check wrapper (body ships with the skill; npm run check:meaning)
-│   ├── test-meaning.js          # Automated tests for the meaning check (npm run test:meaning)
-│   ├── bench-meaning.js         # Meaning-check run-time benchmark (npm run bench:meaning)
-│   ├── bench-jev.js             # Jev speed/agreement benchmark (npm run bench:jev)
-│   ├── test-meiseki-check.sh    # Automated tests for the hook, prh dictionary, and Jev fallback (npm run test:hook)
-│   └── test-yorisoi.sh         # Automated tests for yorisoi detection and vocabulary checks (npm run test:yorisoi)
+│   ├── core/                    # Main processing (used by hooks and skills)
+│   │   ├── meiseki-check.sh         # Claude Code adapter: JSON I/O and re-run guard
+│   │   ├── codex-hook.sh            # Codex adapter: extracts paths from the apply_patch envelope and bridges
+│   │   ├── meiseki-lint-core.sh     # Deterministic-layer core: masking + textlint + threshold check (host-agnostic)
+│   │   ├── meiseki-config.js        # Settings loader (env var > .meiseki.json > user config > default; --show to inspect)
+│   │   ├── jev-judge.js             # Jev decision client (key resolution, policy, --setup/--check)
+│   │   ├── jev-meaning.js           # Meaning judgment with Jev (per-aspect questions, restore; npm run check:meaning-jev)
+│   │   ├── meiseki-invariants.js    # Meaning-check wrapper (body ships with the skill; npm run check:meaning)
+│   │   └── yorisoi-vocab-check.js   # Wrapper for the vocabulary-level checker (body ships with the skill)
+│   ├── bench/                   # Benchmarks (npm run bench:*; steps in experiments/README.md)
+│   │   ├── bench-meaning-jev.py     # Meaning-judgment accuracy (tuning and held-out sets)
+│   │   ├── bench-fidelity.py        # Sample validation and the first-round (quiz) method
+│   │   ├── check_fidelity.py        # Scoring for the first-round method (for comparison)
+│   │   ├── bench-pipeline.py        # Per-step run time
+│   │   ├── bench-jev-batch.js       # Groups per request vs. latency and judgments
+│   │   ├── bench-meaning.js         # Deterministic check run time
+│   │   └── bench-jev.js             # Jev fast-decision layer speed and agreement
+│   ├── tests/                   # Automated tests (npm run test:*)
+│   │   ├── test-meaning.js          # Meaning check and Jev judgment (no sending)
+│   │   ├── test-meiseki-check.sh    # Hook, prh dictionary, Jev, and settings files
+│   │   ├── test-yorisoi.sh          # yorisoi detection and vocabulary checks
+│   │   └── test_rikai_*.py          # rikai scripts
+│   ├── codex-hook.sh            # Compatibility forwarder (keeps Codex configs with the old path working)
+│   └── jev-judge.js             # Compatibility forwarder (keeps the old `scripts/jev-judge.js --setup` instructions working)
 ├── .agents/skills/          # Standard Agent Skills location (shared by Claude Code and Codex)
 │   ├── meiseki/
 │   │   ├── SKILL.md         # LLM orchestrator for the clarity skill
@@ -554,9 +599,11 @@ meiseki/
 │       ├── SKILL.md
 │       ├── scripts/         # build_pdf.py / svglib.py
 │       └── assets/style.tex
-├── experiments/
+├── experiments/                 # Experiments (index and reproduction steps in experiments/README.md)
 │   ├── jev-benchmark/           # Jev benchmark dataset, reproduction steps, and raw measurements
-│   └── meaning-benchmark/       # Meaning-check run-time method and raw measurements
+│   ├── meaning-benchmark/       # Meaning-check run-time method and raw measurements
+│   ├── fidelity-benchmark/      # Meaning-judgment accuracy (100-pair tuning and held-out sets, plan, raw data)
+│   └── pipeline-benchmark/      # Per-step run time (formatting vs meaning judgment, Jev batching)
 ├── examples/
 │   ├── meiseki/             # Clarity examples (9 before/after pairs + measured RLS)
 │   ├── yorisoi/            # Plain-Japanese examples (3 before/after pairs + measured YLS)

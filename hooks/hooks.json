@@ -7,7 +7,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/meiseki-check.sh",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/core/meiseki-check.sh",
             "timeout": 120,
             "statusMessage": "meiseki: textlintで読解負荷を検査中..."
           }

@@ -5,19 +5,27 @@
 // 意味が保たれたかの合否は決めない。印(数値・識別子・否定・条件・確度など)の増減を報告するだけで、
 // 最終判断はスキル層(LLM)が原文と照らして行う。何も出なかったことは「意味が保たれた」ことを意味しない。
 //
+// 指摘は 3 段階に分ける。
+//   恐れあり(risk)  事実の変化: 数値・識別子・コードや引用などの保護領域。言い換えの余地がないので、
+//                   直せなければ --revert-risky で原文に戻す
+//   要確認(check)   否定・条件・確度の印の増減と、数値の修飾(最大・約・以上など)の変化。正しい言い換えでも
+//                   増減するため、自動では戻さない。スキル層が原文と照らして確かめる
+//   情報(info)      段落の削除・追加、二重否定の畳み込み、箇条書きの項目数など
+//
 // 本体はスキル同梱のこのファイル(スキル単体配布 `npx skills add --skill meiseki` でも動くようにするため)。
-// リポジトリ直下の scripts/meiseki-invariants.js は、これを呼ぶだけのラッパー。
+// リポジトリ直下の scripts/core/meiseki-invariants.js は、これを呼ぶだけのラッパー。
 //
 // 使い方:
 //   node <SKILL_DIR>/scripts/meiseki-invariants.js --before 前.md --after 後.md [--json]
 //   node <SKILL_DIR>/scripts/meiseki-invariants.js --before 前.md --after 後.md --revert-risky --out 最終.md [--keep F2,F5]
 //
-//   --revert-risky  恐れありの段落を原文の段落に戻した本文を --out に書く(決定的な最後の安全装置)
+//   --revert-risky  恐れありの段落を原文の段落に戻した本文を --out に書く(決定的な最後の安全装置)。
+//                   要確認は戻さない
 //   --keep          正当と判断した指摘の id。戻す対象から外す(理由を報告できる場合だけ使う)
 //
 // 終了コード:
-//   0 = 恐れなし(--revert-risky のときは、恐れありをすべて戻せた)
-//   1 = 恐れあり(--revert-risky のときは、自動で戻せない恐れが残った)
+//   0 = 恐れあり・要確認なし(--revert-risky のときは、恐れありをすべて戻せた)
+//   1 = 恐れありか要確認がある(--revert-risky のときは、自動で戻せない恐れが残った)
 //   2 = 判定不能(引数・ファイルの誤り)
 //   3 = 対象外(書き換え前の本文に日本語がない)
 'use strict';
@@ -176,7 +184,21 @@ function matchAll(res, s) {
 }
 
 const IDENT = /[A-Za-z][A-Za-z0-9_]*(?:[.\-/:][A-Za-z0-9_]+)*(?:\(\))?/g;
-const NUM = /(約|およそ|最大|最小|少なくとも)?\s*([0-9]+(?:[.,][0-9]+)*)\s*(%|ms|秒|分|時間|日|週間|か月|ヶ月|年|件|個|回|倍|円|MB|GB|KB|TB|文字|字|行|人|台|本|点|ページ|px|つ)?(以上|以下|未満|超|程度|前後)?/g;
+const NUM = /(約|およそ|最大|最小|少なくとも|上限|下限)?\s*[:：]?\s*([0-9]+(?:[.,][0-9]+)*)\s*(万|億)?\s*(%|ms|秒|分|時間|日|週間|か月|ヶ月|年|件|個|回|倍|円|MB|GB|KB|TB|文字|字|行|人|台|本|点|ページ|px|つ)?(以上|以下|未満|超|程度|前後|まで)?/g;
+// 数値の比較は「値+単位」(核)で行い、修飾(最大・約・以上など)は別に比べる。
+// 修飾は同じ意味の表し方をそろえる(「最大 5 回」=「5 回まで」=「上限 5 回」)
+const QUAL_CLASS = { 約: 'approx', およそ: 'approx', 程度: 'approx', 前後: 'approx',
+  最大: 'max', 上限: 'max', 以下: 'max', まで: 'max', 最小: 'min', 下限: 'min', 少なくとも: 'min', 以上: 'min',
+  未満: 'lt', 超: 'gt' };
+function numCore(m) {
+  let v = m[2].replace(/,/g, '');
+  if (m[3]) v = String(Number(v) * (m[3] === '万' ? 1e4 : 1e8));
+  const unit = m[4] === 'つ' || m[4] === '個' ? '' : (m[4] || '');
+  return `${v}${unit}`;
+}
+function numQual(m) {
+  return [m[1], m[5]].filter(Boolean).map((q) => QUAL_CLASS[q]).sort().join('+');
+}
 // 箇条書きの項目(項目数を数える。列挙を箇条書きに開いて「次の 4 つ」と書いた場合の判定に使う)
 const LIST_ITEM = /^\s{0,3}(?:[-*+]|\d+[.)])\s/gm;
 const QUOTED = /「([^「」\n]{1,40})」/g;
@@ -187,16 +209,16 @@ function analyzeProse(raw) {
   let p = prose.replace(/^\s{0,3}(?:#{1,6}\s|[-*+]\s|\d+[.)]\s)/gm, ' ').replace(/[|*_~]/g, ' ');
   const idents = (p.match(IDENT) || []);
   const pNoIdent = toHalf(p.replace(IDENT, ' '));
-  const nums = [];
+  const nums = [], numQuals = [];
   NUM.lastIndex = 0; let m;
-  while ((m = NUM.exec(pNoIdent))) nums.push(`${m[1] || ''}${m[2]}${m[3] || ''}${m[4] || ''}`);
+  while ((m = NUM.exec(pNoIdent))) { nums.push(numCore(m)); numQuals.push(`${numCore(m)}|${numQual(m)}|${m[0].trim()}`); }
   const quoted = []; QUOTED.lastIndex = 0;
   while ((m = QUOTED.exec(p))) quoted.push(m[1]);
   const negSrc = p.replace(NEG_EXCLUDE, '＿');
   const neg = matchAll(NEG, negSrc);
   const cond = {}; for (const k of Object.keys(COND)) cond[k] = matchAll(COND[k], p);
   const modal = {}; for (const k of Object.keys(MODAL)) modal[k] = matchAll(MODAL[k], p);
-  return { spans, idents, nums, quoted, neg, cond, modal };
+  return { spans, idents, nums, numQuals, quoted, neg, cond, modal, plain: p };
 }
 
 // ---------------------------------------------------------------------------
@@ -325,7 +347,7 @@ function compare(B, A) {
     const nb = sum(bU, (u) => u.neg.length), na = sum(aU, (u) => u.neg.length);
     const d = na - nb;
     if (Math.abs(d) % 2 === 1) {
-      add({ severity: 'risk', category: 'NEG', pairs: [k], before_lines: bl, after_lines: al,
+      add({ severity: 'check', category: 'NEG', pairs: [k], before_lines: bl, after_lines: al,
         message: `否定の数が奇数だけ変わった(前 ${nb} → 後 ${na})。論理が反転していないかを確かめる`,
         before_markers: flat(bU, (u) => u.neg), after_markers: flat(aU, (u) => u.neg) });
     } else if (d < 0) {
@@ -338,7 +360,7 @@ function compare(B, A) {
         const xb = flat(bU, (u) => (cat === 'C' ? u.cond : u.modal)[cls]);
         const xa = flat(aU, (u) => (cat === 'C' ? u.cond : u.modal)[cls]);
         if (xa.length < xb.length) {
-          add({ severity: 'risk', category: cat, cls, pairs: [k], before_lines: bl, after_lines: al,
+          add({ severity: 'check', category: cat, cls, pairs: [k], before_lines: bl, after_lines: al,
             message: `${CLASS_LABEL[cls]}の印が減った(前 ${xb.length} → 後 ${xa.length})`,
             before_markers: xb, after_markers: xa });
         }
@@ -354,10 +376,20 @@ function compare(B, A) {
   };
   for (const [key, cat, label, addedSeverity] of [['nums', 'N', '数値', 'risk'], ['idents', 'I', '識別子', 'risk'], ['quoted', 'I', '「」の語', 'info']]) {
     const tb = docTokens(B, key), ta = docTokens(A, key);
+    const afterText = A.prose.map((u) => u.text).join('\n') + '\n' + A.prot.map((b) => b.text).join('\n');
+    // 「2 つ」「3 個」のような項目の数は、項目を列挙して書き換えると消えるので要確認にとどめる
+    const countCores = key === 'nums' ? new Set(flat(B.prose, (u) => u.numQuals).filter((x) => /(つ|個)$/.test(x.split('|')[2])).map((x) => x.split('|')[0])) : new Set();
     for (const [t, i] of tb) {
       if (!ta.has(t)) {
-        add({ severity: 'risk', category: cat, pairs: [pairOfBefore.get(i)], before_lines: lineRange(B.prose, [i]), after_lines: null,
-          message: `${label}「${t}」が書き換え後の本文から消えた`, token: t });
+        // 「」を外しただけ・コードブロックへ移しただけなら、語そのものは残っている
+        const kept = key !== 'nums' && afterText.includes(t);
+        if (countCores.has(t)) {
+          add({ severity: 'check', category: cat, pairs: [pairOfBefore.get(i)], before_lines: lineRange(B.prose, [i]), after_lines: null,
+            message: `項目の数「${t}」が書き換え後の本文から消えた。列挙した項目の数が合っているかを確かめる`, token: t });
+          continue;
+        }
+        add({ severity: kept ? 'info' : 'risk', category: cat, pairs: [pairOfBefore.get(i)], before_lines: lineRange(B.prose, [i]), after_lines: null,
+          message: kept ? `${label}「${t}」は書き換え後も本文に残っている(表記だけが変わった)` : `${label}「${t}」が書き換え後の本文から消えた`, token: t });
       }
     }
     for (const [t, j] of ta) {
@@ -376,6 +408,27 @@ function compare(B, A) {
     }
   }
 
+  // --- 数値の修飾(最大・約・以上など)。値と単位が同じで修飾の種類が変わったものは要確認 ---
+  const qualMap = (D) => {
+    const map = new Map(); // core -> Map(qual -> {i, text})
+    D.prose.forEach((u, i) => u.numQuals.forEach((s) => {
+      const [core, qual, text] = s.split('|');
+      if (!map.has(core)) map.set(core, new Map());
+      if (!map.get(core).has(qual)) map.get(core).set(qual, { i, text });
+    }));
+    return map;
+  };
+  const qb = qualMap(B), qa = qualMap(A);
+  for (const [core, quals] of qb) {
+    if (!qa.has(core)) continue; // 値そのものが消えた場合は上の数値の比較で恐れありになる
+    const after = qa.get(core);
+    for (const [qual, { i, text }] of quals) {
+      if (after.has(qual)) continue;
+      add({ severity: 'check', category: 'N', pairs: [pairOfBefore.get(i)], before_lines: lineRange(B.prose, [i]), after_lines: null,
+        message: `数値「${text}」の修飾が変わった(後: ${[...after.values()].map((x) => x.text).join('、')})。範囲や確度が変わっていないかを確かめる`, token: core });
+    }
+  }
+
   // --- 保護領域(コード・引用・数式・URL など)は 1 文字でも違えば恐れあり ---
   const norm = (s) => s.replace(/[ \t]+$/gm, '');
   const pb = B.prot.map((b) => norm(b.text)), pa = A.prot.map((b) => norm(b.text));
@@ -387,9 +440,24 @@ function compare(B, A) {
       }
     });
   } else {
-    add({ severity: 'risk', category: 'P', prot: null, before_lines: null, after_lines: null, unrevertable: true,
-      message: `保護領域の数が変わった(前 ${pb.length} → 後 ${pa.length})。自動では戻せない` });
+    // 数が変わった場合: 原文の保護領域がすべてそのまま残り、増えた領域が原文のインラインコードを
+    // コードブロックに移しただけなら、情報として扱う。それ以外は自動では戻せない恐れあり
+    const inlineCode = new Set(flat(B.prose, (u) => u.spans).filter((s) => s.startsWith('`')).map((s) => s.slice(1, -1).trim()));
+    const remaining = [...pa];
+    const missing = pb.filter((t) => { const x = remaining.indexOf(t); if (x < 0) return true; remaining.splice(x, 1); return false; });
+    const fromInline = (t) => {
+      const body = t.split('\n').filter((l) => !/^\s*(```|~~~)/.test(l)).map((l) => l.trim()).filter(Boolean);
+      return body.length > 0 && body.every((l) => inlineCode.has(l) || inlineCode.has(l.replace(/^\$\s*/, '')));
+    };
+    if (missing.length === 0 && remaining.every(fromInline)) {
+      add({ severity: 'info', category: 'P', prot: null, before_lines: null, after_lines: null,
+        message: `保護領域が増えた(前 ${pb.length} → 後 ${pa.length})。原文のインラインコードをコードブロックに移したものとみなした` });
+    } else {
+      add({ severity: 'risk', category: 'P', prot: null, before_lines: null, after_lines: null, unrevertable: true,
+        message: `保護領域の数が変わった(前 ${pb.length} → 後 ${pa.length})。自動では戻せない` });
+    }
   }
+  const movedToBlock = new Set(flat(A.prot, (b) => b.text.split('\n').map((l) => l.trim().replace(/^\$\s*/, ''))));
   const spanCount = (D) => {
     const m = new Map();
     D.prose.forEach((u, i) => u.spans.forEach((s) => m.set(s, (m.get(s) || []).concat(i))));
@@ -403,6 +471,9 @@ function compare(B, A) {
     const cb = cnt(p.b, B), ca = cnt(p.a, A);
     for (const [s, c] of cb) {
       if ((ca.get(s) || 0) < c) {
+        const elsewhere = sa.has(s) || (s.startsWith('`') && movedToBlock.has(s.slice(1, -1).trim()));
+        // 同じ要素が文書のどこか(別の段落・コードブロック)に残っていれば、反復の削除か移動とみなす
+        if (elsewhere) continue;
         add({ severity: 'risk', category: 'P', pairs: [k], before_lines: lineRange(B.prose, p.b), after_lines: lineRange(A.prose, p.a),
           message: `インラインのコード・数式・URL「${s.slice(0, 40)}」が消えたか変わった`, token: s });
       }
@@ -473,10 +544,12 @@ function revert(B, A, pairs, findings, keep) {
 // 出力
 // ---------------------------------------------------------------------------
 function report(findings) {
-  const risk = findings.filter((f) => f.severity === 'risk'), info = findings.filter((f) => f.severity === 'info');
-  const out = [`意味の検算: 恐れあり ${risk.length} 件 / 情報 ${info.length} 件`];
-  for (const f of [...risk, ...info]) {
-    out.push(`[${f.id}] ${f.severity === 'risk' ? '恐れあり' : '情報'} ${f.category} 前 ${fmtRange(f.before_lines)} / 後 ${fmtRange(f.after_lines)}: ${f.message}`);
+  const by = (sev) => findings.filter((f) => f.severity === sev);
+  const risk = by('risk'), check = by('check'), info = by('info');
+  const LABEL = { risk: '恐れあり', check: '要確認', info: '情報' };
+  const out = [`意味の検算: 恐れあり ${risk.length} 件 / 要確認 ${check.length} 件 / 情報 ${info.length} 件`];
+  for (const f of [...risk, ...check, ...info]) {
+    out.push(`[${f.id}] ${LABEL[f.severity]} ${f.category} 前 ${fmtRange(f.before_lines)} / 後 ${fmtRange(f.after_lines)}: ${f.message}`);
     if (f.before_markers) out.push(`      前の印: ${f.before_markers.join('、') || '(なし)'}`);
     if (f.after_markers) out.push(`      後の印: ${f.after_markers.join('、') || '(なし)'}`);
     if (f.excerpt) out.push(`      抜粋: ${f.excerpt}`);
@@ -498,6 +571,7 @@ function main() {
   const B = prepare(bt), A = prepare(at);
   const { findings, pairs } = compare(B, A);
   const risk = findings.filter((f) => f.severity === 'risk');
+  const check = findings.filter((f) => f.severity === 'check');
 
   if (args.revert) {
     const r = revert(B, A, pairs, findings, args.keep);
@@ -508,11 +582,11 @@ function main() {
     return r.unrevertable.length ? 1 : 0;
   }
   if (args.json) {
-    process.stdout.write(JSON.stringify({ summary: { risk: risk.length, info: findings.length - risk.length }, findings, not_judged: ['meaning_preservation'] }, null, 2) + '\n');
+    process.stdout.write(JSON.stringify({ summary: { risk: risk.length, check: check.length, info: findings.length - risk.length - check.length }, findings, not_judged: ['meaning_preservation'] }, null, 2) + '\n');
   } else {
     process.stdout.write(report(findings) + '\n');
   }
-  return risk.length ? 1 : 0;
+  return risk.length || check.length ? 1 : 0;
 }
 
 if (require.main === module) process.exitCode = main();

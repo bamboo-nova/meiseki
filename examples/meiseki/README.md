@@ -21,7 +21,7 @@
 > 再現方法：プラグインルートで次のように実行するとスコアの素データ（指摘の JSON）が得られる。
 >
 > ```bash
-> npx --min-release-age=7 --yes --package textlint@15.8.0 --package textlint-rule-preset-ja-technical-writing@12.0.2 --package textlint-rule-preset-ai-writing@1.1.0 --package textlint-rule-prh@6.1.1 textlint -c .agents/skills/meiseki/references/textlint.config.json -f json examples/meiseki/01-retry.before.md
+> npx --min-release-age=7 --prefer-offline --yes --package textlint@15.8.0 --package textlint-rule-preset-ja-technical-writing@12.0.2 --package textlint-rule-preset-ai-writing@1.1.0 --package textlint-rule-prh@6.1.1 textlint -c .agents/skills/meiseki/references/textlint.config.json -f json examples/meiseki/01-retry.before.md
 > ```
 
 ---
@@ -192,7 +192,7 @@
   「〜なくはない」「〜ないわけがない」と、丁寧形「〜ないわけではありません」等を拾わない）。
   そのため同梱の prh 辞書（`prh-llm-phrases.yml` の A1 補完セクション）で補い、before では prh が
   3 件検出して RLS **150.0**、after で 0 件になる。検出の網羅テストは
-  `scripts/test-meiseki-check.sh`（`npm run test:hook`）にある。
+  `scripts/tests/test-meiseki-check.sh`（`npm run test:hook`）にある。
 
 ---
 

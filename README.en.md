@@ -42,6 +42,8 @@ It never adds voice, stance, or personality to the text. It runs in the **opposi
 
 ## Installation
 
+If you want to inspect the Reading Load Score (RLS) before→after and the meaning-check behavior on your own Japanese text before installing the plugin, you can [run meiseki in the browser to check clarity and RLS](https://socialistic.ai/en/skill/meiseki-62e863?utm_source=github&utm_medium=readme&utm_campaign=20261206-non-english-novel-writing&utm_content=hyperlink) (no environment variables or external connectors required).
+
 ### As an Agent Skill
 
 Run the following in an environment with Node.js installed.

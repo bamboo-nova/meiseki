@@ -43,6 +43,8 @@ English version: [README.en.md](./README.en.md)
 
 ## インストール
 
+プラグインを導入する前に読解負荷スコア（RLS）の before→after や `意味の検算` の挙動を手元で確認したい場合は、[ブラウザ上で meiseki を実行して明晰化とスコアを試す](https://socialistic.ai/ja/skill/meiseki-62e863?utm_source=github&utm_medium=readme&utm_campaign=20261206-non-english-novel-writing&utm_content=hyperlink)ことができます（Node.js 環境・環境変数や外部コネクター設定不要）。
+
 ### Agent Skill として使う
 
 Node.js がインストールされた環境で以下を実行。

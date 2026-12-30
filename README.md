@@ -4,6 +4,11 @@
 
 <p align="center"><a href="./assets/meiseki-promo.mp4"><img src="./assets/meiseki-promo-poster.png" alt="meiseki の紹介動画（55 秒）" width="720"></a></p>
 
+
+https://github.com/user-attachments/assets/cf2cd36c-1b24-4754-af2d-0e19a9297f60
+
+
+
 English version: [README.en.md](./README.en.md)
 
 `meiseki`（明晰）＝澄んで分かること。目的は **明晰さ（clarity）= 内容を知らない読者が一度読んで正しく理解できること** だけ。

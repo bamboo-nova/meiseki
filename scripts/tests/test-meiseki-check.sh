@@ -283,6 +283,14 @@ assert_eq "キーコマンド成功時はキー解決(API 失敗で exit 2)" "2"
 printf '{"state":"x","questions":{"q":{"type":"noul","instructions":"?"}}}' \
   | env -u TYPESAFE_API_KEY TYPESAFE_JEV_KEY_TTL=0 TYPESAFE_JEV_KEY_CMD='false' node scripts/core/jev-judge.js >/dev/null 2>&1
 assert_eq "キーコマンド失敗時は exit 3(未設定扱い)" "3" "$?"
+NOTICE=$(printf '{"state":"x","questions":{"q":{"type":"noul","instructions":"?"}}}' \
+  | env -u TYPESAFE_API_KEY TYPESAFE_JEV_KEY_TTL=0 TYPESAFE_JEV_KEY_CMD='false' node scripts/core/jev-judge.js --scope meaning 2>&1 >/dev/null)
+printf '%s' "$NOTICE" | grep -q 'jev-judge.js" --check'
+assert_eq "キーコマンド失敗時は、別の環境で --check を実行する案内を出す" "0" "$?"
+NOTICE=$(printf '{"state":"x","questions":{"q":{"type":"noul","instructions":"?"}}}' \
+  | env -u TYPESAFE_API_KEY TYPESAFE_JEV_KEY_TTL=0 HOME="$(mktemp -d "${TMPDIR:-/tmp}/jevnokey.XXXXXX")" node scripts/core/jev-judge.js --scope meaning 2>&1 >/dev/null)
+printf '%s' "$NOTICE" | grep -q -- '--check'
+assert_eq "キーを設定していないときは、取り直しの案内を出さない" "1" "$?"
 
 # データ送信のディレクトリ単位ブロック: .meiseki-no-jev が祖先にあれば送信せず exit 3
 NOJEV=$(mktemp -d "${TMPDIR:-/tmp}/nojev.XXXXXX"); touch "$NOJEV/.meiseki-no-jev"; mkdir -p "$NOJEV/sub"
@@ -421,6 +429,79 @@ printf '{"jevOptions": {"endpoint": "https://proxy.example/v1/systemone"}}' > "$
 assert_eq "ユーザー全体の設定の jevOptions.endpoint は読む" '"https://proxy.example/v1/systemone"' \
   "$(env -u MEISEKI_CONFIG_ROOT HOME="$CFGHOME" node scripts/core/meiseki-config.js --get jevOptions.endpoint --from "$CFGHOME")"
 rm -rf "$CFGHOME"
+
+echo "Part 6: 工程のリスト(hook.pipeline)"
+
+hook_new() { # file [session] — 新しく作られたファイル(Write の tool_response.type=create)
+  printf '{"session_id":"%s","tool_name":"Write","tool_input":{"file_path":"%s"},"tool_response":{"type":"create"}}' "${2:-$SESSION}" "$1" \
+    | MEISEKI_HOOK_STATE="$STATE" ./scripts/core/meiseki-check.sh
+}
+reason_of() { printf '%s' "${1:-{\}}" | jq -r '.reason // ""'; }
+
+mkdir -p "$TESTDIR/pl"
+printf '# 手順\n\n申請書を提出します。担当者が内容を確かめます。\n' > "$TESTDIR/pl/clean.md"
+OUTP=$(hook_new "$TESTDIR/pl/clean.md" pl1)
+assert_eq "新しい md は、指摘がなくても既定で添削の流れを求める" "block" "$(printf '%s' "${OUTP:-{\}}" | jq -r '.decision // "none"')"
+assert_eq "流れの通知に既定のリストが入る" "true" "$(reason_of "$OUTP" | jq -R 'contains("[tensaku, meiseki, meaning-check]")')"
+assert_eq "流れの通知は tensaku.md への書き出しを指示する" "true" "$(reason_of "$OUTP" | jq -R 'contains(".tensaku.md")')"
+assert_eq "同じ内容の再実行では流れを求め直さない" "" "$(hook "$TESTDIR/pl/clean.md" pl1)"
+printf '# 手順\n\n申請書を提出します。担当者が内容を確認します。\n' > "$TESTDIR/pl/clean.md"
+assert_eq "流れの途中の書き換え(既存の md)は、指摘が少なければ鳴らない" "" "$(hook "$TESTDIR/pl/clean.md" pl1)"
+
+cp examples/meiseki/08-separated-double-negative.before.md "$TESTDIR/pl/edit.md"
+OUTE=$(hook "$TESTDIR/pl/edit.md" pl2)
+assert_eq "既存の md の書き換えでは tensaku を除いたリストを求める" "true" "$(reason_of "$OUTE" | jq -R 'contains("[meiseki, meaning-check]") and (contains("tensaku") | not)')"
+
+printf '# 確認事項\n\n書き手に確かめます。\n' > "$TESTDIR/pl/clean.tensaku.md"
+assert_eq "*.tensaku.md は対象外" "" "$(hook_new "$TESTDIR/pl/clean.tensaku.md" pl3)"
+
+mkdir -p "$TESTDIR/pl/old"
+printf '{"hook": {"pipeline": ["meiseki", "meaning-check"]}}' > "$TESTDIR/pl/old/.meiseki.json"
+printf '# 手順\n\n申請書を提出します。担当者が内容を確かめます。\n' > "$TESTDIR/pl/old/clean.md"
+assert_eq "[meiseki, meaning-check] では、新しい md でも指摘が少なければ鳴らない" "" "$(hook_new "$TESTDIR/pl/old/clean.md" pl4)"
+
+mkdir -p "$TESTDIR/pl/none"
+printf '{"hook": {"pipeline": []}}' > "$TESTDIR/pl/none/.meiseki.json"
+cp examples/meiseki/08-separated-double-negative.before.md "$TESTDIR/pl/none/edit.md"
+assert_eq "空のリストでは何も求めない" "" "$(hook "$TESTDIR/pl/none/edit.md" pl5)"
+
+mkdir -p "$TESTDIR/pl/nomc"
+printf '{"hook": {"pipeline": ["meiseki"]}}' > "$TESTDIR/pl/nomc/.meiseki.json"
+cp examples/meiseki/08-separated-double-negative.before.md "$TESTDIR/pl/nomc/edit.md"
+OUTN=$(hook "$TESTDIR/pl/nomc/edit.md" pl6)
+assert_eq "meaning-check を外したリストでは、meaning-check を求めず警告もしない" "true" "$(reason_of "$OUTN" | jq -R '(contains("meaning-check") | not) and (contains("設定:") | not)')"
+
+mkdir -p "$TESTDIR/pl/bad"
+printf '{"hook": {"pipeline": ["meaning-check", "meiseki"]}}' > "$TESTDIR/pl/bad/.meiseki.json"
+printf '# 手順\n\n申請書を提出します。\n' > "$TESTDIR/pl/bad/clean.md"
+OUTB=$(hook_new "$TESTDIR/pl/bad/clean.md" pl7)
+assert_eq "守っていないリストは既定に戻し、理由を知らせる" "true" "$(reason_of "$OUTB" | jq -R 'contains("[tensaku, meiseki, meaning-check]") and contains("最後に置きます")')"
+assert_eq "環境変数 MEISEKI_HOOK_PIPELINE=none は空のリスト" '[]' "$(MEISEKI_HOOK_PIPELINE=none node scripts/core/meiseki-config.js --get hook.pipeline --from "$TESTDIR/pl" | jq -c .)"
+
+# Codex: "*** Add File:" は新しいファイルとして扱う
+printf '# 手順\n\n申請書を提出します。担当者が内容を確かめます。\n' > "$TESTDIR/pl/codex-new.md"
+OUTC=$(jq -n --arg c "*** Begin Patch
+*** Add File: $TESTDIR/pl/codex-new.md
+*** End Patch" '{session_id: "plcodex", tool_name: "apply_patch", tool_input: {command: $c}}' \
+  | MEISEKI_HOOK_STATE="$STATE" ./scripts/core/codex-hook.sh)
+assert_eq "Codex の Add File は添削の流れを求める" "true" "$(reason_of "$OUTC" | jq -R 'contains("新しく作られた文書")')"
+
+echo "Part 7: 添削の候補の数え上げ(tensaku-counts.js)"
+node scripts/core/tensaku-counts.js examples/tensaku/01-deadline.before.md >/dev/null
+assert_eq "起点のない期限があれば exit 1" "1" "$?"
+assert_eq "起点のない期限の候補を 2 件出す" "2" "$(node scripts/core/tensaku-counts.js examples/tensaku/01-deadline.before.md --json | jq '.deadlinesWithoutOrigin | length')"
+node scripts/core/tensaku-counts.js examples/tensaku/01-deadline.after.md >/dev/null
+assert_eq "起点を書いた稿は候補なし(exit 0)" "0" "$?"
+# examples/tensaku: 各例に 3 つのファイルがそろい、確認事項の節を必ず持つ
+for b in examples/tensaku/[0-9]*.before.md; do
+  n=${b%.before.md}
+  [ -f "$n.after.md" ] && [ -f "$n.tensaku.md" ] && grep -q '^## 確認事項' "$n.tensaku.md" && grep -q '^## 残った確認事項' "$n.tensaku.md"
+  assert_eq "$(basename "$n") は 3 ファイルと確認事項の節を持つ" "0" "$?"
+done
+cmp -s examples/tensaku/06-clean.before.md examples/tensaku/06-clean.after.md
+assert_eq "指摘のない例は本文を書き換えない" "0" "$?"
+printf '```\nこの、その、これ、それ、あれ、どれ。\n```\n' > "$TESTDIR/code.md"
+assert_eq "コードブロックの中は数えない" "0" "$(node scripts/core/tensaku-counts.js "$TESTDIR/code.md" --json | jq '.manyCommas | length')"
 
 echo ""
 echo "PASS=$PASS FAIL=$FAIL"

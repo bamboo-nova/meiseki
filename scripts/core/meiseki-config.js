@@ -29,6 +29,23 @@ const path = require('path');
 const bool = (v) => (typeof v === 'boolean' ? v : null);
 const int = (min, max) => (v) => (Number.isInteger(v) && v >= min && v <= max ? v : null);
 const str = (v) => (typeof v === 'string' && v.trim() ? v : null);
+// 工程のリスト(hook.pipeline)。守っていないリストは null(呼び出し側で既定に戻し、理由を知らせる)
+const STAGES = ['tensaku', 'meiseki', 'meaning-check'];
+const REWRITERS = ['tensaku', 'meiseki'];
+const DEFAULT_PIPELINE = ['tensaku', 'meiseki', 'meaning-check'];
+function pipelineError(v) {
+  if (!Array.isArray(v) || !v.every((x) => typeof x === 'string')) return '文字列のリストではありません';
+  const unknown = v.filter((x) => !STAGES.includes(x));
+  if (unknown.length) return `知らない工程があります(${unknown.join(', ')})。使えるのは ${STAGES.join('・')} です`;
+  if (new Set(v).size !== v.length) return '同じ工程が 2 回書かれています';
+  if (v.includes('tensaku') && v[0] !== 'tensaku') return 'tensaku は最初に置きます';
+  const m = v.indexOf('meaning-check');
+  if (m !== -1 && (m !== v.length - 1 || !v.slice(0, m).some((x) => REWRITERS.includes(x)))) return 'meaning-check は、書き換える工程(tensaku か meiseki)のあと、最後に置きます';
+  return null;
+}
+const pipeline = (v) => (pipelineError(v) === null ? v : null);
+const pipelineFromEnv = (v) => (v.trim() === 'none' ? [] : v.split(',').map((x) => x.trim()).filter(Boolean));
+
 const strOrList = (v) => (Array.isArray(v) && v.every((x) => typeof x === 'string') ? v.join(' ') : str(v));
 
 // 設定項目: 名前 → { 環境変数, 環境変数の読み方, 値の検証, 既定値, ユーザー全体の設定だけで指定できるか }
@@ -37,7 +54,7 @@ const SCHEMA = {
   'jevOptions.timeoutMs': { env: 'TYPESAFE_JEV_TIMEOUT_MS', fromEnv: Number, check: int(1000, 600000), def: null },
   'jevOptions.endpoint': { env: 'TYPESAFE_JEV_ENDPOINT', fromEnv: String, check: str, def: 'https://api.typesafe.ai/v1/systemone', userOnly: true },
   'jevOptions.model': { env: 'TYPESAFE_JEV_MODEL', fromEnv: String, check: str, def: 'jev-latest', userOnly: true },
-  'jevOptions.keyTtl': { env: 'TYPESAFE_JEV_KEY_TTL', fromEnv: Number, check: int(0, 86400), def: 3600, userOnly: true },
+  'jevOptions.keyTtl': { env: 'TYPESAFE_JEV_KEY_TTL', fromEnv: Number, check: int(0, 86400), def: 86400, userOnly: true },
   'hook.enabled': { env: 'MEISEKI_HOOK_DISABLE', fromEnv: (v) => v !== '1', check: bool, def: true },
   'hook.totalMax': { env: 'MEISEKI_LINT_TOTAL_MAX', fromEnv: Number, check: int(0, 10000), def: 3 },
   'hook.primaryMax': { env: 'MEISEKI_LINT_PRIMARY_MAX', fromEnv: Number, check: int(0, 10000), def: 0 },
@@ -45,6 +62,7 @@ const SCHEMA = {
   'hook.mask': { env: 'MEISEKI_LINT_NO_MASK', fromEnv: (v) => v !== '1', check: bool, def: true },
   'hook.lintConfig': { env: 'MEISEKI_LINT_CONFIG', fromEnv: String, check: str, def: null, userOnly: true },
   'hook.lintPackages': { env: 'MEISEKI_LINT_PACKAGES', fromEnv: String, check: strOrList, def: null, userOnly: true },
+  'hook.pipeline': { env: 'MEISEKI_HOOK_PIPELINE', fromEnv: pipelineFromEnv, check: pipeline, def: DEFAULT_PIPELINE },
   'yorisoi.jevLevel': { env: 'MEISEKI_JEV_YORISOI', fromEnv: (v) => v === '1', check: bool, def: false },
 };
 
@@ -85,6 +103,7 @@ function get(name, from, srcs) {
   if (ev !== undefined && ev !== '') {
     const v = spec.check(spec.fromEnv(ev));
     if (v !== null) return { value: v, source: `環境変数 ${spec.env}`, ignored };
+    if (name === 'hook.pipeline') return { value: spec.def, source: '(既定値)', ignored, invalid: `環境変数 ${spec.env} を使いません: ${pipelineError(spec.fromEnv(ev))}` };
   }
   for (const s of srcs || sources(from)) {
     const raw = dig(s.data, name);
@@ -92,6 +111,7 @@ function get(name, from, srcs) {
     if (spec.userOnly && !s.trusted) { ignored.push(s.file); continue; }
     const v = spec.check(raw);
     if (v !== null) return { value: v, source: s.file, ignored };
+    if (name === 'hook.pipeline') return { value: spec.def, source: '(既定値)', ignored, invalid: `${s.file} の hook.pipeline を使いません: ${pipelineError(raw)}` };
   }
   return { value: spec.def, source: '(既定値)', ignored };
 }
@@ -128,6 +148,11 @@ function shell(prefix, from) {
     const line = fmt(r.value);
     if (line) lines.push(line);
   }
+  if (prefix === 'hook') {
+    const r = get('hook.pipeline', from, srcs);
+    lines.push(`MEISEKI_CFG_HOOK_PIPELINE=${q(r.value.join(','))}`);
+    if (r.invalid) lines.push(`MEISEKI_CFG_HOOK_PIPELINE_NOTE=${q(r.invalid + '。既定の流れ(' + DEFAULT_PIPELINE.join(', ') + ')で進めます')}`);
+  }
   return lines.join('\n');
 }
 
@@ -140,6 +165,7 @@ function main() {
     const out = {};
     for (const [k, r] of Object.entries(all)) {
       out[k] = { value: r.value, source: r.source };
+      if (r.invalid) out[k].invalid = r.invalid;
       if (r.ignored.length) out[k].ignored = `${r.ignored.join(', ')} の値は読まない(ユーザー全体の設定か環境変数でだけ指定できる)`;
     }
     process.stdout.write(JSON.stringify(out, null, 2) + '\n');
@@ -154,5 +180,5 @@ function main() {
   return 2;
 }
 
-module.exports = { SCHEMA, sources, get, showAll };
+module.exports = { SCHEMA, sources, get, showAll, pipelineError, DEFAULT_PIPELINE };
 if (require.main === module) process.exitCode = main();

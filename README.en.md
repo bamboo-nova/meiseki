@@ -2,6 +2,8 @@
 
 **An Agent Skill that strips high-reading-load syntax out of AI-written Japanese documents and rewrites them into prose you can understand in a single pass.**
 
+<p align="center"><a href="./assets/meiseki-promo.en.mp4"><img src="./assets/meiseki-promo-poster.en.png" alt="meiseki promo video (55 s)" width="720"></a></p>
+
 `meiseki`（明晰）= "lucid; clear and understandable." The one and only goal is **clarity — a reader with no prior context can read the text once and understand it correctly.**
 It never adds voice, stance, or personality to the text. It runs in the **opposite direction** from `stop-ai-slop-jp`-style tools, which inject subjectivity by rewriting generic statements into first-person opinions — meiseki adds no voice and aims for neutral clarity.
 
@@ -12,13 +14,16 @@ It never adds voice, stance, or personality to the text. It runs in the **opposi
 
 ## Table of contents
 
+- [At a glance](#at-a-glance)
 - [Bundled skills](#bundled-skills)
 - [Requirements](#requirements)
 - [Installation](#installation)
+- [Setup](#setup)
+- [Proofreading skill meiseki:tensaku](#proofreading-skill-meisekitensaku)
 - [Clarity skill meiseki:meiseki](#clarity-skill-meisekimeiseki)
-- [Plain Japanese skill meiseki:yorisoi (since v0.6.0)](#plain-japanese-skill-meisekiyorisoi-since-v060)
-- [Reading-comprehension check skill meiseki:rikai (since v0.8.0)](#readingcomprehension-check-skill-meisekirikai-since-v080)
-- [PDF conversion skill meiseki:jp-pdf (since v0.8.0)](#pdf-conversion-skill-meisekijppdf-since-v080)
+- [Plain Japanese skill meiseki:yorisoi](#plain-japanese-skill-meisekiyorisoi)
+- [Reading-comprehension check skill meiseki:rikai](#reading-comprehension-check-skill-meisekirikai)
+- [PDF conversion skill meiseki:jp-pdf](#pdf-conversion-skill-meisekijp-pdf)
 - [Auto-apply hook (when used as a plugin)](#autoapply-hook-when-used-as-a-plugin)
 - [Directory layout](#directory-layout)
 - [References](#references)
@@ -26,14 +31,22 @@ It never adds voice, stance, or personality to the text. It runs in the **opposi
 - [Acknowledgments](#acknowledgments)
 - [License](#license)
 
+## At a glance
+
+<p align="center"><img src="./assets/meiseki-overview.en.png" alt="meiseki at a glance. A document goes through tensaku (correct), meiseki (clarify), and meaning-check (verify)" width="900"></p>
+
 ## Bundled skills
 
 | Skill | What it does |
 |---|---|
+| 🖊️ **tensaku** | Flags errors, logic gaps, ambiguity, and inconsistent terms by severity. Fills gaps the document itself can settle, citing the source, and asks the writer only about points that depend on their intent |
 | 📝 **meiseki** | Strips high-reading-load syntax out of AI-written Japanese and rewrites it into prose you understand in one pass, without changing voice or meaning |
+| ⚖️ **meaning-check** | Verifies that a rewrite kept the meaning. Always runs a deterministic check of numbers and identifiers; with a Jev key, also judges each paragraph |
 | 🤝 **yorisoi** | Rewrites text into Plain Japanese following the Immigration Services Agency guideline, with machine-checked vocabulary levels and a document-level N estimate |
-| ✅ **rikai** | Builds comprehension quizzes from a document; wrong answers return later from a different angle, and explanations accumulate in study notes and PDF |
-| 📄 **jp-pdf** | Converts Japanese Markdown into styled offline PDFs (also used for rikai's study notes) |
+| ✅ **rikai** | Builds comprehension quizzes from a document; wrong answers return later from a different angle, and explanations accumulate in a picture notebook (HTML) and a textbook (PDF) |
+| 📄 **jp-pdf** | Converts Japanese Markdown into styled offline PDFs |
+
+Ask "proofread this" (「添削して」) or "tighten this up" (「厳密に整えて」) and it runs tensaku → meiseki → meaning-check. "Make it readable" (「読みやすくして」) runs meiseki → meaning-check. The hook asks for tensaku → meiseki → meaning-check on newly created `.md` files, and for meiseki → meaning-check when an existing `.md` is rewritten. Change the stage list with `hook.pipeline` in `.meiseki.json` ([`examples/config/`](examples/config/)).
 
 ## Requirements
 
@@ -72,7 +85,7 @@ claude --plugin-dir ./meiseki
 
 > You can validate the manifest with `claude plugin validate ./meiseki`.
 
-### As a Codex CLI plugin (since v0.5.0)
+### As a Codex CLI plugin
 
 Codex CLI (verified on the 0.149 series) supports the Agent Skills standard and a plugin mechanism, and can load meiseki as is.
 
@@ -97,9 +110,9 @@ interactive Codex session and trust the meiseki hook to enable it.
   packages and the check passes through silently (fail-open). Running
   `npm run lint -- <any md>` once beforehand warms the cache and makes it reliable.
 
-### Updating an existing installation (replacing an older version)
+### Updating an existing installation
 
-When updating to v0.3.0 or later (which ships the hook), uninstall once and reinstall.
+When updating from an older version, uninstall once and reinstall.
 
 ```bash
 claude plugin uninstall meiseki
@@ -108,6 +121,149 @@ claude plugin install meiseki@bamboo-nova-ja-tools
 ```
 
 Restart the session after updating to activate the new hook.
+
+## Setup
+
+Everything here is optional. Every skill works without any setup.
+
+### Jev API key
+
+With a key for Jev (TypeSafe's decision-only model), the following judgments get faster and more reliable.
+
+| Skill | What Jev judges | Default sending policy |
+|---|---|---|
+| meiseki | Contextual judgments before the rewrite (substance of stock phrases, repeated paragraphs, double negatives) | Send without asking (`allow`) |
+| meaning-check | Whether each paragraph kept its meaning through the rewrite | Send without asking (`allow`) |
+| yorisoi | Difficulty of the whole document (N1–N5) | Ask every time (`ask`). Used only when explicitly requested or when `yorisoi.jevLevel` is `true` |
+
+rikai does not use Jev. The `jev.rikai` setting is used only by a development benchmark that measures rikai's question quality.
+
+Without a key, the same judgments are made by the LLM and the deterministic check. What gets sent and how to stop it are covered in [Jev fast-decision layer](#jev-fast-decision-layer).
+
+There are four ways to set the key. No special tooling is required.
+
+1. **Key file (standard):** run `npm run jev:setup` and paste the key. It is saved to `~/.config/meiseki/jev.key` with mode 0600, and your input is not echoed
+2. **Claude Code settings:** add `"TYPESAFE_API_KEY": "..."` to `"env"` in `~/.claude/settings.json`. It is passed to the skill's environment automatically, the same way MCP server keys are
+3. **Environment variable:** set `TYPESAFE_API_KEY` in your shell. It takes precedence over the other methods, which suits CI
+4. **Key command:** for password managers such as 1Password. Add `export TYPESAFE_JEV_KEY_CMD='op read "op://Private/TypeSafe Jev/credential"'` to your shell config. Only the command is stored; the key itself is never written to any file
+
+- In a Claude Code session, ask "I want to set up the Jev key" and the skill shows the command to run. You run it with the `!` prefix in the terminal, so the key never appears on screen or in the conversation log
+- If you installed from the marketplace, you can set the key without cloning the repository:
+
+  ```bash
+  MEISEKI_DIR=$(ls -d ~/.claude/plugins/cache/bamboo-nova-ja-tools/meiseki/* | sort -V | tail -1)
+  node "$MEISEKI_DIR/scripts/core/jev-judge.js" --setup
+  ```
+
+- The key lives in `~/.config/meiseki/`, separate from where the plugin is installed. It keeps working after plugin updates
+- Verify with `npm run jev:check`. Without a key, Jev is not used and everything runs without it
+
+<details>
+<summary>Notes (1Password secret references, key cache, plain-text methods)</summary>
+
+- With 1Password, you can paste a secret reference (`op://Vault/Item/credential`) instead of the key when setting up the key file (method 1). Only the fetch command is stored (`~/.config/meiseki/jev.cmd`), and the key is fetched from 1Password on each run
+- Keys fetched through a secret reference in the key file or through the key command (method 4) are cached for one day in the OS secure store: the Keychain on macOS, libsecret on Linux, DPAPI on Windows. As a result, 1Password asks for approval at most once a day
+- Change the cache period with `TYPESAFE_JEV_KEY_TTL` (seconds, up to `86400`); `0` disables caching. After it expires, the key is fetched again on next use. To clear it now, run `node scripts/core/jev-judge.js --clear-cache`. Where no supported store exists, the key is fetched every time without caching
+- A sandbox or OS protection can keep an agent from reaching the secret manager. Then the key cannot be refetched after the cache expires, so meiseki shows the command that refetches it. Run that `node "<meiseki path>/scripts/core/jev-judge.js" --check` once in another terminal or agent that can use the secret manager; the key goes into the cache and works from the original environment too
+- Methods that paste the key directly (a key pasted into the key file, Claude Code settings, or an environment variable) leave it in plain text in a user-level file, protected by file permissions. To keep the key off disk, use a secret reference or the key command
+
+</details>
+
+### Config file
+
+Settings such as sending to Jev and the hook's stages and thresholds are written in JSON. There are two places for them.
+
+| Location | Scope | Best for |
+|---|---|---|
+| `~/.config/meiseki/config.json` | Every project | Your own defaults, so you do not need a file in each working folder |
+| The project's `.meiseki.json` | That folder and below | Per-project overrides |
+
+Each item is looked up in this order: environment variables, the nearest `.meiseki.json` (searching up through parent folders), `~/.config/meiseki/config.json`, then the default. So the user-wide config applies even when a project has no `.meiseki.json`.
+
+Below is every item at its default value. Keep only the items you want to change.
+
+```json
+{
+  "jev": {
+    "meiseki": "allow",
+    "yorisoi": "ask",
+    "meaning": "allow",
+    "rikai": "ask"
+  },
+  "jevOptions": {
+    "parallel": 8,
+    "timeoutMs": null
+  },
+  "hook": {
+    "enabled": true,
+    "pipeline": ["tensaku", "meiseki", "meaning-check"],
+    "totalMax": 3,
+    "primaryMax": 0,
+    "primaryRule": "no-double-negative-ja",
+    "mask": true
+  },
+  "yorisoi": {
+    "jevLevel": false
+  }
+}
+```
+
+| Item | Meaning | Default |
+|---|---|---|
+| `jev.meiseki` | Whether meiseki's contextual judgments may be sent to Jev | `allow` |
+| `jev.meaning` | Whether meaning-check's meaning judgment may be sent | `allow` |
+| `jev.yorisoi` | Whether yorisoi's difficulty judgment may be sent | `ask` |
+| `jev.rikai` | Whether rikai's development benchmark may send | `ask` |
+| `jevOptions.parallel` | Concurrent requests for the meaning judgment (1–8) | `8` |
+| `jevOptions.timeoutMs` | Timeout per request in milliseconds. `null` means 10 s for contextual judgments and 30 s for the meaning judgment | `null` |
+| `hook.enabled` | Whether the on-write check runs | `true` |
+| `hook.pipeline` | Stages the hook runs. New `.md` files get this list; edited `.md` files get it without tensaku. `[]` runs none | `["tensaku", "meiseki", "meaning-check"]` |
+| `hook.totalMax` | Ask for the skill when findings reach this count | `3` |
+| `hook.primaryMax` | How many findings of the primary rule are allowed | `0` |
+| `hook.primaryRule` | The primary rule (suffix match on the rule name) | `no-double-negative-ja` |
+| `hook.mask` | Whether code, quotes, references, and the like are excluded from the check | `true` |
+| `yorisoi.jevLevel` | Whether yorisoi's difficulty judgment uses Jev. Not used when `jev.yorisoi` is `deny` | `false` |
+
+`jev` takes three values. `allow` sends without asking. `ask` makes the skill ask each time and sends only with your consent; where it cannot ask (CI, for example), nothing is sent. `deny` never sends. To stop everything, write `{ "jev": "deny" }`.
+
+- See the effective settings and where each comes from with `node <path to meiseki>/scripts/core/meiseki-config.js --show`
+- The Jev endpoint and model, and the textlint configuration, can be changed only in the user-wide config or environment variables, so that a `.meiseki.json` in someone else's repository cannot swap them. The list is in [`examples/config/`](examples/config/)
+- Keys and key commands cannot go in any config file
+- Files that are not valid JSON (trailing commas, comments) and out-of-range values are ignored without an error
+
+## Proofreading skill `meiseki:tensaku`
+
+Brings regulations, specifications, design docs, procedures, and reports closer to "correct, and readable in only one way". meiseki handles readability only and never changes meaning. tensaku fixes errors and ambiguity in the content, so it may change meaning.
+
+### What it fixes
+
+| Aspect | Examples |
+|---|---|
+| Accuracy | Conflicting numbers or dates, factual errors |
+| Logic and structure | Missing grounds, leaps to a conclusion, weak reasons for a rejected option |
+| Ambiguity | Deadlines with no start date, omitted subjects, demonstratives with no clear referent |
+| Consistency of terms | One thing called by several names, inconsistent notation |
+| Overclaiming | "Always", "completely", and other claims stronger than the evidence |
+
+Each finding is ranked major, moderate, or minor, with a reason and a suggested fix. The strength of a finding matches the strength of its evidence; it never calls something an error when it is not.
+
+### Decide from context, ask only what the context can't settle
+
+1. It first looks for clues across the whole document. If a definition, a neighboring step, or a table settles the answer, it fixes the text without asking and cites the source (such as "Article 2") in the change list
+2. Only points with no clue in the document, where the answer depends on the writer's intent, become questions with options, asked together once. It never guesses
+3. When nobody can answer (for example, when the hook runs it automatically), it applies only intent-independent fixes and fixes grounded in the context, and keeps the questions for later
+
+### Output
+
+- Writes the draft with approved changes (R1) back into the document
+- Writes the change list with sources, and the questions, to `<document>.tensaku.md` next to it. The hook ignores this file
+- meiseki then makes R1 readable, and meaning-check compares the result with R1 to catch any drift in meaning. Changes tensaku made on purpose are not undone
+
+### Usage
+
+Ask "proofread this" (「添削して」), "tighten this up" (「厳密に整えて」), or "copyedit this" (「校閲して」) and it runs tensaku → meiseki → meaning-check. Ask "just show the issues" (「指摘だけ見せて」) and only tensaku runs, without rewriting the document.
+
+Examples are in [`examples/tensaku/`](examples/tensaku/). `npm run check:tensaku -- <md>` lists candidates such as overlong sentences, sentences with many commas, and deadlines with no start date, with line numbers. The LLM decides which candidates to fix.
 
 ## Clarity skill `meiseki:meiseki`
 
@@ -130,7 +286,7 @@ It targets **syntax** that is hard to parse even for native Japanese readers (th
 **In scope**: technical articles, READMEs, design documents, internal documentation, explanatory blog prose.
 **Out of scope**: code itself, short social-media posts, creative writing such as fiction and poetry, and precision-critical legal / medical / academic texts.
 
-### Architecture (three layers; the Jev layer is optional, since v0.9.0)
+### Architecture (three layers; the Jev layer is optional)
 
 ```mermaid
 flowchart TD
@@ -151,9 +307,9 @@ flowchart TD
 Layer roles: (1) detects double negatives, sentence length, redundancy, and LLM boilerplate with line/column info and produces RLS (before). (2) bundles the findings that need contextual judgment (G boilerplate substance / H paragraph repetition / A litotes) into one request and answers them instantly as yes/no probabilities. (3) handles the remaining judgments plus the rewrite itself. (4) counts markers such as numbers, negations, conditions, and certainty before and after the rewrite, and finds paragraphs whose meaning may have changed (see [Meaning check](#meaning-check-since-v0110) below).
 
 - **Detection and scoring belong to textlint (deterministic layer)**; **rewriting belongs to the LLM layer** — unchanged since the first release.
-- The v0.9.0 Jev layer takes over **only the contextual judgments** the LLM used to spend time on.
+- The Jev layer takes over **only the contextual judgments** the LLM used to spend time on.
   Without a key, layer (2) is skipped entirely and the plugin behaves exactly like the original two layers.
-  For measured speed (roughly 70x) and adoption criteria, see [Jev fast-decision layer](#jev-fast-decision-layer-since-v090) below.
+  For measured speed (roughly 70x) and adoption criteria, see [Jev fast-decision layer](#jev-fast-decision-layer) below.
 - No MCP server. textlint runs via `npx`; Jev is called through the bundled `scripts/core/jev-judge.js`.
 - Full plugin structure maps (component inventory and execution flow) live in `docs/diagrams/`.
 
@@ -168,9 +324,9 @@ Just hand the target Japanese text to the skill. Example triggers (in Japanese):
 By default only the **rewritten body text** is returned. Say「どこを直したか教えて」("tell me what you changed") to get the list of changes as well.
 Say「スコアも出して」("show the score too") to include the reading-load score (before→after).
 
-### Markdown-syntax and mojibake checks (since v0.7.0)
+### Markdown-syntax and mojibake checks
 
-Since v0.7.0, Markdown documents also get a syntax check via markdownlint (run via `npx`).
+Markdown documents also get a syntax check via markdownlint (run via `npx`).
 Both the before and after versions are linted, so the rewrite is mechanically guaranteed not to
 break Markdown syntax (list markers, blank lines, headings, etc.) — a regression guard.
 Pre-existing violations are not fixed; they are only reported at the end. If `npx` is unavailable,
@@ -178,16 +334,16 @@ the check is skipped (fail-open, same as textlint). The rule set lives in
 `references/markdownlint.config.jsonc`.
 Manual run: `npm run lint:md -- <md>`.
 
-Also since v0.7.0, mojibake is detected (category I: NFD-decomposed kana, control characters,
+Mojibake is also detected (category I: NFD-decomposed kana, control characters,
 zero-width spaces, garbled half-width katakana, U+FFFD). These are reported instead of rewritten, and the user decides how
 to handle them — control characters can be intentional, and U+FFFD marks a character whose
 original is lost, so guessing a replacement would fabricate meaning.
 
-### Meaning check (since v0.11.0)
+### Meaning check
 
 A bundled script mechanically compares the text before and after the rewrite to confirm that nothing that must stay the same has changed. Having the rewriting LLM re-read its own output gives no way to notice what it missed. The most serious failure is flipping the logic when folding a double negative (`「影響がないとは言えません」` "it cannot be said there is no impact" → `「影響しません」` "there is no impact").
 
-Findings come in two levels, depending on whether a correct paraphrase can change them (since v0.11.1).
+Findings come in two levels, depending on whether a correct paraphrase can change them.
 
 | Compared | Flagged when | Level |
 |---|---|---|
@@ -218,7 +374,7 @@ npm run check:meaning -- --before before.md --after after.md --revert-risky --ou
 npm run test:meaning   # tests: 10 meaning-preserving pairs, 7 kinds of meaning changes, and more (examples in examples/meaning/)
 ```
 
-### Meaning judgment with Jev (since v0.12.0, optional)
+### Meaning judgment with Jev (optional)
 
 When Jev is available, the skill gives Jev the original and rewritten text of every changed paragraph side by side and asks whether the meaning was preserved. The deterministic check only counts markers, so correct paraphrases also need a check, and adding more counting rules cannot keep up with every paraphrase. So the meaning judgment itself goes to Jev.
 
@@ -232,7 +388,7 @@ When Jev is available, the skill gives Jev the original and rewritten text of ev
 | Overall | Score | 4 levels from same meaning to opposite meaning |
 
 - If any aspect is judged changed, the paragraph is flagged (no averaging). A flagged paragraph gets one fix and is restored to the original if it is still flagged
-- Numbers, identifiers, and code are still judged by the deterministic check. Without Jev, the LLM compares the needs-check findings as in v0.11.1
+- Numbers, identifiers, and code are still judged by the deterministic check. Without Jev, the LLM compares the needs-check findings
 - Accuracy: thresholds were chosen using only 100 fictional pairs (tuning set). They were then measured once on a separate 100 pairs that had been written and frozen in advance (held-out set): 96% (48/50) of meaning-changing rewrites detected, 2% (1/50) of correct rewrites flagged. Strengthened certainty is the most common miss, so the LLM still compares certainty findings itself even when Jev is used. Procedure, data, and raw results are in `experiments/fidelity-benchmark/`
 - Sending: every changed paragraph is sent, which can be most of the document. The scope is `meaning`, default `allow` (sent without asking), because TypeSafe can apply ZDR (no retention of sent text) to any organization on request. Set it to `ask` in `.meiseki.json` to confirm first, or `deny` to never send
 - Speed: each Jev request takes 2–5 s regardless of text size. Up to 8 changed-paragraph groups go into one request, and multiple requests are sent up to 8 at a time from the same process. It never stops to ask because of length. Running textlint, markdownlint, and Jev together, Step 6 took 2.9 s for 300 characters and 7.2 s for 96,000 characters (Jev adds 2 s or less). Per-step measurements are in `experiments/pipeline-benchmark/`
@@ -243,9 +399,9 @@ npm run check:meaning-jev -- --before before.md --after after.md --revert --out 
 npm run bench:meaning-jev -- --set dev --rescore experiments/fidelity-benchmark/results/dev/raw.json   # re-score saved raw data
 ```
 
-### Jev fast-decision layer (since v0.9.0)
+### Jev fast-decision layer
 
-Since v0.9.0, TypeSafe's Jev (a decision-only model that returns typed judgments) can serve as an optional fast-decision layer.
+TypeSafe's Jev (a decision-only model that returns typed judgments) can serve as an optional fast-decision layer.
 It activates only when an API key is configured; without one, behavior is exactly as before (fully optional).
 
 **The measured effect is roughly a 70x speedup** (2026-10-11/12, jev-1.13.0): the 8 contextual judgments meiseki makes during a rewrite come back in about 250ms from Jev, versus 18 seconds from an LLM.
@@ -263,23 +419,7 @@ On 2026-10-12 we expanded the judgment set to 20 questions and re-measured. A si
 
 It is used in two places: meiseki's pre-rewrite contextual judgments (the 8 questions in the table above), and yorisoi's document-level N1-N5 scoring in assessment mode. The yorisoi side is also measured: it ordered all 3 before/after pairs correctly at an average of 387ms per document (the same scoring via an LLM took a median of 20.7s — roughly 9x). That mode sends the near-full text, though, so it runs only on explicit request even with a key (the default is the jReadability band label).
 
-- Four ways to configure the key; no special tooling is required, and the key file is the standard choice
-  1. `npm run jev:setup` (standard, simplest): run it and paste the key. It is saved to `~/.config/meiseki/jev.key` (mode 0600, never echoed). **If you use 1Password, paste a secret reference (`op://Vault/Item/credential`) instead of the key**; only the retrieval command is saved to `~/.config/meiseki/jev.cmd`, and the key itself never touches disk (it is fetched from 1Password on every use)
-  2. Claude Code settings (same style as MCP server keys): add `"TYPESAFE_API_KEY": "..."` to `"env"` in `~/.claude/settings.json`, and it propagates to the skill's execution environment
-  3. Environment variable: set `TYPESAFE_API_KEY` in your shell (checked first; suited to CI)
-  4. Key command: an optional style for secret-manager users (such as 1Password). Put `export TYPESAFE_JEV_KEY_CMD='op read "op://Private/TypeSafe Jev/credential"'` in your shell profile; only the retrieval command string is stored, and the key itself never touches disk
-  - Results from key commands and `op://` references are cached for 1 hour in the OS secure store (macOS Keychain / Linux libsecret / Windows DPAPI), so 1Password asks for approval once per hour instead of per call. The cache is encrypted storage — no plaintext files — and expired entries are deleted the next time the Jev layer runs, regardless of how the key is resolved. Tune with `TYPESAFE_JEV_KEY_TTL` (seconds), disable with `0`, purge with `node scripts/core/jev-judge.js --clear-cache`. Environments without a secure store (headless Linux, etc.) skip caching and fetch every time
-  - On plaintext: pasting the key directly ((1) with a raw key, (2), (3)) keeps it in plaintext inside user-owned config files (protected by permissions). To keep key material off disk entirely, use the `op://` reference in (1) or option (4)
-  - From inside a Claude Code session, just ask "set up the Jev key" and the skill resolves the right command for you (including the install path when running as a marketplace plugin); with the `!` terminal prefix, the key is never echoed and never lands in the conversation log
-  - If you installed via the marketplace (`claude plugin install`), you can set it up without cloning the repository:
-
-    ```bash
-    MEISEKI_DIR=$(ls -d ~/.claude/plugins/cache/bamboo-nova-ja-tools/meiseki/* | sort -V | tail -1)
-    node "$MEISEKI_DIR/scripts/core/jev-judge.js" --setup
-    ```
-
-  - Keys are stored under `~/.config/meiseki/`, independent of where the plugin lives, so updating or reinstalling the plugin never loses your key setup
-  - Whichever you choose, verify with `npm run jev:check`. Without a key, the Jev layer is skipped automatically and everything works as before
+- For how to set the key, see [Setup](#jev-api-key)
 - The auto-apply hook never uses Jev (it stays fully offline)
 
 On data transmission and privacy: enabling Jev sends the text under judgment to TypeSafe's servers. meiseki sends only excerpts of the flagged sentences/paragraphs plus the questions. yorisoi's document-level estimate would send the first 48,000 characters of the document (effectively the whole thing), so **it stays disabled by default even with a key configured** — the skill asks for your consent first and runs it only when you agree (ask-by-default opt-in). TypeSafe states it does not train on customer data, but **accounts are not ZDR (zero data retention) by default** — requests may be kept for some period for operations, abuse prevention, or debugging. Any organization can turn on ZDR for free: request it from TypeSafe support, then confirm it under Settings → Organization in the console (see [TypeSafe's ZDR article](https://help.typesafe.ai/articles/9520184411-do-you-offer-zdr)).
@@ -362,7 +502,7 @@ RLS = Σ(findings per category × weight) ÷ number of sentences in the body × 
 - [ ] The meaning check leaves no risk (paragraphs that could not be fixed have been restored to the original)
 - [ ] Re-running textlint shows the reading-load score is lower than before (category A is 0)
 
-## Plain Japanese skill `meiseki:yorisoi` (since v0.6.0)
+## Plain Japanese skill `meiseki:yorisoi`
 
 `yorisoi`（寄り添い）= "staying close to the reader." The rewrite meets readers at their own vocabulary level.
 
@@ -392,13 +532,13 @@ It keeps the same two-layer architecture and adds an **official external norm** 
 - Important words that cannot be simplified are kept with an inline gloss in the guideline's
   format:「余震＜＝後から来る地震＞」("aftershock <= an earthquake that comes later>")
 - **Not** wired into the auto-apply hook (on-demand only). Furigana and word spacing are out of
-  scope as of v0.6.0
+  scope
 
 Development commands: `npm run lint:yorisoi -- <md>` (syntax detection) and
 `npm run vocab:yorisoi -- <md>` (vocabulary check). Worked examples with measured scores live in
 `examples/yorisoi/`.
 
-## Reading-comprehension check skill `meiseki:rikai` (since v0.8.0)
+## Reading-comprehension check skill `meiseki:rikai`
 
 `rikai`（理解）= "understanding; comprehension." It checks whether a document was understood, not just read.
 
@@ -443,7 +583,7 @@ The body of `study.md` holds a writer feedback report that aggregates the passag
 
 The writer can revise those passages with `meiseki`, then run `rikai` again to close the feedback loop.
 
-### Progress dashboard and manual graduation (since v0.10.0)
+### Progress dashboard and manual graduation
 
 `.rikai/dashboard.html` gathers the progress of every document in that folder on one page: the share of each status per document, what comes up for review next, the most misread passages (the same aggregation as the writer feedback report), a collapsible attempt history per topic, and links to the explainers. It is rebuilt after every session, and "show me my progress" rebuilds it without a quiz. It is a standalone static HTML file that makes no network requests, and the same `study.md` files always produce the same page.
 
@@ -466,9 +606,9 @@ IPAexGothic is the preferred Japanese font; if it is missing, a font already on 
 
 See `examples/rikai/` for a source document, learning history, explainers, writer feedback report, and reproduction steps.
 
-## PDF conversion skill `meiseki:jp-pdf` (since v0.8.0)
+## PDF conversion skill `meiseki:jp-pdf`
 
-The fourth skill: converts Japanese Markdown into styled offline PDFs. The pipeline is pandoc → xelatex only — no Chrome, no external services. rikai's textbook output also goes through this skill.
+Converts Japanese Markdown into styled offline PDFs. The pipeline is pandoc → xelatex only — no Chrome, no external services. rikai's textbook uses the same approach (xelatex with the IPAex font), but rikai builds it with its own style (`rikai-textbook.sty`) and script, without calling this skill.
 
 - Trigger examples: "turn this Markdown into a PDF", "generate a Japanese PDF"
 - Prefers IPAexGothic and supports embedded SVG figures, colored headings, callout quotes, and striped tables
@@ -517,7 +657,7 @@ Claude Writes / Edits report.md
   re-writing identical content replays the previous judgment without running textlint.
   Even in a different session (e.g. after a restart), content already blocked gets a warning only and is not re-blocked.
 - **Fail-open**: in environments where textlint cannot run (offline, etc.), writes are never blocked.
-- **Mojibake check (since v0.7.0)**: NFD-decomposed kana, invalid control characters,
+- **Mojibake check**: NFD-decomposed kana, invalid control characters,
   zero-width spaces, garbled half-width katakana (e.g. "ﾃｺﾞｺﾞﾆ", a common LLM output glitch),
   and U+FFFD (�) trigger a warning (additionalContext) instead of a block,
   asking the user how to proceed — a rewrite cannot fix these, and control characters or
@@ -552,6 +692,7 @@ meiseki/
 │   │   ├── jev-judge.js             # Jev decision client (key resolution, policy, --setup/--check)
 │   │   ├── jev-meaning.js           # Meaning judgment with Jev (per-aspect questions, restore; npm run check:meaning-jev)
 │   │   ├── meiseki-invariants.js    # Meaning-check wrapper (body ships with the skill; npm run check:meaning)
+│   │   ├── tensaku-counts.js        # Candidate counts for proofreading (sentence length, commas, rhetoric, deadlines with no start date; npm run check:tensaku)
 │   │   └── yorisoi-vocab-check.js   # Wrapper for the vocabulary-level checker (body ships with the skill)
 │   ├── bench/                   # Benchmarks (npm run bench:*; steps in experiments/README.md)
 │   │   ├── bench-meaning-jev.py     # Meaning-judgment accuracy (tuning and held-out sets)
@@ -569,6 +710,11 @@ meiseki/
 │   ├── codex-hook.sh            # Compatibility forwarder (keeps Codex configs with the old path working)
 │   └── jev-judge.js             # Compatibility forwarder (keeps the old `scripts/jev-judge.js --setup` instructions working)
 ├── .agents/skills/          # Standard Agent Skills location (shared by Claude Code and Codex)
+│   ├── tensaku/
+│   │   ├── SKILL.md         # Rigorous proofreading skill (findings, questions, change list)
+│   │   └── references/      # Per-aspect checklist (checklist.md) and fictional proofreading examples (examples.md)
+│   ├── meaning-check/
+│   │   └── SKILL.md         # Meaning check (deterministic check → Jev judgment; uses meiseki's check script)
 │   ├── meiseki/
 │   │   ├── SKILL.md         # LLM orchestrator for the clarity skill
 │   │   ├── scripts/meiseki-invariants.js # Meaning check (compares markers before/after, restores originals; no dependencies)
@@ -605,12 +751,14 @@ meiseki/
 │   ├── fidelity-benchmark/      # Meaning-judgment accuracy (100-pair tuning and held-out sets, plan, raw data)
 │   └── pipeline-benchmark/      # Per-step run time (formatting vs meaning judgment, Jev batching)
 ├── examples/
+│   ├── tensaku/             # Proofreading examples (original, questions and change list, approved draft; 7 cases)
 │   ├── meiseki/             # Clarity examples (9 before/after pairs + measured RLS)
 │   ├── yorisoi/            # Plain-Japanese examples (3 before/after pairs + measured YLS)
 │   ├── rikai/              # Example source, learning history, and explainers (picture notebook and textbook)
 │   ├── meaning/             # Meaning-check examples (7 kinds of meaning changes, a safe rewrite, restoring originals)
 │   ├── config/              # Example .meiseki.json (policy for sending text to Jev) with notes
 │   └── markdownlint/        # Markdown-syntax check examples (samples firing all 13 rules)
+├── assets/                # Overview diagrams and promo videos shown in the README
 ├── package.json             # Provides npm run lint / lint:yorisoi / lint:md / vocab:yorisoi / test:* for development
 └── README.md
 ```
@@ -638,7 +786,7 @@ The yorisoi skill draws on the following resources:
 - The yorisoi skill's vocabulary-level labels ("roughly N4" etc.) are **estimates based on unofficial lists** and do not match any official JLPT standard.
 - The yorisoi skill follows the official guidelines but is **not an approved or certified tool**. Simplification can alter meaning. Before publishing rewritten output as official information (administrative procedures, disaster notices, etc.), **have it reviewed by qualified staff** (Japanese-language education or multicultural affairs officers).
 - The author and rights holders accept no liability for any direct or indirect damages arising from the use of, or inability to use, this Agent Skill and plugin (see `LICENSE` for details).
-- Enabling the optional Jev fast-decision layer (since v0.9.0) transmits the text under judgment to TypeSafe's servers (excerpts of flagged passages for meiseki; for yorisoi's document-level estimate, the first 48,000 characters — and that path runs only on explicit request). TypeSafe states it does not train on customer data, but accounts are not ZDR by default and requests may be retained for operational purposes (ZDR can be turned on for free on request). **For documents containing confidential information, disable Jev (e.g. with a `.meiseki-no-jev` marker) before use.** Handling of transmitted data is governed by TypeSafe's terms; the author accepts no responsibility for it.
+- Enabling the optional Jev fast-decision layer transmits the text under judgment to TypeSafe's servers (excerpts of flagged passages for meiseki; for yorisoi's document-level estimate, the first 48,000 characters — and that path runs only on explicit request). TypeSafe states it does not train on customer data, but accounts are not ZDR by default and requests may be retained for operational purposes (ZDR can be turned on for free on request). **For documents containing confidential information, disable Jev (e.g. with a `.meiseki-no-jev` marker) before use.** Handling of transmitted data is governed by TypeSafe's terms; the author accepts no responsibility for it.
 - This Agent Skill and plugin depend on third-party OSS such as textlint. The behavior and security of those dependencies are governed by their respective providers' terms and licenses.
 
 ## Acknowledgments

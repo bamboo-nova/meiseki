@@ -243,7 +243,7 @@ function prepareJudge(args) {
   if (p.value === 'deny') return { code: 3, message: `Jev はポリシーで拒否されています(scope=${args.scope}, ${p.source})。テキストは送信されません。` };
   if (p.value === 'ask' && !args.consented) return { code: 3, message: `Jev の実行には確認が必要です(scope=${args.scope}, policy=ask, ${p.source})。ユーザーの同意を得てから --consented を付けて再実行してください。送信は行っていません。` };
   const key = judge.resolveKey();
-  if (!key) return { code: 3, message: 'キー未設定。Jev による判定は行いません。' };
+  if (!key) return { code: 3, message: judge.keyRefreshNotice() || 'キー未設定。Jev による判定は行いません。' };
   return { code: 0, judge, key };
 }
 

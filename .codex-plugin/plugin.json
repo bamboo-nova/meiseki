@@ -1,7 +1,7 @@
 {
   "name": "meiseki",
-  "version": "0.12.0",
-  "description": "AIが書いた日本語ドキュメントから読解負荷の高い構文を削ぎ落とし、一読で理解できる本文に書き直すプラグイン。textlint(preset-ja-technical-writing + preset-ai-writing + prh)による決定論検出と、LLMによる文脈判断の二層構成。やさしい日本語化スキル(meiseki:yorisoi)も同梱。",
+  "version": "1.0.0",
+  "description": "AIが書いた日本語ドキュメントから読解負荷の高い構文を削ぎ落とし、一読で理解できる本文に書き直すプラグイン。textlint(preset-ja-technical-writing + preset-ai-writing + prh)による決定論検出と、LLMによる文脈判断の二層構成。やさしい日本語化スキル(meiseki:yorisoi)も同梱。v1.0.0から、厳密な添削スキル(meiseki:tensaku)と意味の確認スキル(meiseki:meaning-check)を同梱し、添削→明晰化→意味の確認を一続きで動かす。",
   "skills": "./.agents/skills/",
   "hooks": "./hooks/codex-hooks.json"
 }

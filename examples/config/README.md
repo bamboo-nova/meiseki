@@ -62,12 +62,21 @@ meiseki の設定を、プロジェクトごとにまとめて書く設定ファ
 | 項目 | 意味 | 既定値 | 対応する環境変数 |
 |---|---|---|---|
 | `enabled` | 自動検査を使うか。`false` にすると、このフォルダより下では検査しない | `true` | `MEISEKI_HOOK_DISABLE=1`（`false` と同じ） |
+| `pipeline` | 自動で動かす工程のリスト。新しく作った `.md` にはリストをそのまま求め、既存の `.md` の書き換えには `tensaku` を除いたリストを求める。`[]` で何も求めない | `["tensaku", "meiseki", "meaning-check"]` | `MEISEKI_HOOK_PIPELINE`（カンマ区切り。`none` で空） |
 | `totalMax` | 指摘がこの件数以上なら、スキルの適用を求める | `3` | `MEISEKI_LINT_TOTAL_MAX` |
 | `primaryMax` | 主要ルールの指摘を何件まで許すか | `0` | `MEISEKI_LINT_PRIMARY_MAX` |
 | `primaryRule` | 主要ルール（ルール名の末尾一致） | `no-double-negative-ja` | `MEISEKI_LINT_PRIMARY_RULE` |
 | `mask` | コード・引用・参考文献などを検査から外すか | `true` | `MEISEKI_LINT_NO_MASK=1`（`false` と同じ） |
 
 `.meiseki.json` は、編集されたファイルのフォルダから親へさかのぼって探します。
+
+`pipeline` の工程は、`tensaku`（添削）・`meiseki`（明晰化）・`meaning-check`（意味の確認）の 3 つです。次のどれかに当たるリストは使わず、既定のリストで進めて、理由をフックの通知に書きます。
+
+- 知らない工程の名前がある、または同じ工程が 2 回ある
+- `tensaku` が最初にない
+- `meaning-check` が最後にない、または前に書き換える工程（`tensaku` か `meiseki`）がない
+
+新しい `.md` でも添削しない動きにするには、`"pipeline": ["meiseki", "meaning-check"]` と書きます。`meaning-check` は、Jev のキーがなくても数値・識別子などの決定論の検算をします。
 
 ### `yorisoi`: やさしい日本語化
 
@@ -83,7 +92,7 @@ meiseki の設定を、プロジェクトごとにまとめて書く設定ファ
 |---|---|---|---|
 | `jevOptions.endpoint` | Jev の送り先 | `https://api.typesafe.ai/v1/systemone` | `TYPESAFE_JEV_ENDPOINT` |
 | `jevOptions.model` | Jev のモデル（判定の閾値は `jev-1.14.0` で決めた） | `jev-latest` | `TYPESAFE_JEV_MODEL` |
-| `jevOptions.keyTtl` | キーをキャッシュする秒数（`0` でキャッシュしない） | `3600` | `TYPESAFE_JEV_KEY_TTL` |
+| `jevOptions.keyTtl` | キーをキャッシュする秒数（`0` でキャッシュしない。上限は `86400`） | `86400` | `TYPESAFE_JEV_KEY_TTL` |
 | `hook.lintConfig` | 自動検査に使う textlint の設定ファイル | （同梱の設定） | `MEISEKI_LINT_CONFIG` |
 | `hook.lintPackages` | 自動検査で npx に渡すパッケージ（`pkg@ver` の配列か空白区切り） | （同梱の構成） | `MEISEKI_LINT_PACKAGES` |
 

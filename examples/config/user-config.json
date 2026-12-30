@@ -10,7 +10,7 @@
     "timeoutMs": null,
     "endpoint": "https://api.typesafe.ai/v1/systemone",
     "model": "jev-latest",
-    "keyTtl": 3600
+    "keyTtl": 86400
   },
   "hook": {
     "enabled": true,

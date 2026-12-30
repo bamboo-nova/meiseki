@@ -11,6 +11,7 @@
   },
   "hook": {
     "enabled": true,
+    "pipeline": ["tensaku", "meiseki", "meaning-check"],
     "totalMax": 3,
     "primaryMax": 0,
     "primaryRule": "no-double-negative-ja",

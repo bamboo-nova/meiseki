@@ -82,7 +82,7 @@ function findNoJevMarker() {
 
 // キーコマンド(op read 等)の結果を OS のセキュアストアにキャッシュする。
 // 1Password 等の承認プロンプトが呼び出しごとに出るのを防ぐため。キーは OS の
-// 暗号化ストアに入り、平文ファイルには書かない。TTL 既定 1 時間。
+// 暗号化ストアに入り、平文ファイルには書かない。TTL 既定 1 日(上限も 1 日)。
 //   macOS: キーチェーン(security) / Linux: libsecret(secret-tool) / Windows: DPAPI
 // 期限切れのエントリは次回アクセス時に削除される(遅延削除)。
 // TYPESAFE_JEV_KEY_TTL=0 で無効化、`--clear-cache` で即時削除できる。
@@ -156,6 +156,23 @@ function keychainClear() {
   return b ? b.clear() : false;
 }
 
+// 取得コマンドが失敗したときの記録。呼び出し側が、次にやることの案内を出すために使う
+let lastKeyFailure = null;
+
+// 取得コマンドが失敗したときの案内。キーの保存期限が切れたうえで、この環境からは
+// シークレットマネージャに届かない場合(サンドボックスや OS の保護など)を想定する。
+// OS のセキュアストアはユーザー単位で共有されるので、届く環境で 1 回取得すれば、ここからも使える
+function keyRefreshNotice() {
+  if (!lastKeyFailure) return null;
+  return [
+    `Jev のキーを取り出せませんでした(${lastKeyFailure.label} が失敗)。`,
+    'キーの保存期限が切れ、この環境からはシークレットマネージャに届かない可能性があります。',
+    'シークレットマネージャを使える別のターミナルやエージェントで、次を 1 回実行してください。',
+    '取り出したキーは OS のセキュアストアに保存され、この環境からも使えるようになります。',
+    `  node "${path.resolve(__filename)}" --check`,
+  ].join('\n');
+}
+
 function runKeyCmd(cmd, label) {
   const backend = cacheBackend();
   if (backend) {
@@ -180,6 +197,7 @@ function runKeyCmd(cmd, label) {
   } catch (_) {
     console.error(`${label} の実行に失敗しました(シークレットマネージャに未ログインの可能性)。`);
   }
+  lastKeyFailure = { label };
   return null;
 }
 
@@ -296,6 +314,10 @@ async function cmdCheck() {
   const marker = findNoJevMarker();
   if (marker) { console.error(`このディレクトリでは Jev が無効化されています: ${marker}。判定は行われず、従来動作になります。`); return 3; }
   const key = resolveKey();
+  if (!key && lastKeyFailure) {
+    console.error('取得コマンドでキーを取り出せませんでした。この環境でシークレットマネージャにサインインしているか、この環境からシークレットマネージャに届くかを確かめてください。届かない環境なら、別のターミナルやエージェントでこのコマンドを実行してください。');
+    return 3;
+  }
   if (!key) { console.error('キー未設定(TYPESAFE_API_KEY / TYPESAFE_JEV_KEY_CMD / ~/.config/meiseki/jev.key)。Jev 層はスキップされ、従来動作になります。'); return 3; }
   const probe = await callJev(key, 'ping', { alive: { type: 'noul', instructions: 'Is this a ping?' } });
   if (probe.ok) { console.error(`疎通 OK (${probe.elapsed_ms}ms, model: ${probe.body.model || MODEL})`); return 0; }
@@ -307,7 +329,7 @@ async function cmdJudge() {
   const marker = findNoJevMarker();
   if (marker) { console.error(`Jev 無効化(${marker})。テキストは送信されません。`); return 3; }
   const key = resolveKey();
-  if (!key) return 3;
+  if (!key) { const notice = keyRefreshNotice(); if (notice) console.error(notice); return 3; }
   let input;
   try {
     input = JSON.parse(await readStdin());
@@ -331,7 +353,7 @@ async function cmdJudge() {
 
 // ほかのスクリプト(jev-meaning.js)から、同じプロセスの中で使えるようにする。
 // キーの取得を 1 回で済ませ、複数のリクエストを同時に送るため(プロセスを分けると、キーの取得と接続が競合して遅くなる)
-module.exports = { resolveKey, loadJevPolicy, findNoJevMarker, callJev, MODEL };
+module.exports = { resolveKey, keyRefreshNotice, loadJevPolicy, findNoJevMarker, callJev, MODEL };
 
 async function runCli() {
   const argv = process.argv.slice(2);

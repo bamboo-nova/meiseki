@@ -1,6 +1,6 @@
 {
   "name": "meiseki",
-  "version": "0.12.0",
+  "version": "1.0.0",
   "private": true,
   "description": "日本語ドキュメントの読解負荷を textlint で検出し、明晰さだけを目的にリライトする Agent Skill の決定論層。",
   "scripts": {
@@ -13,6 +13,7 @@
     "test:rikai": "python3 -m unittest discover -s scripts/tests -p 'test_rikai_*.py' -v",
     "check:meaning": "node scripts/core/meiseki-invariants.js",
     "check:meaning-jev": "node scripts/core/jev-meaning.js",
+    "check:tensaku": "node scripts/core/tensaku-counts.js",
     "test:meaning": "node scripts/tests/test-meaning.js",
     "bench:meaning": "node scripts/bench/bench-meaning.js",
     "bench:fidelity": "python3 scripts/bench/bench-fidelity.py",

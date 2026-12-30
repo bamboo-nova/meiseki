@@ -42,6 +42,8 @@ if [ -z "$PATHS" ]; then
     -e 's/^\*\*\* Move to: //p')
 fi
 [ -n "$PATHS" ] || exit 0
+# "*** Add File:" で作られたファイル(新しい文書)。meiseki-check.sh には tool_response.type=create として渡す
+ADDED=$(printf '%s\n' "${ENVELOPE:-}" | sed -n 's/^\*\*\* Add File: //p')
 
 # ファイルごとに Claude Code 形式の入力を合成して meiseki-check.sh に渡す。
 # 出力は 1 つしか返せないため、最初の block を優先し、なければ最初の advisory を返す。
@@ -54,8 +56,10 @@ while IFS= read -r p; do
     *)  abs="$CWD/$p" ;;
   esac
   [ -f "$abs" ] || continue
-  OUT=$(jq -n --arg s "$SESSION" --arg f "$abs" \
-        '{session_id: $s, tool_input: {file_path: $f}}' | "$CHECK")
+  kind=update
+  if [ -n "$ADDED" ] && printf '%s\n' "$ADDED" | grep -qxF -- "$p"; then kind=create; fi
+  OUT=$(jq -n --arg s "$SESSION" --arg f "$abs" --arg k "$kind" \
+        '{session_id: $s, tool_name: "Write", tool_input: {file_path: $f}, tool_response: {type: $k}}' | "$CHECK")
   [ -n "$OUT" ] || continue
   if [ -z "$BLOCK_OUT" ] && printf '%s' "$OUT" | jq -e '.decision == "block"' >/dev/null 2>&1; then
     BLOCK_OUT="$OUT"

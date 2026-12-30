@@ -12,6 +12,11 @@
 #     上限に達した後も、内容が変わっていれば検査はやり直す。警告に出すのは
 #     その時点の検査結果であり、過去の block の指摘を使い回さない
 #
+#   - 工程のリスト(.meiseki.json の hook.pipeline。既定 [tensaku, meiseki, meaning-check]):
+#     新しく作られた md(Write の tool_response.type が create)には、リストをそのまま渡す(添削の流れ)。
+#     既存の md の書き換えには、tensaku を除いたリストを渡し、textlint の指摘が閾値を超えたときだけ block する。
+#     流れの途中で書いた稿(R1 など)は既存の md の書き換えなので、続きの工程だけを求める形になる
+#
 # 無効化:
 #   - 全体      : 環境変数 MEISEKI_HOOK_DISABLE=1、または .meiseki.json の "hook": {"enabled": false}
 #                 (.meiseki.json は編集されたファイルのフォルダから親へさかのぼって探す)
@@ -26,6 +31,9 @@ command -v jq >/dev/null 2>&1 || exit 0
 
 FILE=$(printf '%s' "$INPUT" | jq -r '.tool_input.file_path // empty')
 SESSION=$(printf '%s' "$INPUT" | jq -r '.session_id // "default"' | tr -cd 'A-Za-z0-9._-')
+# 新しく作られたファイルか(Claude Code の Write は tool_response.type に create / update を返す)
+NEW=$(printf '%s' "$INPUT" | jq -r 'if (.tool_response.type? // "") == "create" then 1 else 0 end' 2>/dev/null)
+[ "$NEW" = "1" ] || NEW=0
 
 [ -n "$FILE" ] || exit 0
 case "$FILE" in
@@ -36,7 +44,7 @@ esac
 
 # 文書系 md 以外は対象外(設定・メモリ・計画・一時ファイル・フィクスチャ類)
 case "$FILE" in
-  *.study.md | \
+  *.study.md | *.tensaku.md | \
   */CLAUDE.md | */AGENTS.md | */MEMORY.md | */SKILL.md | \
   */.claude/* | */plans/* | */memory/* | */node_modules/* | */.git/* | \
   */scratchpad/* | /tmp/* | /private/tmp/* | /var/folders/* | \
@@ -52,10 +60,29 @@ CORE="$SCRIPT_DIR/meiseki-lint-core.sh"
 # 環境変数が優先。設定ファイルの値は、環境変数がないものだけ MEISEKI_LINT_* として渡す。
 # 読めなければ(node がないなど)既定のまま続ける
 MEISEKI_CFG_HOOK_ENABLED=1
+MEISEKI_CFG_HOOK_PIPELINE="tensaku,meiseki,meaning-check"
+MEISEKI_CFG_HOOK_PIPELINE_NOTE=""
 if command -v node >/dev/null 2>&1 && [ -f "$SCRIPT_DIR/meiseki-config.js" ]; then
   CFG=$(node "$SCRIPT_DIR/meiseki-config.js" --shell hook --from "$(dirname "$FILE")" 2>/dev/null) && eval "$CFG"
 fi
 [ "$MEISEKI_CFG_HOOK_ENABLED" = "0" ] && exit 0
+
+# ---- 工程のリスト ----
+# 既存の md の書き換えでは tensaku を除く。書き換える工程が残らなければ何もしない
+PIPELINE="$MEISEKI_CFG_HOOK_PIPELINE"
+[ -n "$PIPELINE" ] || exit 0
+if [ "$NEW" = "1" ]; then
+  STEPS="$PIPELINE"
+else
+  STEPS=$(printf '%s' "$PIPELINE" | tr ',' '\n' | grep -v '^tensaku$' | paste -sd ',' -)
+fi
+has_step() { printf ',%s,' "$STEPS" | grep -q ",$1,"; }
+has_step tensaku || has_step meiseki || exit 0
+FLOW_TENSAKU=0
+has_step tensaku && FLOW_TENSAKU=1
+STEPS_TEXT="[$(printf '%s' "$STEPS" | sed 's/,/, /g')]"
+NOTE=""
+[ -n "$MEISEKI_CFG_HOOK_PIPELINE_NOTE" ] && NOTE="(設定: ${MEISEKI_CFG_HOOK_PIPELINE_NOTE})"
 
 # ---- 再実行ガード(すべてコア実行前) ----
 # ステート TSV(1 行 = SESSION FILE HASH DECISION TOTAL DN SUMMARY)
@@ -68,6 +95,13 @@ emit_advisory() { # total summary [extra]
     '{hookSpecificOutput: {hookEventName: "PostToolUse", additionalContext: $ctx}}'
 }
 
+# meaning-check に進む指示(リストにあるときだけ)。基準の稿は、書き換える前のこの内容
+next_steps_text() {
+  if has_step meaning-check; then
+    printf '%s' "工程のリスト ${STEPS_TEXT} に従い、書き換えたあとは meaning-check スキル(plugin: meiseki)で、書き換える前のこの内容と書き換えた稿を比べてください(Jev のキーがなければ決定論の検算だけを行う)。"
+  fi
+}
+
 emit_block() { # dn total summary extra
   jq -n \
     --arg file "$FILE" \
@@ -75,7 +109,34 @@ emit_block() { # dn total summary extra
     --arg total "$2" \
     --arg summary "$3" \
     --arg extra "${4:-}" \
-    '{decision: "block", reason: "meiseki hook: \($file) は読解負荷の高い構文を含みます(二重否定 \($dn) 件を含む計 \($total) 件)。meiseki スキル(plugin: meiseki)を必ず呼び出し、SKILL.md のワークフロー(意味把握 → patterns.md A→H でリライト → 意味の検算 → やりすぎチェック)に従ってこのファイルをリライトしてから作業を続けてください。textlint の指摘: \($summary)\($extra)"}'
+    --arg next "$(next_steps_text)" \
+    --arg note "$NOTE" \
+    '{decision: "block", reason: "meiseki hook: \($file) は読解負荷の高い構文を含みます(二重否定 \($dn) 件を含む計 \($total) 件)。meiseki スキル(plugin: meiseki)を必ず呼び出し、SKILL.md のワークフロー(意味把握 → patterns.md A→H でリライト → やりすぎチェック)に従ってこのファイルをリライトしてから作業を続けてください。\($next)textlint の指摘: \($summary)\($extra)\($note)"}'
+}
+
+# 新しく作られた md に、tensaku から始まる流れを求める(textlint の指摘の数によらない)
+emit_flow() { # total summary extra
+  local steps="" n=1 st
+  local IFS=','
+  for st in $STEPS; do
+    case "$st" in
+      tensaku) steps="${steps}${n}) tensaku スキル(plugin: meiseki)で添削する。確認事項に答える人がいなければ、書き手の意図に左右されない指摘と、文書の中に根拠のある指摘だけを反映し、確認事項と変更の一覧を <文書名>.tensaku.md に書く。" ;;
+      meiseki) steps="${steps}${n}) meiseki スキルで、tensaku が書いた稿(R1)を明晰化する。" ;;
+      meaning-check) steps="${steps}${n}) meaning-check スキルで、R1 と今の稿を比べる(Jev のキーがなければ決定論の検算だけを行う)。" ;;
+    esac
+    n=$((n + 1))
+  done
+  unset IFS
+  local lint=""
+  [ "${1:-0}" -gt 0 ] 2>/dev/null && lint="textlint の指摘(${1} 件): ${2}"
+  jq -n \
+    --arg file "$FILE" \
+    --arg list "$STEPS_TEXT" \
+    --arg steps "$steps" \
+    --arg lint "$lint" \
+    --arg extra "${3:-}" \
+    --arg note "$NOTE" \
+    '{decision: "block", reason: "meiseki hook: \($file) は新しく作られた文書です。工程のリスト \($list) の順に進めてください。\($steps) 法務・医療・論文の文書は tensaku だけで終える。\($lint)\($extra)\($note)"}'
 }
 
 # カテゴリ I(文字化け)はリライトで解決できないため block しない。
@@ -105,9 +166,9 @@ if [ -f "$STATE" ]; then
   PREV=$(awk -F'\t' -v s="$SESSION" -v f="$FILE" -v h="$HASH" \
     '$1==s && $2==f && $3==h{l=$0} END{print l}' "$STATE")
   if [ -n "$PREV" ]; then
-    if [ "$(printf '%s' "$PREV" | cut -f4)" = "pass" ]; then
-      exit 0
-    fi
+    case "$(printf '%s' "$PREV" | cut -f4)" in
+      pass | flow) exit 0 ;;
+    esac
     P_TOTAL=$(printf '%s' "$PREV" | cut -f5)
     P_DN=$(printf '%s' "$PREV" | cut -f6)
     P_SUM=$(printf '%s' "$PREV" | cut -f7)
@@ -155,6 +216,18 @@ INTEGRITY=$(printf '%s\n' "$OUT" | sed -n 's/^integrity=//p')
 INTEGRITY_SUMMARY=$(printf '%s\n' "$OUT" | sed -n 's/^integrity_summary=//p')
 [ -n "$INTEGRITY" ] || INTEGRITY=0
 
+EXTRA=""
+if [ "$INTEGRITY" -gt 0 ] 2>/dev/null; then
+  EXTRA="。また、文字化けの疑いが ${INTEGRITY} 件あります(${INTEGRITY_SUMMARY})。こちらはリライトで直さず、対応の要否をユーザーに確認してください"
+fi
+
+# 新しく作られた md で tensaku を含む流れ: 指摘の数によらず流れを求める(1 回だけ。block の上限には数えない)
+if [ "$FLOW_TENSAKU" = "1" ]; then
+  append_state flow "$TOTAL" "$DOUBLE_NEG" "${SUMMARY:--}"
+  if [ "$RC" = "1" ]; then emit_flow "$TOTAL" "$SUMMARY" "$EXTRA"; else emit_flow 0 "" "$EXTRA"; fi
+  exit 0
+fi
+
 if [ "$RC" = "0" ]; then
   append_state pass "$TOTAL" "$DOUBLE_NEG" "-"
   # 読解負荷は基準内でも、文字化けの疑いがあれば警告する(block はしない)
@@ -164,10 +237,6 @@ if [ "$RC" = "0" ]; then
   exit 0
 fi
 
-EXTRA=""
-if [ "$INTEGRITY" -gt 0 ] 2>/dev/null; then
-  EXTRA="。また、文字化けの疑いが ${INTEGRITY} 件あります(${INTEGRITY_SUMMARY})。こちらはリライトで直さず、対応の要否をユーザーに確認してください"
-fi
 if [ "$CAPPED" = "1" ]; then
   # block 上限に達した後: 今回の検査結果を警告として伝える(block はしない)。
   # decision を advisory として記録し、同一内容の再実行は (1) でこの行をリプレイする。

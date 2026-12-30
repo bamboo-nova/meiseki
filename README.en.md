@@ -4,6 +4,12 @@
 
 <p align="center"><a href="./assets/meiseki-promo.en.mp4"><img src="./assets/meiseki-promo-poster.en.png" alt="meiseki promo video (55 s)" width="720"></a></p>
 
+
+
+https://github.com/user-attachments/assets/5463300a-a4b8-483b-a2e2-5756c7f43aef
+
+
+
 `meiseki`（明晰）= "lucid; clear and understandable." The one and only goal is **clarity — a reader with no prior context can read the text once and understand it correctly.**
 It never adds voice, stance, or personality to the text. It runs in the **opposite direction** from `stop-ai-slop-jp`-style tools, which inject subjectivity by rewriting generic statements into first-person opinions — meiseki adds no voice and aims for neutral clarity.
 
